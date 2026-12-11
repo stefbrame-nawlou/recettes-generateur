@@ -333,3 +333,17 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   .draft-ingredient-main { grid-template-columns: minmax(0, 1fr) 72px 82px 24px; }
   .store-checks { gap: 6px; }
 }
+
+.recipe-details .recipe-source { grid-column: 1 / -1; border-top: 1px solid #f0f2ef; padding-top: 12px; }
+.recipe-details .recipe-source p { display: block; border: 0; padding: 2px 0; }
+.recipe-details .source-meta { color: #909b92; font-size: 9px; }
+.recipe-details .source-warning { color: #bd4d38; font-weight: 700; }
+.ingredient-note { color: #a0aaa2; font-size: 9px; margin-right: auto; padding-left: 6px; }
+.source-line { margin: 8px 0 12px; color: #78847b; font-size: 10px; }
+.store-default-hint { color: #909b92; font-size: 9px; }
+.catalog-help { background: #fff; border: 1px solid #e6eae5; border-radius: 4px; padding: 14px 18px; margin: 0 0 16px; color: #637067; font-size: 11px; line-height: 1.6; }
+.catalog-help ul { margin: 6px 0 0; padding-left: 18px; }
+.catalog-table { width: 100%; }
+.catalog-table .store-checks { font-size: 10px; }
+.catalog-unit { width: 90px; border: 1px solid #e6eae5; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #39463d; }
+.catalog-help + .recipe-search { margin-bottom: 14px; max-width: 360px; }
