@@ -339,9 +339,9 @@ function normalizeGroceryLists(lists: GroceryList[]): GroceryList[] {
 function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = []): PlanItem[] {
   try {
     const stored = localStorage.getItem(planStorageKey)
-    if (!stored) return [makePlanItem()]
+    if (!stored) return []
     const parsed = JSON.parse(stored) as PlanItem[]
-    if (!Array.isArray(parsed)) return [makePlanItem()]
+    if (!Array.isArray(parsed)) return []
     return parsed.flatMap((item) => {
       const recipe = catalog.find((entry) => entry.id === item.recipeId)
       if (!recipe) return []
@@ -358,7 +358,7 @@ function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = [
       return [{ ...item, needs, stores }]
     })
   } catch {
-    return [makePlanItem()]
+    return []
   }
 }
 
@@ -440,7 +440,7 @@ function makePlanItem(recipeId = baseRecipes[0].id, catalog = baseRecipes, ingre
 }
 
 function App() {
-  const [page, setPage] = useState<'plan' | 'review' | 'lists' | 'detail' | 'recipes' | 'ingredients'>('plan')
+  const [page, setPage] = useState<'plan' | 'menuIngredients' | 'review' | 'lists' | 'detail' | 'recipes' | 'ingredients'>('plan')
   const [initialData] = useState(readInitialRecipeData)
   const [recipes, setRecipes] = useState<Recipe[]>(initialData.recipes)
   const [storedCatalog, setStoredCatalog] = useState<IngredientInfo[]>(initialData.catalog)
@@ -803,7 +803,7 @@ function App() {
         <div className="side-label">MA CUISINE</div>
         <nav className="main-nav" aria-label="Navigation principale">
           {nav.map((item) => (
-            <button key={item.id} className={`nav-item ${page === item.id || (item.id === 'plan' && page === 'review') || (item.id === 'lists' && page === 'detail') ? 'active' : ''}`} onClick={() => setPage(item.id)}>
+            <button key={item.id} className={`nav-item ${page === item.id || (item.id === 'plan' && (page === 'review' || page === 'menuIngredients')) || (item.id === 'lists' && page === 'detail') ? 'active' : ''}`} onClick={() => setPage(item.id)}>
               <span className={`nav-mark mark-${item.id}`} aria-hidden="true">{item.id === 'plan' ? '◷' : item.id === 'lists' ? '☷' : item.id === 'ingredients' ? '✶' : '▤'}</span>
               <span>{item.label}</span>
               <span className="nav-count">{item.count}</span>
@@ -819,7 +819,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : page === 'ingredients' ? 'INGRÉDIENTS' : 'RECETTES'}</div>
+          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'menuIngredients' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : page === 'ingredients' ? 'INGRÉDIENTS' : 'RECETTES'}</div>
           <div className="topbar-right"><button className={`family-status status-${syncStatus}`} onClick={() => { setFamilyForm(familyConfig ?? familyForm); setFamilySettingsOpen(true) }}><i />{syncStatus === 'local' ? 'DONNÉES LOCALES' : syncStatus === 'connecting' ? 'CONNEXION…' : syncStatus === 'syncing' ? 'SYNCHRONISATION…' : syncStatus === 'error' ? 'ERREUR DE SYNCHRO' : 'FAMILLE SYNCHRONISÉE'}</button><span className="top-date">{todayLabel}</span></div>
         </header>
 
@@ -842,39 +842,56 @@ function App() {
           </div>
           <div className="section-heading menu-heading"><div><p className="eyebrow">CETTE SEMAINE</p><h2>{selectedRecipeCount} {selectedRecipeCount === 1 ? 'recette prévue' : 'recettes prévues'}</h2></div><span className="collapse-hint">Sélectionnez une recette pour afficher ses détails</span></div>
           <div className="recipe-plan-list">
+            {!plan.length && <div className="archive-empty">Aucune recette pour l’instant. Choisissez une recette ci-dessus pour composer votre menu.</div>}
             {plan.map((item, index) => {
               const recipe = recipes.find((entry) => entry.id === item.recipeId) ?? recipes[0]
               const isExpanded = expandedPlanItemId === item.id
               return <article className="plan-card" key={item.id}>
                 <div className="plan-card-heading">
                   <button className="plan-card-toggle" aria-expanded={isExpanded} onClick={() => setExpandedPlanItemId(isExpanded ? null : item.id)}><span className="recipe-index">{String(index + 1).padStart(2, '0')}</span><span className="plan-recipe-name"><small>{recipe.category} · {recipe.types.join(' / ')}</small><b>{recipe.name}</b><span>◷ &nbsp;{recipe.time} min <i>·</i> {item.servings} portions <i>·</i> {item.date ? formatFrenchDate(`${item.date}T12:00:00`, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Date à définir'}</span></span><span className="chevron">{isExpanded ? '⌃' : '⌄'}</span></button>
-                  {plan.length > 1 && <button className="remove-button" title="Supprimer la recette" aria-label={`Supprimer ${recipe.name}`} onClick={() => { setPlan((items) => items.filter((entry) => entry.id !== item.id)); if (isExpanded) setExpandedPlanItemId(null) }}>×</button>}
+                  <button className="remove-button" title="Supprimer la recette" aria-label={`Supprimer ${recipe.name}`} onClick={() => { setPlan((items) => items.filter((entry) => entry.id !== item.id)); if (isExpanded) setExpandedPlanItemId(null) }}>×</button>
                 </div>
                 {isExpanded && <>
                 <div className="plan-card-controls"><label className="date-field"><span className="eyebrow">À CUISINER LE <em>· FACULTATIF</em></span><input aria-label="Date de cuisson facultative" type="date" value={item.date} onChange={(event) => updatePlan(item.id, { date: event.target.value })} /></label><div className="serving-row"><span className="serving-label">PORTIONS</span><div className="stepper"><button aria-label="Diminuer le nombre de portions" onClick={() => updatePlan(item.id, { servings: Math.max(1, item.servings - 1) })}>−</button><span>{item.servings}</span><button aria-label="Augmenter le nombre de portions" onClick={() => updatePlan(item.id, { servings: item.servings + 1 })}>+</button></div><span className="serving-hint">Les quantités s’adaptent automatiquement</span></div></div>
                 {recipe.source && <p className="source-line">Source : {sourceLabel(recipe.source)}</p>}
-                <div className="ingredients-table-wrap"><table className="ingredients-table"><thead><tr><th className="need-col">À ACHETER</th><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th><th className="store-col">MAGASIN PRÉFÉRÉ</th></tr></thead><tbody>
-                  {recipe.ingredients.map((ingredient) => {
-                    const amount = ingredient.amount * item.servings / recipe.servings
-                    const options = [...effectiveStores(ingredient, ingredientCatalog)].sort((a, b) => a.preference - b.preference)
-                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name])} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
-                  })}
-                </tbody></table></div></>}
+                </>}
               </article>
             })}
           </div>
-          <div className="finish-row"><span><b>{groupedIngredients.length} articles</b> regroupés par magasin</span><button className="primary-button" onClick={() => setPage('review')}>Vérifier les ingrédients <span>→</span></button></div>
+          <div className="finish-row"><span>{plan.length ? <><b>{plan.length} {plan.length === 1 ? 'recette' : 'recettes'}</b> au menu</> : 'Ajoutez au moins une recette pour continuer'}</span><button className="primary-button" disabled={!plan.length} onClick={() => setPage('menuIngredients')}>Choisir les ingrédients <span>→</span></button></div>
 
           <div className="saved-weekly-plans"><div className="section-heading"><div><p className="eyebrow">VOTRE HISTORIQUE</p><h2>Menus précédents</h2></div><span className="collapse-hint">Enregistrés à la confirmation de la liste de courses</span></div>
             {savedPlans.length ? <div className="weekly-plan-archive">{savedPlans.map((savedPlan) => <article className="weekly-plan-entry" key={savedPlan.id}><div className="weekly-plan-entry-head"><button className="weekly-plan-toggle" aria-expanded={expandedSavedPlanId === savedPlan.id} onClick={() => setExpandedSavedPlanId(expandedSavedPlanId === savedPlan.id ? null : savedPlan.id)}><span className="list-icon">◷</span><span><b>Menu de la semaine · {formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>{formatFrenchDate(savedPlan.createdAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {savedPlan.items.length} recettes</small></span><span className="chevron">{expandedSavedPlanId === savedPlan.id ? '⌃' : '⌄'}</span></button><button className="delete-button" aria-label={`Supprimer le menu du ${formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long' })}`} title="Supprimer ce menu" onClick={() => setSavedPlans((current) => current.filter((entry) => entry.id !== savedPlan.id))}>×</button></div>{expandedSavedPlanId === savedPlan.id && <div className="weekly-plan-recipes">{savedPlan.items.map((savedItem) => {const savedRecipe = recipes.find((entry) => entry.id === savedItem.recipeId); if (!savedRecipe) return null; return <div className="weekly-plan-recipe" key={savedItem.id}><span>{savedItem.date ? formatFrenchDate(`${savedItem.date}T12:00:00`, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Date à définir'}</span><b>{savedRecipe.name}</b><small>{savedItem.servings} portions</small><button className="text-button" onClick={() => { setOpenRecipeId(savedRecipe.id); setPage('recipes') }}>Voir la recette</button></div>})}</div>}</article>)}</div> : <div className="archive-empty">Vos menus confirmés apparaîtront ici pour vous rappeler les plats prévus.</div>}
           </div>
         </section>}
 
-        {page === 'review' && <section className="workspace review-workspace">
+        {page === 'menuIngredients' && <section className="workspace">
           <button className="back-link" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button>
+          <div className="page-heading"><div><p className="eyebrow">ÉTAPE 2 · INGRÉDIENTS</p><h1>Les ingrédients <span>de votre menu.</span></h1><p className="heading-sub">Décochez ce que vous avez déjà et choisissez le magasin de chaque ingrédient.</p></div><div className="review-count"><b>{groupedIngredients.length}</b><span>articles à acheter</span></div></div>
+          {plan.length ? <div className="recipe-plan-list">
+            {plan.map((item) => {
+              const recipe = recipes.find((entry) => entry.id === item.recipeId)
+              if (!recipe) return null
+              return <article className="plan-card" key={item.id}>
+                <div className="plan-card-heading"><div className="plan-card-toggle"><span className="plan-recipe-name"><small>{recipe.category} · {recipe.types.join(' / ')}</small><b>{recipe.name}</b><span>{item.servings} portions{recipe.source ? ` · ${sourceLabel(recipe.source)}` : ''}</span></span></div></div>
+                <div className="ingredients-table-wrap"><table className="ingredients-table"><thead><tr><th className="need-col">À ACHETER</th><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th><th className="store-col">MAGASIN PRÉFÉRÉ</th></tr></thead><tbody>
+                  {recipe.ingredients.map((ingredient) => {
+                    const amount = ingredient.amount * item.servings / recipe.servings
+                    const options = [...effectiveStores(ingredient, ingredientCatalog)].sort((a, b) => a.preference - b.preference)
+                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name])} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
+                  })}
+                </tbody></table></div>
+              </article>
+            })}
+          </div> : <div className="empty-state"><h2>Votre menu est vide</h2><p>Ajoutez au moins une recette pour choisir les ingrédients.</p><button className="primary-button" onClick={() => setPage('plan')}>Choisir des recettes <span>→</span></button></div>}
+          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button><button className="primary-button" disabled={!groupedIngredients.length} onClick={() => setPage('review')}>Vérifier les courses <span>→</span></button></div>
+        </section>}
+
+        {page === 'review' && <section className="workspace review-workspace">
+          <button className="back-link" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button>
           <div className="page-heading"><div><p className="eyebrow">DERNIÈRE VÉRIFICATION</p><h1>Vos courses, <span>bien organisées.</span></h1><p className="heading-sub">Les ingrédients identiques sont regroupés par magasin.</p></div><div className="review-count"><b>{groupedIngredients.length}</b><span>articles à acheter</span></div></div>
           <div className="review-list">{[...new Set(groupedIngredients.map((item) => item.store))].map((store) => <section className="store-group" key={store}><div className="store-group-heading"><span className="store-pin">⌖</span><h2>{displayFrench(store)}</h2><span>{groupedIngredients.filter((item) => item.store === store).length} ARTICLES</span></div>{groupedIngredients.filter((item) => item.store === store).map((item) => <div className="review-item" key={item.id}><span>{displayFrench(item.name)}</span><b>{formatQuantity(item.amount)} <small>{displayFrenchUnit(item.unit, item.amount)}</small></b></div>)}</section>)}</div>
-          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button><button className="primary-button" disabled={!groupedIngredients.length} onClick={saveGroceryList}>Confirmer et créer la liste <span>→</span></button></div>
+          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button><button className="primary-button" disabled={!groupedIngredients.length} onClick={saveGroceryList}>Confirmer et créer la liste <span>→</span></button></div>
         </section>}
 
         {page === 'lists' && <section className="workspace"><div className="page-heading"><div><p className="eyebrow">PRÊTES POUR VOS COURSES</p><h1>Vos listes de <span>courses.</span></h1><p className="heading-sub">Vos listes confirmées sont enregistrées dans ce navigateur.</p></div><button className="secondary-button" onClick={() => setPage('plan')}>+ &nbsp;Préparer un menu</button></div>
