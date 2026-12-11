@@ -1,4 +1,4 @@
-// Généré depuis import/zero-sucre-batch-*.txt (lecture des photos du livre « Zéro sucre & ig bas le déclic santé »).
+// Généré depuis import/*-batch-*.txt (lecture des photos des livres de recettes).
 type ImportedRecipe = {
   id: string
   name: string
@@ -12,6 +12,9832 @@ type ImportedRecipe = {
 }
 
 export const importedRecipes: ImportedRecipe[] = [
+  {
+    "id": "d1-p138-creme-au-chocolat-healthy",
+    "name": "Crème au chocolat healthy",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 255,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 125,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65 % de cacao)"
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Cacao en poudre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Cacao en poudre (100 %)"
+      },
+      {
+        "name": "Lait d'amande",
+        "amount": 200,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Pistaches",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Pistaches (facultatif)"
+      }
+    ],
+    "instructions": [
+      "Battez les jaunes d'œufs avec la crème de coco, puis ajoutez le cacao.",
+      "Dans une casserole, faites chauffer le lait d'amande avec le chocolat jusqu'à ce qu'il soit fondu.",
+      "Ajoutez le mélange à la crème de coco dans la casserole et faites chauffer en fouettant sans cesse 2 à 3 min pour faire cuire l'œuf et épaissir un peu la crème comme pour une crème anglaise.",
+      "Versez la crème dans des petits pots en verre et laissez refroidir au moins 4 h au réfrigérateur.",
+      "Avant dégustation, ajoutez éventuellement des pistaches concassées dessus."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 138,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.58 AM.jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 10 min + cuisson 5 min + repos 4 h au frais. #Rapide #SansGluten."
+    }
+  },
+  {
+    "id": "d1-p136-flan-creme-choco-et-poire",
+    "name": "Flan-crème choco et poire",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 170,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (140 g de chocolat noir pâtissier + 60 g à 70 % de cacao)"
+      },
+      {
+        "name": "Poire",
+        "amount": 2.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Mascarpone",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lait de coco fluide",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Lait de coco fluide (ou autre)"
+      }
+    ],
+    "instructions": [
+      "Mélangez doucement la farine avec 1 œuf pour éviter les grumeaux. Utilisez un fouet pour que la préparation soit bien lisse. Ajoutez ensuite les autres œufs. Fouettez le tout.",
+      "Dans un autre récipient, faites fondre doucement le chocolat avec le lait de coco au micro-ondes. Ajoutez le mascarpone et fouettez.",
+      "Mélangez bien les deux préparations ; la texture doit être lisse. Ajoutez les poires en morceaux.",
+      "Versez la préparation dans un moule à cake en silicone (24 cm de long) et enfournez pour 40 min à 150 °C.",
+      "À la sortie du four, le flan est encore un peu mou. Laissez refroidir, puis réservez 2 à 3 h au réfrigérateur. Démoulez-le et servez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 136,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.58 AM (1).jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 10 min + cuisson 40 min + repos 2 à 3 h (2 h retenues). 200 g de chocolat noir = 140 g de chocolat noir pâtissier + 60 g à 70 % de cacao. Bon à savoir: farine d'orge remplaçable par de la farine d'épeautre; sans gluten avec de la fécule de maïs."
+    }
+  },
+  {
+    "id": "d1-p134-pancakes-aeriens-aux-pepites-de-chocolat",
+    "name": "Pancakes aériens aux pépites de chocolat",
+    "category": "PETIT-DÉJEUNER",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Dessert",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 15,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 6,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Farine d'épeautre T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 14,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 180,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou, avoine...)"
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Yaourt grec de brebis (ou version végétale)"
+      },
+      {
+        "name": "Huile",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile (pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines et la levure. Séparez les jaunes des blancs d'œufs, puis ajoutez dans l'ordre les jaunes, la boisson végétale et les yaourts. Mélangez bien.",
+      "Montez les blancs en neige, puis incorporez-les délicatement. Ajoutez les pépites de chocolat.",
+      "Faites cuire les pancakes 2 à 3 min de chaque côté à la poêle ou à la crêpière. Mettez suffisamment de pâte pour qu'ils soient épais. À la cuisson, ils vont aussi gonfler grâce à la levure.",
+      "Dégustez-les nature, car ils sont déjà sucrés avec les pépites de chocolat."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 134,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.58 AM (2).jpeg",
+      "notes": "Préparation 10 min + cuisson 5 min par pancake. PORTIONS = 10 pancakes. #Rapide. Version fluffy grâce aux blancs en neige et à la levure."
+    }
+  },
+  {
+    "id": "d1-p132-financiers",
+    "name": "Financiers",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 20,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Amandes en poudre",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Extrait d'amande amère",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Blanc d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les amandes et les noisettes en poudre avec la farine et le xylitol. Ajoutez la compote et l'amande amère, puis le beurre fondu. Mélangez bien.",
+      "Battez les blancs en neige et incorporez-les délicatement à la préparation.",
+      "Versez la pâte dans des moules à financiers en silicone et enfournez pour 10 min à 215 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 132,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.58 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Biscuits amandes et chocolat). Préparation 10 min + cuisson 10 min. PORTIONS = 8 financiers. Bon à savoir: dorer les noisettes en poudre 8 min à 160 °C pour un goût de noisette grillée. Version vegan: blancs d'œufs remplacés par 80 g d'aquafaba et beurre par 50 g d'huile de coco désodorisée."
+    }
+  },
+  {
+    "id": "d1-p132-biscuits-amandes-et-chocolat",
+    "name": "Biscuits amandes et chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 27,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Amandes en poudre",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme-poire",
+        "amount": 65,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme-poire (sans sucre ajouté)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de coco désodorisée (ou de beurre)"
+      },
+      {
+        "name": "Beurre de cacahuète",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Beurre de cacahuète (facultatif)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Lait de coco fluide",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Lait de coco fluide (ou autre)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les amandes en poudre et la farine. Ajoutez la compote et le sirop d'agave, puis terminez par l'huile de coco fondue.",
+      "Prélevez un peu de pâte, formez une boule avec les mains, puis écrasez-la pour avoir une forme de biscuit (il doit être assez épais) sur une plaque recouverte d'un tapis antiadhésif. Recommencez l'opération jusqu'à épuisement de la pâte. Enfournez pour 10 min à 180 °C, puis laissez refroidir.",
+      "Préparez la ganache chocolat en faisant fondre doucement les ingrédients au micro-ondes.",
+      "Déposez éventuellement sur chaque biscuit 1 c. à café de beurre de cacahuète, puis recouvrez avec 2 c. à café bombées de ganache chocolat. Laissez figer au réfrigérateur."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 132,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.58 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Financiers). Préparation 15 min + cuisson 12 min (+ refroidissement et prise de la ganache). #Rapide #Vegan (avec huile de coco). Quantité 6 à 8 biscuits: 6 retenus."
+    }
+  },
+  {
+    "id": "d1-p130-trianon-chocolat-et-orange",
+    "name": "Trianon chocolat et orange",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 150,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Amandes",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noix",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 50,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (avoine ou cajou)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 60 % de cacao)"
+      },
+      {
+        "name": "Orange",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème liquide",
+        "amount": 300,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème liquide (à 30 % de MG, bien froide)"
+      }
+    ],
+    "instructions": [
+      "Préparez la base du biscuit. Concassez grossièrement les amandes et les noix. Mélangez les ingrédients en les ajoutant un à un dans l'ordre.",
+      "Sur une plaque, déposez le mélange dans un cercle à pâtisserie (Ø 16 cm) et tassez bien. Enfournez pour 10 min à 180 °C, puis laissez refroidir dans le cercle.",
+      "Préparez la mousse au chocolat. Montez la crème en chantilly. Faites fondre le chocolat dans une casserole à feu doux, puis incorporez-le encore chaud dans la crème en remuant délicatement.",
+      "Râpez l'orange au-dessus de la mousse. Mélangez doucement pour garder la texture mousseuse.",
+      "Quand la base du biscuit est froide, versez la mousse jusqu'en haut du cercle. Décorez avec un peu de zeste, puis placez 2 h au réfrigérateur avant dégustation."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 130,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.59 AM.jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 20 min + cuisson 10 min + repos 2 h. Conseil: pour que la chantilly prenne vite, placer la crème au congélateur 30 min avant; le zeste d'orange est facultatif (goût 100 % chocolat). Cercle à pâtisserie Ø 16 cm. Crème 30 cl = 300 ml; boisson végétale 5 cl = 50 ml."
+    }
+  },
+  {
+    "id": "d1-p128-mini-banana-bread",
+    "name": "Mini-banana bread",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 25,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Compote banane-mangue",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote banane-mangue (sans sucre ajouté)"
+      },
+      {
+        "name": "Fromage blanc",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Fromage blanc (ou yaourt végétal)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Noix",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez le son d'avoine, les amandes en poudre et le bicarbonate. Ajoutez la compote et le fromage blanc, puis trois quarts de la banane écrasée.",
+      "Séparez le jaune du blanc d'œuf et ajoutez le jaune. Versez le beurre fondu et mélangez.",
+      "Montez le blanc en neige avec le sel et incorporez-le délicatement.",
+      "Versez la pâte dans des moules à financiers, ajoutez une rondelle fine de banane sur chacun et éventuellement quelques pépites de chocolat ainsi que des morceaux de noix. Enfournez pour 15 min au maximum à 180 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 128,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.59 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Cake moelleux orange et amandes). Préparation 10 min + cuisson 15 min. PORTIONS = 8 mini-pains. #Rapide. Idéal petit déjeuner ou goûter. Bon à savoir: pour la version cake, multiplier les quantités par 2 et enfourner 35 min à 185 °C."
+    }
+  },
+  {
+    "id": "d1-p128-cake-moelleux-orange-et-amandes",
+    "name": "Cake moelleux orange et amandes",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine française"
+    ],
+    "time": 45,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Orange",
+        "amount": 1.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 5 g de sirop d'agave ou de miel)"
+      }
+    ],
+    "instructions": [
+      "Séparez les jaunes des blancs d'œufs. Mélangez les jaunes avec le sirop d'agave. Râpez le zeste de l'orange au-dessus, puis pressez le jus dans la préparation.",
+      "Incorporez les amandes en poudre, la farine et la levure. Ajoutez l'huile d'olive et mélangez.",
+      "Montez les blancs en neige et incorporez-les délicatement.",
+      "Versez la pâte dans un moule à cake (24 cm de long) beurré et parsemez d'amandes effilées. Enfournez pour 25 à 30 min à 180 °C. Laissez tiédir.",
+      "Préparez le sirop. Pressez l'orange et mélangez le jus avec le xylitol. Nappez-en le cake."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 128,
+      "confidence": 0.9,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.59 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Mini-banana bread). Préparation 15 min + cuisson 25 à 30 min (30 retenus). Personnes « 7 à 8 »: 8 retenu. L'huile d'olive perd son goût particulier à la cuisson. Moule à cake de 24 cm, beurré."
+    }
+  },
+  {
+    "id": "d1-p126-muffins-aux-pepites-de-chocolat-et-noisettes",
+    "name": "Muffins aux pépites de chocolat et noisettes",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 30,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lait d'amande",
+        "amount": 120,
+        "unit": "ml",
+        "stores": [],
+        "note": "Lait d'amande (ou autre)"
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Beurre (ou de margarine)"
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 30,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines, la levure et les amandes en poudre. Faites un trou au centre et incorporez les œufs un à un.",
+      "Ajoutez le lait d'amande, puis le miel et le sirop d'agave. Mélangez doucement avec une cuillère en bois. Faites fondre le beurre et incorporez-le.",
+      "Quand le mélange est bien homogène, ajoutez les pépites de chocolat en remuant délicatement.",
+      "Versez la pâte dans des moules à muffins et parsemez de noisettes concassées. Enfournez pour 20 min à 180 °C. Attendez 10 min avant de démouler."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 126,
+      "confidence": 0.9,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.59 AM (2).jpeg",
+      "notes": "Préparation 10 min + cuisson 20 min + 10 min avant de démouler. PORTIONS = 8 muffins. #Rapide. Petit conseil: remplacer le miel et le sirop d'agave par 45 g de xylitol pour un IG encore plus bas. Quantité de lait d'amande lue 12 cl (= 120 ml): à vérifier."
+    }
+  },
+  {
+    "id": "d1-p124-tartelettes-aux-fraises-et-creme-d-amande",
+    "name": "Tartelettes aux fraises et crème d'amande",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Pâte sablée",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pâte sablée (voir recette p. 116)"
+      },
+      {
+        "name": "Fraise",
+        "amount": 24,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou avoine)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Découpez 8 disques dans la pâte sablée. Garnissez-en des moules à tartelettes et enfournez pour 15 min à 180 °C. Laissez refroidir.",
+      "Préparez la crème d'amande. Dans une casserole, mélangez les jaunes d'œufs et le sirop d'agave avec un fouet. Ajoutez la boisson végétale et fouettez. Incorporez les amandes en poudre.",
+      "Placez la casserole à feu moyen-fort et faites chauffer en fouettant sans cesse jusqu'à épaississement de la crème. Retirez du feu et ajoutez le beurre qui va fondre. Mélangez, puis laissez refroidir.",
+      "Mettez généreusement de la crème d'amande dans les tartelettes refroidies, puis complétez avec des fraises et de la menthe."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 124,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.56.59 AM (3).jpeg",
+      "notes": "Préparation 25 min + cuisson 15 min. La pâte sablée renvoie à la recette de la page 116 du même livre (non incluse ici). Petit conseil: fraises et menthe remplaçables par de la poire et des pépites de chocolat noir."
+    }
+  },
+  {
+    "id": "d1-p122-houmous-de-pois-chiches",
+    "name": "Houmous de pois chiches",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Rapide",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 5,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Pois chiches",
+        "amount": 250,
+        "unit": "g",
+        "stores": [],
+        "note": "Pois chiches (cuits)"
+      },
+      {
+        "name": "Purée de sésame blanc",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Purée de sésame blanc (tahin)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Délayez la crème de sésame dans 10 cl d'eau jusqu'à obtenir une texture lisse.",
+      "Mixez avec le reste des ingrédients. Vous pouvez ajouter des épices si vous le souhaitez : cumin, curcuma, paprika..."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 122,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.00 AM.jpeg",
+      "notes": "Section « Sauces et crèmes d'accompagnement ». Trois recettes sur la même page (Caviar d'aubergines express, Sauce au yaourt). #SansGluten #Vegan #Rapide. Idéal avec des falafels, en apéro sur des crackers ou pour accompagner une salade. Eau 10 cl = 100 ml."
+    }
+  },
+  {
+    "id": "d1-p122-caviar-d-aubergines-express",
+    "name": "Caviar d'aubergines express",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Rapide",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "amount": 500,
+        "unit": "g",
+        "stores": [],
+        "note": "Aubergine (environ 2)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Citron",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Eau (1 grand verre pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Épluchez et coupez les aubergines en cubes. Mettez-les dans un plat en verre avec 1 grand verre d'eau. Faites chauffer au micro-ondes 9 à 10 min à 850 W. Mélangez à mi-cuisson.",
+      "Égouttez bien les aubergines et mixez-les dans un blender avec l'ail en morceaux, le jus de citron, l'huile et le cumin. Salez et poivrez. Laissez refroidir avant de déguster."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 122,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.00 AM.jpeg",
+      "notes": "Trois recettes sur la même page. Préparation 5 min + cuisson 10 min. #SansGluten #Vegan #Rapide. Huile « 4 à 5 c. à soupe »: 4 retenues. Idéal en apéro sur des crackers ou pour accompagner une salade."
+    }
+  },
+  {
+    "id": "d1-p122-sauce-au-yaourt",
+    "name": "Sauce au yaourt",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 5,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fromage blanc",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Coriandre (fraîche, en grande quantité)"
+      }
+    ],
+    "instructions": [
+      "Ciselez l'échalote. Mélangez-la avec le yaourt et le fromage blanc.",
+      "Ajoutez la coriandre ciselée, du sel et du poivre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 122,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.00 AM.jpeg",
+      "notes": "Trois recettes sur la même page. #Rapide #SansGluten. Idéal pour accompagner des brochettes de poulet au curry, des falafels ou pour remplacer une sauce salade légère."
+    }
+  },
+  {
+    "id": "d1-p120-creme-d-avocat",
+    "name": "Crème d'avocat",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Rapide",
+      "Cuisine mexicaine"
+    ],
+    "time": 3,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Avocat",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Écrasez l'avocat à la fourchette. Ajoutez le jus de citron, le cumin, du sel et du poivre. Mélangez bien et servez aussitôt."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 120,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.00 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Ktipiti). Personnes « 2 à 3 »: 2 retenu. #Rapide #SansGluten #Vegan. Idéal pour accompagner une salade, sur des aubergines, avec un steak haché, dans des crêpes mexicaines."
+    }
+  },
+  {
+    "id": "d1-p120-ktipiti-creme-poivrons-et-feta",
+    "name": "Ktipiti (crème poivrons et feta)",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine grecque"
+    ],
+    "time": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Poivron rouge",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Feta",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Gousse d'ail (petite)"
+      },
+      {
+        "name": "Paprika doux",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Basilic (ou menthe)"
+      },
+      {
+        "name": "Pignons de pin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez les poivrons en 2, retirez les graines, badigeonnez-les d'huile et enfournez pour 20 min à 200 °C. Laissez refroidir.",
+      "Mixez les poivrons, l'ail, la feta, le yaourt, le paprika et du poivre doucement pour garder des petits morceaux.",
+      "Ajoutez du basilic et mélangez à la cuillère. Servez éventuellement avec des pignons de pin."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 120,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.00 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 20 min. #Rapide #SansGluten. Idéal pour accompagner une salade, sur des œufs durs; possible d'utiliser des poivrons surgelés déjà grillés pour gagner du temps."
+    }
+  },
+  {
+    "id": "d1-p118-pain-aux-graines",
+    "name": "Pain aux graines",
+    "category": "PAIN",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Petit-déjeuner"
+    ],
+    "time": 70,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Flocons de sarrasin",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Flocons de sarrasin (en magasin bio, ou farine de sarrasin)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Psyllium",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sel (1 petite c. à café)"
+      },
+      {
+        "name": "Eau",
+        "amount": 400,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Lin brun",
+        "amount": 70,
+        "unit": "g",
+        "stores": [],
+        "note": "Lin brun (si possible moulu)"
+      },
+      {
+        "name": "Graines de tournesol",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de courge",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de chia",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (concassées)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les ingrédients secs y compris le mélange de graines, puis ajoutez l'eau et l'huile. Malaxez quelques secondes à la main. La pâte est épaisse et collante, c'est normal.",
+      "Tassez la pâte dans un moule à cake en silicone (24 cm de long).",
+      "Enfournez pour 1 h à 180 °C. Au bout de 30 min, retournez le pain sur une plaque, retirez le moule et continuez la cuisson de l'autre côté."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 118,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.01 AM.jpeg",
+      "notes": "Section « Pâtes à tarte, à pizza, à crumble et pains ». Préparation 10 min + cuisson 1 h. PORTIONS = 1 pain. #SansGluten. Petit conseil: remplacer le psyllium par un gel chia (25 g de chia + 100 g d'eau, 15 min, puis n'ajouter que 300 g d'eau); flocons de sarrasin remplaçables par des flocons d'avoine (mais ils contiennent du gluten). Bon à savoir: ne contient que de bonnes graisses et des glucides à IG bas; à déguster en toast avec du chèvre frais et de l'avocat. Eau 400 g; huile 5 cl = environ 50 g."
+    }
+  },
+  {
+    "id": "d1-p116-pate-brisee",
+    "name": "Pâte brisée",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 65,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez tous les ingrédients et malaxez avec les mains. Rajoutez un peu d'eau si la pâte est trop sèche ou de la farine si elle est trop collante.",
+      "Sur une feuille de papier sulfurisé, étalez la pâte au rouleau, puis mettez-la dans un moule à tarte."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 116,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.01 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Pâte sablée). PORTIONS = 1 pâte. #Rapide #Vegan. Variante: 50 g d'orge et 50 g de sarrasin pour varier les goûts."
+    }
+  },
+  {
+    "id": "d1-p116-pate-sablee",
+    "name": "Pâte sablée",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de coco désodorisée (ou beurre fondu)"
+      },
+      {
+        "name": "Eau",
+        "amount": 55,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine avec les amandes en poudre, le sucre et le sel. Ajoutez l'huile fondue, puis l'eau.",
+      "Malaxez avec les mains. Rajoutez un peu d'eau si la pâte est trop sèche ou de la farine si elle est trop collante.",
+      "Formez une boule et réservez-la au réfrigérateur 30 min (elle sera alors plus malléable, car l'huile de coco va durcir).",
+      "Sur une feuille de papier sulfurisé, étalez la pâte au rouleau, puis mettez-la dans un moule à tarte."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 116,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.01 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + repos 30 min. PORTIONS = 1 pâte. #Rapide #Vegan. Eau « 50 à 60 g »: 55 retenus."
+    }
+  },
+  {
+    "id": "d1-p114-terrine-de-haricots-verts-feta-et-menthe",
+    "name": "Terrine de haricots verts, feta et menthe",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine grecque"
+    ],
+    "time": 175,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Haricots verts",
+        "amount": 240,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Feta",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Feuille de menthe",
+        "amount": 12,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Oignon (petit)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 200,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (cajou, épeautre, avoine...)"
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Paprika",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites cuire les haricots verts à l'eau.",
+      "Émincez l'oignon et hachez l'ail. Faites-les revenir dans une poêle huilée pendant 3 min.",
+      "Battez les œufs avec la crème végétale et ajoutez la feta émiettée, la menthe ciselée et le cumin. Salez et poivrez.",
+      "Dans un moule à cake en silicone (24 cm de long), versez une moitié de la préparation, puis mettez une moitié des haricots verts bien rangés dans la longueur.",
+      "Versez le reste de la préparation, puis rangez les haricots restants. Enfournez pour 35 à 40 min à 190 °C. Laissez refroidir et mettez au frais 2 h avant de démouler. Servez saupoudré de paprika."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 114,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.01 AM (2).jpeg",
+      "notes": "Section « Galettes, gaufres et cakes salés ». Préparation 15 min + cuisson 35 à 40 min (40 retenues) + repos 2 h. #SansGluten. Petit conseil: haricots verts remplaçables par des courgettes précuites à la poêle. Menthe « 10 à 15 feuilles »: 12 retenues. Sauce d'accompagnement suggérée: sauce tomate ou sauce verte (200 g d'épinards, 50 g de chèvre frais, 5 cl de crème végétale, 1 c. à café d'huile d'olive). Crème 20 cl = 200 ml."
+    }
+  },
+  {
+    "id": "d1-p112-cake-au-thon-olives-et-pesto",
+    "name": "Cake au thon, olives et pesto",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 40,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Thon au naturel",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Thon au naturel (en conserve)"
+      },
+      {
+        "name": "Olives",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Olives vertes dénoyautées"
+      },
+      {
+        "name": "Pesto",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Pesto (à 30 % de basilic)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de lentilles",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine de lentilles (ou à défaut de pois chiche)"
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique (11 g)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (épeautre, cajou ou avoine)"
+      },
+      {
+        "name": "Emmental râpé",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un récipient, mettez les farines et la levure. Ajoutez les œufs et mélangez.",
+      "Versez l'huile et le pesto, puis la boisson végétale. Mélangez bien entre chaque ajout. Incorporez l'emmental, le thon émietté et les olives en morceaux.",
+      "Versez la préparation dans un moule à cake (24 cm de long) et enfournez pour 30 min à 190 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 112,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.01 AM (3).jpeg",
+      "notes": "Section « Galettes, gaufres et cakes salés ». Préparation 10 min + cuisson 30 min. Petit conseil: à déguster tiède, nature, avec un coulis de tomates ou tartiné de chèvre frais; idéal pour remplacer le pain et accompagner des salades. Pesto « à 30 % de basilic »."
+    }
+  },
+  {
+    "id": "d1-p110-galettes-de-champignons",
+    "name": "Galettes de champignons",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 20,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Champignon de Paris",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Farine de sarrasin",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines germées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Hachez très finement les champignons. Émincez l'oignon et l'échalote et faites-les revenir dans une poêle huilée 3 min. Ajoutez les champignons et poursuivez la cuisson 2 min.",
+      "Dans un récipient, battez les œufs, ajoutez la farine et le cumin, mélangez. Incorporez le mélange aux champignons.",
+      "Dans une poêle huilée, déposez 1 c. à soupe bombée de la préparation et faites chauffer à feu moyen, puis retournez la galette pour continuer la cuisson de l'autre côté. Renouvelez l'opération jusqu'à épuisement de la pâte.",
+      "Tartinez chaque galette d'un peu de chèvre frais et décorez éventuellement de graines germées. Servez avec une salade ou une portion de légumes."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 110,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.02 AM.jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Galettes de chou-fleur). Préparation 10 min + cuisson 10 min. PORTIONS = 8 galettes. #Rapide #SansGluten. Servir avec une salade ou une portion de légumes."
+    }
+  },
+  {
+    "id": "d1-p110-galettes-de-chou-fleur",
+    "name": "Galettes de chou-fleur",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 13,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Chou-fleur",
+        "amount": 300,
+        "unit": "g",
+        "stores": [],
+        "note": "Chou-fleur (cuit)"
+      },
+      {
+        "name": "Farine de pois chiche",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Son d'avoine (ou farine de pois chiche pour une recette sans gluten)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Reblochon",
+        "amount": 65,
+        "unit": "g",
+        "stores": [],
+        "note": "Reblochon (ou autre fromage)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Mixez tous les ingrédients sauf le fromage dans un blender. Coupez le reblochon en petits morceaux et ajoutez-le à la pâte.",
+      "Dans une poêle huilée, déposez 1 c. à soupe bombée de la préparation et étalez-la en forme de galette. Faites cuire 5 à 8 min à feu moyen, puis retournez délicatement la galette à l'aide d'une large spatule et faites cuire l'autre côté. Renouvelez l'opération jusqu'à épuisement de la pâte.",
+      "Dégustez avec une salade, du jambon ou ce que vous voulez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 110,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.02 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 5 min + cuisson 8 min. PORTIONS = 6 galettes. #Rapide #SansGluten (avec farine de pois chiche à la place du son d'avoine). À déguster avec une salade, du jambon..."
+    }
+  },
+  {
+    "id": "d1-p108-galettes-de-courgette-saumon-fume-et-creme-d-avocat",
+    "name": "Galettes de courgette, saumon fumé et crème d'avocat",
+    "category": "APERO",
+    "types": [
+      "Poisson",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 20,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Courgette (moyenne, 200 g environ)"
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou, avoine ou soja)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Saumon fumé",
+        "amount": 7,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Saumon fumé (tranche)"
+      },
+      {
+        "name": "Avocat",
+        "amount": 3.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines germées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines germées d'alfalfa"
+      },
+      {
+        "name": "Graines de courge",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les flocons et le son d'avoine, salez et poivrez. Ajoutez les œufs, puis la boisson végétale et l'ail haché.",
+      "Râpez finement la courgette, pressez pour enlever un peu de jus, puis incorporez-la.",
+      "Dans une poêle huilée, déposez de la pâte en forme de galettes et faites-les dorer de chaque côté. Attendez que ce soit suffisamment cuit pour retourner les galettes.",
+      "Préparez la crème d'avocat. Écrasez l'avocat à la fourchette, puis versez un peu de jus de citron et ajoutez du cumin, du sel et du poivre.",
+      "Sur chaque galette, déposez du saumon fumé, de la crème d'avocat et des graines germées. Parsemez de graines de courge et de basilic."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 108,
+      "confidence": 0.9,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.02 AM (1).jpeg",
+      "notes": "Préparation 15 min + cuisson 5 min. PORTIONS = 7 galettes. #Rapide. Les quantités d'accompagnement (indiquées « par galette » dans le livre) ont été multipliées par 7: saumon fumé 7 tranches, avocat 3,5 (arrondi à vérifier). Bon à savoir: attendre que la galette refroidisse pour que l'IG baisse un peu. Courgette moyenne = 200 g environ."
+    }
+  },
+  {
+    "id": "d1-p104-curry-de-patate-douce-courgette-et-crevettes",
+    "name": "Curry de patate douce, courgette et crevettes",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine indienne"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Patate douce",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Courgette",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crevette",
+        "amount": 16,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Crevette (grosse)"
+      },
+      {
+        "name": "Champignon de Paris",
+        "amount": 6,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 200,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Cacahuètes",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": [],
+        "note": "Cacahuètes (grillées sans sel)"
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez la patate douce épluchée et la courgette en cubes. Faites-les cuire 10 min à l'eau.",
+      "Dans une grande casserole, faites revenir les champignons et 1 gousse d'ail hachée avec 1 c. à soupe d'huile pendant 1 min. Ajoutez les tomates et la crème de coco, puis les épices. Salez et poivrez bien. Mélangez et faites cuire 2 min.",
+      "Ajoutez ensuite les légumes bien égouttés et laissez mijoter 3 min. Ajustez en curry si besoin.",
+      "Décortiquez les crevettes et faites-les sauter à la poêle avec 1 gousse d'ail hachée et 1 c. à soupe d'huile pendant quelques minutes.",
+      "Répartissez le curry dans les assiettes, parsemez de cacahuètes concassées et de coriandre, puis ajoutez les crevettes."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 104,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.02 AM (2).jpeg",
+      "notes": "Section « Plats avec viande ou poisson ». Préparation 25 min + cuisson 20 min. #SansGluten. Crème de coco 20 cl = 200 ml."
+    }
+  },
+  {
+    "id": "d1-p102-poivrons-farcis-au-quinoa-et-saumon-fume",
+    "name": "Poivrons farcis au quinoa et saumon fumé",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 55,
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Poivron rouge",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Quinoa cuit",
+        "amount": 110,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Saumon fumé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Yaourt grec de brebis (ou fromage blanc)"
+      },
+      {
+        "name": "Pesto",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Pesto (à 30 % de basilic)"
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez les chapeaux des poivrons et retirez les pépins. Déposez-les sur une plaque recouverte d'un tapis antiadhésif, arrosez d'huile, salez et poivrez. Enfournez pour 20 min à 200 °C.",
+      "Pendant ce temps, fouettez l'œuf, puis ajoutez le yaourt, le quinoa, le pesto, le cumin et du poivre. Mélangez bien. Coupez le saumon fumé en lanières et ajoutez-le à la préparation.",
+      "Remplissez les poivrons de farce et continuez la cuisson 20 min à 200 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 102,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.03 AM.jpeg",
+      "notes": "Préparation 15 min + cuisson 40 min. #SansGluten. Petit conseil: à la place des poivrons, farcir des courgettes rondes ou des tomates."
+    }
+  },
+  {
+    "id": "d1-p100-chirashi-saumon-et-lentilles",
+    "name": "Chirashi saumon et lentilles",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine japonaise"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Saumon",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pavé de saumon (surgelé)"
+      },
+      {
+        "name": "Sauce soja",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Sauce soja salée"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Sirop d'agave (ou miel d'acacia)"
+      },
+      {
+        "name": "Lentilles vertes cuites",
+        "amount": 500,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Avocat",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Tomate cerise",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Vinaigrette",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines de sésame (grillées)"
+      }
+    ],
+    "instructions": [
+      "Mélangez la sauce soja, l'huile, le jus de citron, le sirop d'agave et du poivre.",
+      "Décongelez le saumon à moitié (plus facile à couper) et détaillez-le en gros cubes. Mélangez-le avec la marinade et réservez 30 min au frais.",
+      "Préparez la garniture. Mélangez les lentilles avec les échalotes hachées et assaisonnez avec une vinaigrette.",
+      "Composez les bols avec les cubes de saumon, les lentilles, un peu d'avocat et quelques tomates cerises. Parsemez généreusement le saumon de sésame."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 100,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.03 AM (1).jpeg",
+      "notes": "Préparation 15 min + repos 30 min. #SansGluten. Le poisson doit être surgelé pour éliminer les éventuels parasites; lentilles remplaçables par du riz basmati (IG un peu plus élevé). Lentilles à prévoir cuites la veille. Échalotes « 3 ou 4 »: 3 retenues. Avocat, tomates cerises, vinaigrette et sésame sans quantité précise dans le livre."
+    }
+  },
+  {
+    "id": "d1-p98-ceviche-de-merlu-et-frites-de-patate-douce",
+    "name": "Ceviche de merlu et frites de patate douce",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine mexicaine"
+    ],
+    "time": 75,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Filet de merlu",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Filet de merlu (surgelé, ou autre poisson blanc)"
+      },
+      {
+        "name": "Patate douce",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Patate douce (petite)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Citron vert",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lait de coco fluide",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Tomate",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Concombre",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la marinade. Mélangez le jus et le zeste du citron vert, le lait de coco et l'huile d'olive. Ajoutez le gingembre, salez et poivrez.",
+      "Coupez la tomate et le concombre en petits morceaux, ciselez de la coriandre et ajoutez-les.",
+      "Décongelez le poisson quasi entièrement et coupez-le en morceaux. Plongez-le dans la marinade et réservez 30 min au réfrigérateur.",
+      "Épluchez et coupez la patate douce en forme de frites. Mettez les frites sur une plaque recouverte d'un tapis antiadhésif et arrosez d'un peu d'huile. Salez et poivrez. Enfournez pour 25 min à 190 °C.",
+      "Servez les frites avec le poisson mariné."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 98,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.03 AM (2).jpeg",
+      "notes": "Préparation 20 min + repos 30 min + cuisson 25 min. #SansGluten. Le poisson doit être surgelé pour éliminer les éventuels parasites; piment facultatif dans la marinade. Lait de coco 10 cl = 100 ml."
+    }
+  },
+  {
+    "id": "d1-p96-quiche-aux-courgettes-chevre-et-bacon",
+    "name": "Quiche aux courgettes, chèvre et bacon",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 70,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Pâte brisée",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pâte brisée (voir recette p. 116)"
+      },
+      {
+        "name": "Courgette",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Courgette (petite)"
+      },
+      {
+        "name": "Bûche de chèvre",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Allumettes de bacon",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 200,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (avoine, cajou ou soja)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Thym",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Étalez la pâte brisée sur du papier sulfurisé et garnissez-en un moule à tarte (Ø 30 cm). Faites-la cuire à blanc au four 10 min à 200 °C.",
+      "Coupez les courgettes en rondelles et faites-les cuire à la poêle avec l'huile 10 à 15 min.",
+      "Dans un bol, fouettez les œufs avec la crème végétale, salez et poivrez, ajoutez du thym.",
+      "Déposez les courgettes sur la pâte, ajoutez le bacon, puis la préparation. Coupez le chèvre en rondelles et disposez-le sur la quiche. Enfournez pour 20 min à 180 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 96,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.04 AM.jpeg",
+      "notes": "Section « Plats avec viande ou poisson ». Deux recettes sur la même page (l'autre: Quiche au saumon et aux épinards). Préparation 25 min + cuisson 40 à 45 min (45 retenues). Utilise la pâte brisée de la page 116. Crème 20 cl = 200 ml. Moule à tarte Ø 30 cm."
+    }
+  },
+  {
+    "id": "d1-p96-quiche-au-saumon-et-aux-epinards",
+    "name": "Quiche au saumon et aux épinards",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 55,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Pâte brisée",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pâte brisée (voir recette p. 116)"
+      },
+      {
+        "name": "Saumon",
+        "amount": 320,
+        "unit": "g",
+        "stores": [],
+        "note": "Saumon frais"
+      },
+      {
+        "name": "Épinards hachés",
+        "amount": 350,
+        "unit": "g",
+        "stores": [],
+        "note": "Épinards hachés (surgelés)"
+      },
+      {
+        "name": "Échalote",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 200,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (avoine, soja, cajou...)"
+      },
+      {
+        "name": "Fromage blanc",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Gruyère râpé",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Étalez la pâte brisée sur du papier sulfurisé et garnissez-en un moule à tarte (Ø 30 cm). Faites-la cuire à blanc au four 10 min à 200 °C.",
+      "Pendant ce temps, faites précuire le saumon avec l'échalote émincée 3 min dans une poêle huilée. Décongelez les épinards.",
+      "Dans un récipient, battez les œufs avec la crème végétale et le fromage blanc. Ajoutez les épinards et le gruyère. Salez et poivrez.",
+      "Déposez le saumon en morceaux sur la pâte et versez la préparation. Enfournez pour 20 à 25 min à 200 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 96,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.04 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 20 min + cuisson 30 à 35 min (35 retenues). Utilise la pâte brisée de la page 116. Petit conseil: remplacer les épinards par 2 ½ blancs de poireau revenus dans une poêle huilée jusqu'à ce qu'ils soient fondants. Crème 20 cl = 200 ml."
+    }
+  },
+  {
+    "id": "d1-p94-gratin-de-chou-fleur-a-la-fourme-d-ambert",
+    "name": "Gratin de chou-fleur à la fourme d'Ambert",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chou-fleur",
+        "amount": 500,
+        "unit": "g",
+        "stores": [],
+        "note": "Chou-fleur (cuit)"
+      },
+      {
+        "name": "Fourme d'Ambert",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de blé T150)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 400,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (cajou, avoine...)"
+      },
+      {
+        "name": "Allumettes de bacon",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites rissoler l'oignon émincé dans une poêle huilée.",
+      "Dans un récipient, mettez la farine et ajoutez 1 œuf. Mélangez doucement pour éviter les grumeaux, puis ajoutez les autres œufs. Versez la boisson végétale petit à petit et mélangez. Salez et poivrez.",
+      "Dans un plat à gratin, déposez le chou-fleur cuit, le bacon, l'oignon et le fromage en petits morceaux. Versez la préparation et enfournez pour 20 min à 200 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 94,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.04 AM (1).jpeg",
+      "notes": "Préparation 10 à 15 min (15 retenues) + cuisson 25 min. Bon à savoir: le chou-fleur a un IG très bas et remplace très bien les pommes de terre. Boisson végétale 40 cl = 400 ml."
+    }
+  },
+  {
+    "id": "d1-p92-tajine-de-poulet-aux-olives",
+    "name": "Tajine de poulet aux olives",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine marocaine"
+    ],
+    "time": 50,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Escalope de poulet",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Olives",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Olives vertes dénoyautées"
+      },
+      {
+        "name": "Oignon",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Courgette",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 6,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Bouillon cube de poule",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Cannelle",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 250,
+        "unit": "ml",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites rissoler les oignons, l'ail, les courgettes et l'aubergine en petits morceaux avec 4 c. à soupe d'huile et 2 c. à soupe d'eau 10 min à couvert.",
+      "Ajoutez les tomates, le bouillon dilué dans 25 cl d'eau, le reste d'huile et les épices. Laissez mijoter 10 min à couvert.",
+      "Ajoutez le poulet coupé en petits morceaux. Laissez mijoter à feu doux 10 min. Ajoutez les olives, puis laissez encore 5 min sur le feu."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 92,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.04 AM (2).jpeg",
+      "notes": "Préparation 15 min + cuisson 35 min. #SansGluten. Petit conseil: servir tel quel ou avec des céréales à IG bas (épeautre, riz complet, semoule complète, quinoa). Eau: 2 c. à soupe pour la cuisson des légumes (non listée) + 25 cl (250 ml) pour diluer le bouillon."
+    }
+  },
+  {
+    "id": "d1-p90-flans-de-brocolis-et-dinde-marinee",
+    "name": "Flans de brocolis et dinde marinée",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 120,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "amount": 600,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (cajou, soja ou avoine)"
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chèvre frais (type Chavroux)"
+      },
+      {
+        "name": "Mélange d'épices mexicaines",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Escalope de dinde",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Sauce tomate",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème de coco légère (ou autre)"
+      }
+    ],
+    "instructions": [
+      "Préparez la dinde marinée. Coupez les escalopes en morceaux. Arrosez d'huile, saupoudrez de curry et de cumin et parsemez d'ail haché. Laissez mariner 1 h au réfrigérateur.",
+      "Faites cuire les brocolis en bouquets 20 min à l'eau.",
+      "Pendant ce temps, faites cuire la viande au barbecue ou au four. Parsemez éventuellement de coriandre.",
+      "Préparez les flans. Battez les œufs, ajoutez la crème végétale et le chèvre frais, puis les épices. Salez et poivrez.",
+      "Écrasez grossièrement les brocolis à la fourchette et incorporez-les à la préparation. Versez dans 7 ou 8 moules individuels et enfournez pour 20 min à 180 °C.",
+      "Préparez la sauce express en mélangeant tous les ingrédients. Réchauffez-la au micro-ondes et servez-la avec la viande."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 90,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.05 AM.jpeg",
+      "notes": "Préparation 20 min + cuisson 40 min + repos 1 h (marinade). #SansGluten. Moules individuels: 7 à 8. Les épices cumin et curry de la dinde sont sans quantité; le cumin de la sauce aussi."
+    }
+  },
+  {
+    "id": "d1-p88-wok-a-la-cantonaise-aux-pleurotes-et-tofu",
+    "name": "Wok à la cantonaise aux pleurotes et tofu",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine chinoise"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Riz basmati",
+        "amount": 140,
+        "unit": "g",
+        "stores": [],
+        "note": "Riz basmati (ou 500 g de riz de konjac)"
+      },
+      {
+        "name": "Pleurotes",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Tofu",
+        "amount": 175,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Petits pois",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Allumettes de jambon",
+        "amount": 70,
+        "unit": "g",
+        "stores": [],
+        "note": "Allumettes de jambon (facultatif)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Sauce soja",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile de sésame",
+        "amount": 1.5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites cuire séparément le riz et les petits pois à l'eau.",
+      "Dans une poêle, faites sauter les champignons et l'oignon émincé avec 2 c. à soupe d'huile d'olive et 1 c. à soupe de sauce soja jusqu'à ce qu'ils soient dorés. Poussez-les sur le côté.",
+      "Dans un bol, battez les œufs à la fourchette et ajoutez-les dans la poêle. Faites-les cuire comme des œufs brouillés, puis coupez-les en lanières. Remettez-les dans la poêle et mélangez avec les champignons.",
+      "Ajoutez ensuite le riz, les petits pois, le tofu en cubes et éventuellement les allumettes de jambon. Versez le reste d'huile d'olive et de sauce soja, l'huile de sésame.",
+      "Poivrez, mélangez et réchauffez 5 min à feu moyen. Servez avec de la coriandre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 88,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.05 AM (1).jpeg",
+      "notes": "Préparation 20 min + cuisson 25 min. #SansGluten. Tofu « 150 à 200 g »: 175 retenus. Version avec jambon (facultatif); tofu remplaçable par du poulet. Bon à savoir: le konjac est faible en calories et a un IG quasi nul (riz de konjac 500 g possible à la place du riz basmati)."
+    }
+  },
+  {
+    "id": "d1-p86-poulet-a-la-mexicaine-et-patates-douces-roties",
+    "name": "Poulet à la mexicaine et patates douces rôties",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine mexicaine"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Escalope de poulet",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Patate douce",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Poivron jaune",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Mélange d'épices mexicaines",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Cheddar râpé",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Cheddar râpé (ou gruyère râpé)"
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Tomate",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez les patates douces en 2 dans la longueur et faites-les cuire au four avec la peau 30 min à 210 °C avec un peu d'huile, du sel et du poivre.",
+      "Pendant ce temps, faites rissoler le poivron en morceaux et l'oignon émincé dans une poêle huilée 5 min. Ajoutez les épices et le poulet en petits morceaux, et continuez la cuisson jusqu'à ce que la viande soit cuite. Parsemez de cheddar râpé et laissez fondre.",
+      "Dans chaque assiette, déposez une moitié de patate douce et la garniture au poulet. Ajoutez des morceaux de tomate, 2 c. à soupe de yaourt et de la coriandre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 86,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.05 AM (2).jpeg",
+      "notes": "Section « Plats avec viande ou poisson ». Préparation 15 min + cuisson 30 min. #SansGluten. Petit conseil: remplacer le poulet par du bœuf haché. Cheddar, épices, coriandre et huile sans quantité précise dans le livre."
+    }
+  },
+  {
+    "id": "d1-p84-carbonara-healthy-de-courgettes",
+    "name": "Carbonara healthy de courgettes",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 15,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "amount": 600,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bacon",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Bacon (tranche fine, ou lardons cuits ou dés de jambon)"
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.25,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Parmesan (copeaux)"
+      },
+      {
+        "name": "Noix",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez les courgettes en spaghettis à l'aide d'une lame adaptée ou utilisez un économe pour les couper en forme de tagliatelles.",
+      "Dans une poêle, faites cuire les spaghettis de courgettes avec l'ail haché et l'huile pendant 5 à 7 min. Salez et poivrez.",
+      "Répartissez les courgettes dans les assiettes, ajoutez le parmesan et le bacon en morceaux, 1 jaune d'œuf cru au centre et parsemez éventuellement de noix et de coriandre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 84,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.06 AM.jpeg",
+      "notes": "Préparation 10 min + cuisson 5 min. #Rapide #SansGluten. Bacon « 3 ou 4 fines tranches »: 3 retenues (ou lardons cuits ou dés de jambon). Petit conseil: pour les enfants, mélanger des spaghettis de blé complet et de courgettes. Parmesan, noix et coriandre sans quantité précise."
+    }
+  },
+  {
+    "id": "d1-p82-aubergine-farcie-a-la-feta",
+    "name": "Aubergine farcie à la feta",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine grecque"
+    ],
+    "time": 52,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Aubergine (grosse)"
+      },
+      {
+        "name": "Feta",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Sauce tomate",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Thym",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Basilic (ou coriandre)"
+      }
+    ],
+    "instructions": [
+      "Coupez l'aubergine en 2 dans la longueur. Avec un couteau, quadrillez profondément la chair. Étalez la moitié de l'huile sur chaque face, poivrez et enfournez pour 25 à 30 min à 200 °C.",
+      "Grattez délicatement la chair et mélangez-la avec la feta en morceaux, la sauce tomate, l'ail haché et du thym. Poivrez, ne salez pas (la feta contient beaucoup de sel).",
+      "Remplissez les moitiés d'aubergine de farce et réchauffez 10 min au four à 160 °C. Parsemez de basilic et servez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 82,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.08 AM.jpeg",
+      "notes": "Section « Plats végétariens et accompagnements ». Préparation 12 min + cuisson 35 à 40 min (40 retenues). #SansGluten. Petits conseils: servir avec un œuf au plat, des graines de courge et de la salade; cuire les aubergines la veille pour gagner du temps. Ne pas saler la farce (la feta contient beaucoup de sel). Thym sans quantité."
+    }
+  },
+  {
+    "id": "d1-p80-tatin-d-oignons-et-de-fenouil",
+    "name": "Tatin d'oignons et de fenouil",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 65,
+    "servings": 5,
+    "ingredients": [
+      {
+        "name": "Oignon",
+        "amount": 5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Gros oignon"
+      },
+      {
+        "name": "Fenouil",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Thym",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Farine de sarrasin",
+        "amount": 110,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 90,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive pour la pâte",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la garniture. Épluchez les oignons. Coupez le fenouil en 4 et les oignons en 5 dans la longueur.",
+      "Dans une poêle à feu moyen, versez l'huile, ajoutez le fenouil et les oignons, puis versez le miel. Laissez dorer 20 min à couvert en remuant de temps en temps et en retournant les légumes 2 ou 3 fois.",
+      "Pendant ce temps, préparez la pâte. Mélangez les farines et le sel, ajoutez l'huile, l'eau et malaxez. Étalez rapidement la pâte au rouleau sur une feuille de papier sulfurisé.",
+      "Quand les légumes sont bien dorés, déposez-les dans un moule à manqué (Ø 25 cm), salez et poivrez. Parsemez de thym.",
+      "Recouvrez avec la pâte. Retirez le papier et repliez les bords vers l'intérieur. Enfournez pour 20 min à 200 °C, puis démoulez à l'envers."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 80,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.08 AM (1).jpeg",
+      "notes": "Préparation 25 min + cuisson 40 min. Personnes « 4 à 6 »: 5 retenues. Petit conseil: seulement des oignons (sans fenouil), ou ajouter 100 g d'allumettes de bacon si non végétarien. Bon à savoir: la pâte n'est pas très élastique; ne pas la prendre avec les mains mais la retourner avec le papier sur le moule. Moule à manqué Ø 25 cm. Le thym n'a pas de quantité."
+    }
+  },
+  {
+    "id": "d1-p78-lasagnes-de-butternut-aux-epinards",
+    "name": "Lasagnes de butternut aux épinards",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine italienne"
+    ],
+    "time": 65,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Courge butternut",
+        "amount": 600,
+        "unit": "g",
+        "stores": [],
+        "note": "Courge butternut (chair)"
+      },
+      {
+        "name": "Épinards hachés",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Épinards hachés (surgelés)"
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Chèvre frais (type Chavroux)"
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Bûche de chèvre",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gruyère râpé",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou farine de pois chiche pour une recette sans gluten)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou autre)"
+      },
+      {
+        "name": "Beurre",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez la courge butternut en rondelles fines de 5 mm. Faites-la cuire à l'eau 20 min, jusqu'à ce qu'elle soit tendre. Décongelez les épinards.",
+      "Pendant ce temps, préparez la béchamel. Dans une casserole, mélangez la farine avec 1 c. à soupe de boisson végétale (attention aux grumeaux) et ajoutez petit à petit le reste en fouettant. Mettez à feu moyen et fouettez jusqu'à ce que le mélange épaississe. Hors du feu, ajoutez le beurre qui va fondre, puis le yaourt. Salez et poivrez. Mélangez.",
+      "Dans un récipient, mélangez les épinards avec le chèvre frais et le yaourt.",
+      "Dans un plat à gratin, étalez une fine couche de béchamel, puis déposez une couche de butternut, une couche d'épinards et enfin des lamelles de chèvre. Recommencez 1 fois l'opération. Terminez par une couche de butternut et de la béchamel, puis parsemez de gruyère. Enfournez pour 15 min à 200 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 78,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.08 AM (2).jpeg",
+      "notes": "Préparation 30 min + cuisson 35 min. Variante sans gluten: farine de pois chiche à la place de la farine d'orge. Le yaourt est utilisé deux fois (½ dans la farce d'épinards, ½ dans la béchamel): 1 yaourt au total. Gruyère râpé sans quantité précise."
+    }
+  },
+  {
+    "id": "d1-p76-curry-de-legumes",
+    "name": "Curry de légumes",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine indienne"
+    ],
+    "time": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Courgette",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Épinards",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      },
+      {
+        "name": "Pois chiches",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Pois chiches (en conserve)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 4,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Coriandre en poudre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 150,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Purée de tomates",
+        "amount": 8,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez l'aubergine en petits morceaux et faites-la revenir à la poêle 10 min à couvert avec 3 c. à soupe d'huile et 4 c. à soupe d'eau.",
+      "Pendant ce temps, faites durcir les œufs.",
+      "Dans une casserole, faites rissoler l'oignon émincé et les courgettes en morceaux 5 min avec le reste d'huile. Ajoutez ensuite l'ail haché, les épinards, les épices et 1 petit verre d'eau. Terminez par l'aubergine cuite à la poêle. Salez et poivrez. Faites mijoter le tout 10 min en remuant.",
+      "Ajoutez les pois chiches rincés à l'eau, la crème de coco, la purée de tomates et continuez la cuisson encore 5 à 10 min. Poivrez pour bien rehausser le goût et servez avec les œufs durs."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 76,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.08 AM (3).jpeg",
+      "notes": "Section « Plats végétariens et accompagnements ». Préparation 15 min + cuisson 30 à 35 min (35 retenues). #SansGluten. Petit conseil: accompagner de 1 c. à soupe de ktipiti (p. 120) par personne. Crème de coco 15 cl = 150 ml. L'huile est répartie en 3 c. à soupe pour l'aubergine + le reste pour l'oignon et les courgettes (4 au total)."
+    }
+  },
+  {
+    "id": "d1-p74-chakchouka-de-haricots-rouges-au-poivron",
+    "name": "Chakchouka de haricots rouges au poivron",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 28,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Haricots rouges",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Haricots rouges (en conserve)"
+      },
+      {
+        "name": "Poivron",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Poivron (gros, ou mélange de poivrons surgelés)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Cumin",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Comté râpé",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Comté râpé (ou gruyère)"
+      }
+    ],
+    "instructions": [
+      "Coupez le poivron en lamelles et faites-le revenir dans une poêle huilée 10 min, jusqu'à ce qu'il soit tendre.",
+      "Ajoutez les haricots rouges, les tomates et le cumin. Salez et poivrez. Faites réchauffer 5 min.",
+      "Dans une autre poêle, faites cuire les œufs au plat et parsemez de comté. Quand le fromage est fondu, déposez les œufs sur les haricots rouges et le poivron."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 74,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.08 AM (4).jpeg",
+      "notes": "Préparation 10 min + cuisson 18 min. #SansGluten. Petit conseil: ajouter des oignons ou un peu de haricots verts. Poivron « ou un mélange de poivrons surgelés ». Comté râpé (ou gruyère) sans quantité précise."
+    }
+  },
+  {
+    "id": "d1-p72-bowl-fraicheur-et-falafels-maison",
+    "name": "Bowl fraîcheur et falafels maison",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Plat unique",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Concombre",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Concombre (petit)"
+      },
+      {
+        "name": "Champignon de Paris",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Radis",
+        "amount": 12,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Carotte",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Salade verte",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0.5,
+        "unit": "botte",
+        "stores": [],
+        "note": "Coriandre (ou persil)"
+      },
+      {
+        "name": "Houmous",
+        "amount": 8,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Houmous (voir recette p. 122)"
+      },
+      {
+        "name": "Pois chiches",
+        "amount": 250,
+        "unit": "g",
+        "stores": [],
+        "note": "Pois chiches (en conserve)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 0.25,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines de sésame (grillées)"
+      }
+    ],
+    "instructions": [
+      "Préparez les falafels. Dans un blender, mixez tous les ingrédients sauf le sésame. Salez et poivrez. Formez des boulettes et roulez-les dans le sésame. Enfournez pour 20 min à 185 °C.",
+      "Coupez le concombre en bâtonnets, les champignons et les radis en lamelles, râpez les carottes.",
+      "Dans chaque bol, déposez de la salade dans le fond, ajoutez les crudités, puis les falafels ainsi que 2 c. à soupe de houmous. Parsemez de coriandre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 72,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM.jpeg",
+      "notes": "Préparation 20 min + cuisson 20 min. #SansGluten #Vegan. Utilise le houmous de la page 122 (2 c. à soupe par bol: 8 c. à soupe au total)."
+    }
+  },
+  {
+    "id": "d1-p70-soupe-brocoli-et-courgettes",
+    "name": "Soupe brocoli et courgettes",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Végétal",
+      "Cuisine française"
+    ],
+    "time": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Brocoli (bouquet)"
+      },
+      {
+        "name": "Courgette",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Bouillon cube de légumes",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 100,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (avoine, cajou ou soja)"
+      },
+      {
+        "name": "Granola salé",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Granola salé (voir recette ci-dessous)"
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Chèvre frais (facultatif)"
+      },
+      {
+        "name": "Eau",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites rissoler l'oignon émincé avec l'huile. Ajoutez le brocoli, les courgettes en rondelles et le bouillon cube dissous dans 3 c. à soupe d'eau chaude. Couvrez d'eau jusqu'à un tiers et faites cuire 25 min.",
+      "En fin de cuisson, ajoutez la crème végétale, poivrez et mixez. Servez la soupe avec du granola salé dessus et, pour les gourmands, un peu de chèvre frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 70,
+      "confidence": 0.85,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (1).jpeg",
+      "notes": "Section « Soupes ». Numéro de page non visible, déduit (70) entre les pages 72 et 68. Préparation 10 min + cuisson 25 min. #Vegan (chèvre frais facultatif pour une recette vegan). Crème végétale 10 cl = 100 ml. Utilise le granola salé (voir recette suivante)."
+    }
+  },
+  {
+    "id": "d1-p70-granola-sale",
+    "name": "Granola salé",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 20,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Noix",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noix de cajou",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de courge",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Moutarde à l'ancienne",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Concassez grossièrement les oléagineux.",
+      "Mélangez tous les ingrédients secs, puis ajoutez la moutarde, l'huile, 2 c. à soupe d'eau et du sel, puis mélangez de nouveau.",
+      "Enfournez sur une plaque recouverte d'un tapis antiadhésif pour 15 min à 170 °C. Laissez refroidir.",
+      "Servez avec vos soupes, légumes et salades et même à l'apéritif."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 70,
+      "confidence": 0.8,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (1).jpeg",
+      "notes": "Encadré de la page « Soupe brocoli et courgettes » (numéro de page déduit). Cuisson 15 min à 170 °C; temps de préparation et nombre de portions non indiqués (estimés). Bon à savoir: l'IG du flocon d'avoine augmente à la cuisson mais baisse après refroidissement. Oléagineux 70 g = 20 g de noix + 20 g de noix de cajou + 15 g de noisettes + 15 g d'amandes; graines 45 g = 30 g de courge + 15 g de sésame."
+    }
+  },
+  {
+    "id": "d1-p68-soupe-champignons-chou-fleur-et-bleu",
+    "name": "Soupe champignons, chou-fleur et bleu",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Cuisine française"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Champignon de Paris",
+        "amount": 350,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chou-fleur",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fourme d'Ambert",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Oignon (petit)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 100,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (cajou, avoine, soja)"
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 500,
+        "unit": "ml",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Séparez le chou-fleur en bouquets et faites-le cuire à l'eau pendant 15 min.",
+      "Coupez les champignons en gros morceaux (réservez-en pour la décoration).",
+      "Dans une casserole, mettez le chou-fleur cuit, les champignons, l'oignon et l'ail émincés et le cumin avec 50 cl d'eau. Salez et poivrez. Faites cuire 20 min à feu doux.",
+      "Ajoutez le fromage et la crème végétale à la préparation, puis mixez. Ajoutez de l'eau si la texture est trop épaisse.",
+      "Servez la soupe parsemée de champignons réservés et éventuellement d'amandes effilées."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 68,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (2).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Soupe butternut, lentilles corail et tomates). Préparation 10 min + cuisson 35 min. Personnes « 3 ou 4 »: 4 retenues. #SansGluten. Crème 10 cl = 100 ml; eau 50 cl = 500 ml."
+    }
+  },
+  {
+    "id": "d1-p68-soupe-butternut-lentilles-corail-et-tomates",
+    "name": "Soupe butternut, lentilles corail et tomates",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Végétal",
+      "Cuisine indienne"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Courge butternut",
+        "amount": 400,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Lentilles corail",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (avec le jus, en conserve)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Oignon (petit)"
+      },
+      {
+        "name": "Épices indiennes",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Jambon sec",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Jambon sec (facultatif)"
+      },
+      {
+        "name": "Eau",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, mettez la courge épluchée et coupée en morceaux, les tomates, l'oignon émincé et les épices. Versez de l'eau à hauteur et faites cuire 15 min à feu doux.",
+      "Ajoutez les lentilles avec un peu d'eau et faites cuire encore 15 min.",
+      "Ajoutez la crème de coco, puis mixez. Salez et poivrez.",
+      "Parsemez la soupe d'amandes effilées, de coriandre et éventuellement de morceaux de jambon sec."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 68,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (2).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 15 min + cuisson 30 min. #SansGluten #Vegan (sans jambon sec). Variante: remplacer la courge par 2 blancs de poireaux. Crème de coco 10 cl = 100 ml."
+    }
+  },
+  {
+    "id": "d1-p66-verrines-de-chia-et-saumon-fume",
+    "name": "Verrines de chia et saumon fumé",
+    "category": "ENTREE",
+    "types": [
+      "Poisson",
+      "Cuisine française"
+    ],
+    "time": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Graines de chia",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Saumon fumé",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Saumon fumé (tranche)"
+      },
+      {
+        "name": "Lait de coco fluide",
+        "amount": 300,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Fromage frais",
+        "amount": 130,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Ciboulette",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Ciboulette (ou autres herbes)"
+      },
+      {
+        "name": "Tomate",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Graines germées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez le lait de coco avec le chia à l'aide d'un fouet. Attendez 5 min, puis mélangez de nouveau. Laissez gonfler 30 à 40 min au réfrigérateur. Fouettez ensuite de nouveau pour bien égrainer les graines.",
+      "Incorporez le fromage frais au pudding de chia et fouettez vigoureusement jusqu'à obtenir une texture lisse. Salez et poivrez. Parsemez de ciboulette.",
+      "Montez les verrines avec une couche de tomates en dés, une couche de crème de chia et une couche de saumon fumé. Décorez éventuellement de graines germées."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 66,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (3).jpeg",
+      "notes": "Section « Entrées ». Deux recettes sur la même page (l'autre: Biscuits salés au parmesan). Préparation 5 min + repos 40 min. #SansGluten. Lait de coco fluide 30 cl = 300 ml. Le lait de coco peut être remplacé par une autre boisson végétale neutre."
+    }
+  },
+  {
+    "id": "d1-p66-biscuits-sales-au-parmesan",
+    "name": "Biscuits salés au parmesan",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 25,
+    "servings": 12,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Parmesan (râpé)"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un saladier, mélangez la farine de blé, la farine d'orge, le parmesan et le sel. Ajoutez 25 g d'eau et l'huile d'olive. Malaxez avec les mains jusqu'à obtenir une pâte homogène.",
+      "Étalez la pâte au rouleau sur 5 mm d'épaisseur. À l'aide d'un cercle à pâtisserie (Ø 8 cm) ou d'un large verre, découpez des disques et posez-les sur une plaque recouverte d'un tapis antiadhésif.",
+      "Enfournez pour 15 min environ à 200 °C jusqu'à ce que les biscuits soient dorés. Laissez les biscuits refroidir avant de les déguster."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 66,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 15 min. PORTIONS = 12 biscuits. Suggestions de garnitures: houmous + tomates cerises + basilic; chèvre frais + saumon fumé + tomates cerises; Saint Agur + poire en lamelles."
+    }
+  },
+  {
+    "id": "d1-p62-salad-bowl-lentilles-et-orange",
+    "name": "Salad bowl lentilles et orange",
+    "category": "SALADE",
+    "types": [
+      "Salade",
+      "Végétarien",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 40,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Lentilles vertes",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Orange",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Aubergine (petite)"
+      },
+      {
+        "name": "Champignon de Paris",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Salade verte",
+        "amount": 2,
+        "unit": "poignée",
+        "stores": []
+      },
+      {
+        "name": "Tomates confites",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Vinaigrette",
+        "amount": 6,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Ciboulette",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites cuire les lentilles à l'eau pendant 25 min.",
+      "Pendant ce temps, coupez l'aubergine en frites. Déposez-les sur une plaque recouverte d'un tapis antiadhésif, badigeonnez d'huile, salez et poivrez. Enfournez pour 20 min à 200 °C.",
+      "Coupez les champignons et l'orange en lamelles.",
+      "Composez les assiettes avec les lentilles, l'orange, l'aubergine grillée, les champignons, la salade verte et des tomates confites. Déposez au centre du chèvre frais.",
+      "Arrosez de vinaigrette et parsemez de morceaux d'échalote, de ciboulette ciselée et de graines de sésame."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 62,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.09 AM (4).jpeg",
+      "notes": "Section « Salades ». Préparation 15 min + cuisson 25 min. #SansGluten. Bon à savoir: le fer des lentilles est mieux assimilé grâce à la vitamine C de l'orange; pour une recette rapide, cuire lentilles et aubergine la veille. Tomates confites, huile, échalotes, ciboulette et sésame sans quantité précise."
+    }
+  },
+  {
+    "id": "d1-p139-verrines-chia-et-mangue",
+    "name": "Verrines chia et mangue",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 50,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Graines de chia",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Mangue surgelée",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Gros morceau de mangue surgelée"
+      },
+      {
+        "name": "Lait d'amande",
+        "amount": 190,
+        "unit": "g",
+        "stores": [],
+        "note": "Lait d'amande (ou de coco)"
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Extrait de vanille liquide"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Fruit de la passion",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Copeaux de noix de coco",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Fouettez le chia avec le lait d'amande, puis ajoutez la vanille. Laissez reposer 5 min. Mélangez de nouveau et réservez 40 min au réfrigérateur.",
+      "Fouettez de nouveau pour décoller les graines qui s'agglutinent.",
+      "Sortez la mangue du congélateur et laissez-la décongeler un peu, mais pas entièrement. Dans un blender, mixez-la avec la crème de coco.",
+      "Montez les verrines avec une couche de crème de mangue, puis une couche de pudding de chia et recommencez une fois. Finissez éventuellement par une fine couche de fruit de la Passion et quelques copeaux de noix de coco."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 139,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM.jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 10 min + repos 40 min. #Rapide #SansGluten #Vegan. Crème de coco 10 cl = 100 ml. Bon à savoir: le chia est riche en fibres et réduit l'absorption du glucose."
+    }
+  },
+  {
+    "id": "d1-p137-mousse-poire-granola-et-sauce-chocolat",
+    "name": "Mousse poire, granola et sauce chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Poires au sirop",
+        "amount": 225,
+        "unit": "g",
+        "stores": [],
+        "note": "Poires au sirop (rincées)"
+      },
+      {
+        "name": "Mascarpone",
+        "amount": 220,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Granola sucré",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Granola sucré (voir recette suivante)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la mousse de poire. Séparez le jaune du blanc d'œuf. Mélangez le jaune avec le miel et le mascarpone. Dans un bol, montez le blanc en neige, puis incorporez-le délicatement. Rincez les poires, puis écrasez-les à la fourchette. Ajoutez-les délicatement au mélange. Réservez au frais.",
+      "Préparez la sauce chocolat à la dernière minute. Dans un petit bol, cassez le chocolat en carrés et versez la boisson végétale. Faites fondre quelques secondes au micro-ondes.",
+      "Montez les verrines avec une couche de mousse poire et une couche de granola, puis nappez de la sauce chocolat tiède."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 137,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM (1).jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 15 à 20 min (20 retenues) + cuisson quelques secondes (sauce au micro-ondes). #Rapide. Mascarpone: 220 g (ou 120 g + 100 g de fromage blanc pour une version plus légère). Petit conseil: granola du commerce à moins de 10 % de sucre si pressé. Le granola sucré est détaillé dans une recette séparée."
+    }
+  },
+  {
+    "id": "d1-p137-granola-sucre",
+    "name": "Granola sucré",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide"
+    ],
+    "time": 22,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Noisettes",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de tournesol",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Graines de tournesol et de courge"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de coco (désodorisée ou non)"
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Miel d'acacia (ou sirop d'agave)"
+      }
+    ],
+    "instructions": [
+      "Concassez grossièrement les oléagineux, puis mélangez-les avec les flocons d'avoine et les graines.",
+      "Versez l'huile de coco fondue et le miel, puis mélangez en tassant les ingrédients.",
+      "Répartissez le granola sur une plaque recouverte d'un tapis antiadhésif. Enfournez pour 12 min à 170 °C, jusqu'à ce qu'il soit juste doré. Laissez refroidir."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 137,
+      "confidence": 0.85,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM (1).jpeg",
+      "notes": "Encadré de la page « Mousse poire, granola et sauce chocolat ». Pour 230 g de granola. Cuisson 12 min à 170 °C; temps de préparation et nombre de portions non indiqués (estimés). Oléagineux 70 g = 40 g de noisettes + 30 g d'amandes; graines 35 g = tournesol et courge."
+    }
+  },
+  {
+    "id": "d1-p135-bowl-cake-du-petit-dejeuner",
+    "name": "Bowl cake du petit déjeuner",
+    "category": "PETIT-DÉJEUNER",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 7,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Son d'avoine",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou autre)"
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 75,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté, ou banane écrasée)"
+      },
+      {
+        "name": "Fruits rouges",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un bol, mélangez le son d'avoine, les amandes en poudre, les flocons d'avoine et la levure. Ajoutez l'œuf et mélangez.",
+      "Versez la boisson végétale et la compote. Fouettez à la fourchette.",
+      "Faites cuire au micro-ondes 2 min et 10 secondes à 850 W. Attendez quelques minutes avant de démouler sur l'envers. Décorez de fruits rouges et de menthe."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 135,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM (2).jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 5 min + cuisson 2 min (2 min 10 s au micro-ondes à 850 W). #Rapide. Petit conseil: choisir ses fruits et remplacer la compote (ou banane) par un yaourt végétal avec un filet de miel d'acacia."
+    }
+  },
+  {
+    "id": "d1-p133-pate-pour-crepes-sucrees",
+    "name": "Pâte pour crêpes sucrées",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 15,
+    "servings": 9,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de pois chiche",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (cajou, avoine, soja...)"
+      },
+      {
+        "name": "Arôme fleur d'oranger",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 300,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines et le sel, puis ajoutez les œufs un à un, la boisson végétale et l'eau. La pâte doit être lisse et assez fluide.",
+      "Répartissez une louche de pâte dans une poêle huilée bien chaude et faites cuire 2 à 3 min de chaque côté. Renouvelez l'opération jusqu'à épuisement de la pâte."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 133,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Gaufres). Préparation 10 min + cuisson 5 min par crêpe (2 à 3 min de chaque côté). PORTIONS = 9 crêpes. #Rapide. Variante: après avoir retourné la crêpe, ajouter 2 carrés de chocolat noir à 70 % ou une autre garniture. Boisson végétale et eau: 30 cl chacune = 300 ml."
+    }
+  },
+  {
+    "id": "d1-p133-gaufres",
+    "name": "Gaufres",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine belge"
+    ],
+    "time": 15,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (avoine ou autre)"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (petite)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines, les amandes en poudre et la levure. Ajoutez la boisson végétale et l'huile fondue, puis les œufs. Battez le tout.",
+      "Écrasez la banane et incorporez-la au mélange. Faites cuire les gaufres 5 min dans un gaufrier."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 133,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.10 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 5 min au gaufrier. PORTIONS = 8 gaufres. #Rapide. Petit conseil: sans banane, la remplacer par 20 g de sucre de coco; accompagner de pépites de chocolat noir et de lamelles de banane. Boisson végétale 30 cl = 300 ml."
+    }
+  },
+  {
+    "id": "d1-p131-cake-facon-pain-d-epice-au-chocolat",
+    "name": "Cake façon pain d'épice au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 45,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Lait d'amande",
+        "amount": 150,
+        "unit": "ml",
+        "stores": [],
+        "note": "Lait d'amande (ou autre)"
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Beurre (ou 90 g d'huile)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Anis étoilé",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Anis étoilé (en poudre)"
+      },
+      {
+        "name": "Cannelle",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Cardamome",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites chauffer le lait d'amande à feu doux avec le miel et le sirop d'agave. Fouettez, puis éteignez le feu quand le miel et le sirop d'agave sont bien dissous. Ajoutez le beurre et mélangez jusqu'à ce qu'il soit entièrement fondu.",
+      "Dans un récipient, mélangez les farines, la levure, le sel et les épices. Ajoutez les œufs un par un et mélangez. Versez petit à petit le mélange au lait d'amande en remuant. Quand la pâte est bien homogène, ajoutez les pépites de chocolat.",
+      "Versez la pâte dans un moule à cake (24 cm de long) beurré et enfournez pour 30 à 35 min à 185 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 131,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.12 AM.jpeg",
+      "notes": "Préparation 10 min + cuisson 30 à 35 min (35 retenues). #Rapide. Lait d'amande 15 cl = 150 ml. Beurre 100 g (ou 90 g d'huile). Miel 30 g + sirop d'agave 20 g (ou 50 g de l'un ou de l'autre)."
+    }
+  },
+  {
+    "id": "d1-p127-carrot-cake",
+    "name": "Carrot cake",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine américaine"
+    ],
+    "time": 50,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Carotte",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Cannelle",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 0.25,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou avoine)"
+      },
+      {
+        "name": "Huile végétale",
+        "amount": 75,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile végétale (type Isio 4)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fromage frais",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Fromage frais (type St Môret, cuillères bombées)"
+      },
+      {
+        "name": "Beurre de cacahuète",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Beurre de cacahuète (cuillères bombées)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noix de pécan",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Noix de pécan (ou autres fruits secs)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les ingrédients secs (farines, levure, sel, amandes et noisettes en poudre, sucre de coco, épices), puis ajoutez les œufs au centre et mélangez. Versez la boisson végétale, l'huile et la purée de noisette, mélangez bien.",
+      "Râpez les carottes et incorporez-les à la pâte.",
+      "Versez la pâte dans un moule à cake (24 cm de long) beurré et enfournez pour 30 à 35 min à 200 °C.",
+      "Préparez le glaçage en mélangeant énergiquement tous les ingrédients sauf les noix de pécan. Étalez-le sur le cake refroidi. Une fine couche suffit, car le beurre de cacahuète est vite écœurant. Décorez de noix de pécan."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 127,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.12 AM (1).jpeg",
+      "notes": "Section « Desserts et goûters ». Préparation 15 min + cuisson 30 à 35 min (35 retenues). Glaçage: étaler une fine couche seulement (le beurre de cacahuète est vite écœurant). Huile végétale type Isio 4."
+    }
+  },
+  {
+    "id": "d1-p123-creme-de-courgette",
+    "name": "Crème de courgette",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 10,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Courgette (grosse)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez la courgette en cubes. Faites-la cuire avec un fond d'eau 5 min au micro-ondes à 850 W. Mélangez à mi-cuisson. Égouttez la courgette dans une passoire.",
+      "Dans un blender, mettez la courgette, l'ail, le parmesan, le yaourt, l'huile, les amandes en poudre et du basilic. Mixez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 123,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.14 AM.jpeg",
+      "notes": "Section « Sauces et crèmes d'accompagnement ». Trois recettes sur la même page (Crème chaude de potimarron, Sauce chaude au fromage bleu). Préparation 5 min + cuisson 5 min. Personnes « 3 ou 4 »: 4 retenues. #SansGluten #Rapide. Idéal pour accompagner des pâtes, une salade composée ou des tomates à la mozzarella."
+    }
+  },
+  {
+    "id": "d1-p123-creme-chaude-de-potimarron",
+    "name": "Crème chaude de potimarron",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 25,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Potimarron",
+        "amount": 230,
+        "unit": "g",
+        "stores": [],
+        "note": "Potimarron (ou potiron)"
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 45,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (cajou ou avoine)"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites cuire le potimarron en cubes à l'eau pendant 15 min.",
+      "Mixez tous les ingrédients dans un blender. Salez et poivrez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 123,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.14 AM.jpeg",
+      "notes": "Trois recettes sur la même page. Préparation 10 min + cuisson 15 min. #Rapide #SansGluten. Idéal comme sauce pour accompagner des pâtes. Curcuma et cumin « à doser selon votre goût »."
+    }
+  },
+  {
+    "id": "d1-p123-sauce-chaude-au-fromage-bleu",
+    "name": "Sauce chaude au fromage bleu",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 4,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Fourme d'Ambert",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Fourme d'Ambert (ou Saint Agur ou roquefort)"
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (soja, avoine ou cajou)"
+      }
+    ],
+    "instructions": [
+      "Dans un bol, mettez le fromage en petits morceaux et la crème végétale, puis faites chauffer au micro-ondes 20 secondes. Mélangez et poivrez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 123,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.14 AM.jpeg",
+      "notes": "Trois recettes sur la même page. Préparation 3 min + cuisson 20 secondes. #Rapide #SansGluten. Idéal avec des pâtes de sarrasin ou de légumineuses et même sur du poisson blanc."
+    }
+  },
+  {
+    "id": "d1-p121-creme-de-sardine",
+    "name": "Crème de sardine",
+    "category": "SAUCE",
+    "types": [
+      "Poisson",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 5,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Sardines",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Sardines sans huile en conserve"
+      },
+      {
+        "name": "Ricotta",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Échalote (petite)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Basilic (ou ciboulette)"
+      }
+    ],
+    "instructions": [
+      "Mixez tous les ingrédients sauf le basilic dans un blender.",
+      "Ajoutez 1 à 2 c. à soupe d'eau si le mélange est trop épais. Salez et poivrez. Parsemez de basilic ciselé."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 121,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.16 AM.jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Pesto d'épinards). Préparation 5 min. #Rapide #SansGluten. Idéal sur des crackers en apéritif ou pour accompagner des salades, farcir des tomates."
+    }
+  },
+  {
+    "id": "d1-p121-pesto-d-epinards",
+    "name": "Pesto d'épinards",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 10,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Épinards",
+        "amount": 140,
+        "unit": "g",
+        "stores": [],
+        "note": "Épinards frais"
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (cajou, soja ou avoine)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Lavez et équeutez les épinards. Mixez tous les ingrédients dans un blender. Salez et poivrez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 121,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.16 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min. #Rapide #SansGluten. Idéal sur des pâtes, pour accompagner une salade."
+    }
+  },
+  {
+    "id": "d1-p119-petits-pains-express",
+    "name": "Petits pains express",
+    "category": "PAIN",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Farine d'épeautre T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": [],
+        "note": "Sel (grosse)"
+      },
+      {
+        "name": "Yaourt grec de brebis",
+        "amount": 180,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gruyère râpé",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines de sésame (grillées)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines, la levure et le sel. Ajoutez le yaourt et l'huile. Malaxez avec les mains.",
+      "Séparez le jaune du blanc d'œuf. Réservez le jaune, puis montez le blanc en neige et incorporez-le délicatement. Ajoutez le gruyère et mélangez. La pâte est un peu collante.",
+      "Déposez 4 tas de pâte sur une plaque recouverte d'un tapis antiadhésif. Faites en sorte de les arrondir. Badigeonnez de jaune d'œuf et parsemez de graines de sésame. Enfournez pour 25 min à 180 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 119,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.17 AM.jpeg",
+      "notes": "Section « Pâtes à tarte, à pizza, à crumble et pains ». Préparation 10 min + cuisson 25 min. « 3 à 4 petits pains »: 4 retenus. Petit conseil: possible d'utiliser ces pains pour réaliser des burgers ou une pâte à pizza."
+    }
+  },
+  {
+    "id": "d1-p117-pate-pour-crumble-sale",
+    "name": "Pâte pour crumble salé",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (concassées)"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile d'olive (ou beurre fondu)"
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine, les noisettes concassées et le parmesan. Salez et poivrez.",
+      "Versez l'huile et malaxez à la main pour obtenir une texture sableuse."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 117,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.17 AM (1).jpeg",
+      "notes": "Section « Pâtes à tarte, à pizza, à crumble et pains ». Deux recettes sur la même page (l'autre: Pâte à pizza). PORTIONS = 1 pâte. #Rapide. Bon à savoir: convient pour tous les légumes; recouvrir des légumes précuits, parsemer de thym et enfourner 20 min à 180 °C."
+    }
+  },
+  {
+    "id": "d1-p117-pate-a-pizza",
+    "name": "Pâte à pizza",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Cuisine italienne"
+    ],
+    "time": 85,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 2,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Levure de boulanger déshydratée",
+        "amount": 1.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure de boulanger déshydratée (ou 25 g de levure fraîche)"
+      },
+      {
+        "name": "Eau",
+        "amount": 150,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Délayez la levure déshydratée dans 3 c. à soupe d'eau tiède et attendez 10 min.",
+      "Mélangez les farines, le son d'avoine et le sel. Ajoutez l'eau et l'huile, puis enfin la levure réhydratée. Pétrissez. Rajoutez un peu d'eau si la pâte est trop sèche ou de la farine si elle est trop collante.",
+      "Laissez reposer 40 min sous un torchon à température ambiante. Étalez la pâte assez finement et attendez encore 20 min sous le torchon."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 117,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.17 AM (1).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 à 15 min (15 retenues) + repos 1 h 10. PORTIONS = 1 pâte. Eau 15 cl = 150 ml (+ 3 c. à soupe d'eau tiède pour délayer la levure)."
+    }
+  },
+  {
+    "id": "d1-p113-cake-aux-courgettes-chevre-et-jambon",
+    "name": "Cake aux courgettes, chèvre et jambon",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 115,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Courgette (petite)"
+      },
+      {
+        "name": "Bûche de chèvre",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Bûche de chèvre (ou autre fromage)"
+      },
+      {
+        "name": "Jambon",
+        "amount": 75,
+        "unit": "g",
+        "stores": [],
+        "note": "Jambon (dés)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'épeautre T150",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique (11 g)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale neutre (cajou, avoine ou soja)"
+      }
+    ],
+    "instructions": [
+      "Coupez les courgettes en petits morceaux et faites-les cuire 10 min dans une poêle huilée jusqu'à ce qu'elles soient juste fondantes.",
+      "Mélangez les farines, le son d'avoine et la levure. Incorporez les œufs un à un. Versez l'huile d'olive, puis la boisson végétale. Salez et poivrez.",
+      "Ajoutez les courgettes, le chèvre en petits morceaux et les dés de jambon.",
+      "Versez la préparation dans un moule à cake (24 cm de long) et enfournez pour 30 min à 200 °C. Laissez refroidir, puis mettez 1 h au réfrigérateur avant de démouler."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 113,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.18 AM.jpeg",
+      "notes": "Section « Galettes, gaufres et cakes salés ». Préparation 15 min + cuisson 40 min (30 min au four + 10 min de cuisson des courgettes) + repos 1 h. Huile d'olive: 5 c. à soupe dans la pâte (+ un peu pour cuire les courgettes)."
+    }
+  },
+  {
+    "id": "d1-p111-crepes-salees",
+    "name": "Crêpes salées",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 10,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Farine de sarrasin",
+        "amount": 300,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (avoine, cajou ou soja)"
+      },
+      {
+        "name": "Eau",
+        "amount": 300,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (pour la cuisson)"
+      }
+    ],
+    "instructions": [
+      "Dans un récipient, mettez la farine et creusez un trou au milieu. Cassez les œufs dedans et mélangez doucement au centre. Versez 10 cl de boisson végétale, puis mélangez.",
+      "Progressivement, ajoutez le reste de boisson et l'eau. Mélangez pour obtenir une pâte fluide. Salez et poivrez.",
+      "Faites cuire les crêpes dans une poêle huilée et garnissez-les comme vous voulez : jambon, fromage, légumes, œuf..."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 111,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.19 AM.jpeg",
+      "notes": "Deux recettes sur la même page (l'autre: Gaufres de potiron). Préparation 5 min + cuisson 5 min. Quantité « 7 ou 8 »: 7 retenues. #Rapide #SansGluten. Boisson végétale et eau: 30 cl chacune = 300 ml. Garnitures au choix: jambon, fromage, légumes, œuf."
+    }
+  },
+  {
+    "id": "d1-p111-gaufres-de-potiron",
+    "name": "Gaufres de potiron",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 15,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Purée de potiron",
+        "amount": 300,
+        "unit": "g",
+        "stores": [],
+        "note": "Purée de potiron (nature)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou, avoine...)"
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Chèvre frais (ou fromage frais neutre)"
+      },
+      {
+        "name": "Margarine",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Margarine (ou beurre)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines avec la levure et creusez un trou au centre. Cassez-y les œufs et mélangez délicatement. Ajoutez la boisson végétale, le fromage, puis la margarine fondue et mélangez bien entre chaque apport. Salez et poivrez.",
+      "Incorporez la purée de potiron à la pâte.",
+      "Faites cuire les gaufres 5 min dans un gaufrier huilé."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 111,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.19 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 5 min par gaufre. Quantité « 7 ou 8 »: 7 retenues. Bon à savoir: ces gaufres mettent plus de temps à cuire que des gaufres classiques; chauffer longtemps avant de les soulever et ne pas remplir entièrement le moule, juste le centre. À déguster nature, en version salée (œuf au plat, salade, avocat) ou sucrée (pépites de chocolat noir, fruits) ou en pancakes."
+    }
+  },
+  {
+    "id": "d1-p109-steaks-d-aubergine",
+    "name": "Steaks d'aubergine",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 42,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Aubergine (grosse)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 45,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (avoine ou autre)"
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure maltée",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Levure maltée (ou à défaut du son d'avoine)"
+      }
+    ],
+    "instructions": [
+      "Faites rissoler l'oignon et l'ail émincés dans une poêle avec 1 c. à soupe d'huile 2 min à feu moyen.",
+      "Épluchez et coupez l'aubergine en tout petits dés. Ajoutez-la et faites cuire 10 min avec 2 c. à soupe d'huile à couvert en remuant de temps en temps.",
+      "Pendant ce temps, mélangez la boisson végétale, le son d'avoine et la levure maltée. Salez et poivrez. Dès que l'aubergine est cuite, ajoutez-la et mélangez.",
+      "Sur une plaque perforée recouverte d'un tapis antiadhésif, déposez 4 tas en forme de steak. Enfournez pour 15 min à 210 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 109,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.21 AM.jpeg",
+      "notes": "Préparation 15 min + cuisson 27 min. QUANTITÉ = 4 steaks. #Vegan. Petit conseil: accompagner d'une sauce blanche (yaourt, moutarde et ciboulette). Levure maltée 20 g (ou à défaut du son d'avoine)."
+    }
+  },
+  {
+    "id": "d1-p105-curry-de-poisson-aux-petits-pois",
+    "name": "Curry de poisson aux petits pois",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Rapide",
+      "Cuisine indienne"
+    ],
+    "time": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Poisson blanc",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Poisson blanc (pavé)"
+      },
+      {
+        "name": "Saumon",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Saumon (pavé)"
+      },
+      {
+        "name": "Petits pois",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Petits pois (cuits)"
+      },
+      {
+        "name": "Poivron",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Gingembre (en poudre)"
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 200,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une poêle, faites rissoler l'oignon, l'ail et le poivron en lamelles 10 min avec l'huile. Le poivron doit être tendre. Ajoutez les épices.",
+      "Coupez les poissons en petits morceaux et ajoutez-les dans la poêle et laissez cuire 3 min. Versez la crème de coco et faites chauffer 2 min à feu doux.",
+      "Ajoutez du jus de citron et les petits pois. Salez et poivrez. Faites mijoter 5 min à feu doux."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 105,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.22 AM.jpeg",
+      "notes": "Préparation 10 min + cuisson 20 min. Personnes « 4 ou 5 »: 4 retenues. #Rapide #SansGluten. Servir nature ou avec du quinoa, du riz complet, sauvage ou basmati; petits pois remplaçables par des épinards. Crème de coco 20 cl = 200 ml."
+    }
+  },
+  {
+    "id": "d1-p103-saint-jacques-aux-lentilles-corail-et-asperges",
+    "name": "Saint-Jacques aux lentilles corail et asperges",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Noix de Saint-Jacques",
+        "amount": 16,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lentilles corail",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Asperge",
+        "amount": 12,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Jambon cru",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Jambon cru (tranche)"
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 250,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 5,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Parmesan (râpé, + quelques copeaux)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites cuire séparément les lentilles et les asperges épluchées à l'eau. Comptez 12 min pour la cuisson des lentilles et 15 min pour les asperges.",
+      "Dans un récipient, mélangez les lentilles avec 10 cl de crème de coco et le parmesan râpé. Salez et poivrez.",
+      "Faites sauter les saint-jacques à la poêle 1 min de chaque côté avec l'ail haché et l'huile. En fin de cuisson, ajoutez 10 cl de crème de coco et faites chauffer quelques secondes.",
+      "Déposez dans chaque assiette les lentilles, 3 asperges, 4 saint-jacques, puis ajoutez une demi-tranche de jambon en morceaux, du poivre et des copeaux de parmesan."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 103,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.22 AM (1).jpeg",
+      "notes": "Section « Plats avec viande ou poisson ». Préparation 15 min + cuisson 15 min. #SansGluten. Crème de coco 25 cl = 250 ml (10 cl dans les lentilles + 10 cl pour les saint-jacques selon le texte, soit 20 cl utilisés: à vérifier). Ne pas cuire trop longtemps les lentilles; la cuisson des saint-jacques doit être rapide (cœur légèrement translucide)."
+    }
+  },
+  {
+    "id": "d1-p101-cabillaud-a-la-mangue-haricots-rouges-et-coco",
+    "name": "Cabillaud à la mangue, haricots rouges et coco",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Poisson",
+      "Plat unique",
+      "Cuisine indienne"
+    ],
+    "time": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Cabillaud",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Cabillaud (morceau)"
+      },
+      {
+        "name": "Mangue",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Haricots rouges",
+        "amount": 300,
+        "unit": "g",
+        "stores": [],
+        "note": "Haricots rouges (en conserve)"
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 200,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Échalote",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Gingembre",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Coriandre en poudre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Copeaux de noix de coco",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites rissoler les échalotes et l'ail hachés avec l'huile dans une sauteuse.",
+      "Ajoutez la crème de coco, les tomates, les épices, du sel et du poivre. Mélangez. Laissez cuire 2 min.",
+      "Ajoutez le poisson en morceaux et faites chauffer à feu doux 5 min. Mettez les haricots rouges et la mangue en morceaux, et prolongez la cuisson de 2 min.",
+      "Servez dans les assiettes et parsemez de copeaux de noix de coco et de coriandre."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 101,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.23 AM.jpeg",
+      "notes": "Préparation 10 min + cuisson 15 min. #SansGluten. Crème de coco 20 cl = 200 ml. Petit conseil: si très faim, ajouter davantage de haricots rouges."
+    }
+  },
+  {
+    "id": "d1-p95-pizza-a-l-italienne",
+    "name": "Pizza à l'italienne",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine italienne"
+    ],
+    "time": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Pâte à pizza",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pâte à pizza (voir recette p. 117)"
+      },
+      {
+        "name": "Sauce tomate",
+        "amount": 300,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Jambon sec",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Jambon sec (tranche, type serrano)"
+      },
+      {
+        "name": "Burrata",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Burrata (grosse boule)"
+      },
+      {
+        "name": "Pesto",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Pignons de pin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Roquette",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez et étalez la pâte à pizza. Badigeonnez-la de sauce tomate. Enfournez pour 15 min à 210 °C.",
+      "À la sortie du four, ajoutez le jambon sec et la burrata en morceaux et versez des petites gouttes de pesto un peu partout. Parsemez de pignons de pin et finissez par la roquette."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 95,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.23 AM (1).jpeg",
+      "notes": "Préparation 10 min + cuisson 15 min (hors préparation de la pâte, voir page 117). Utilise la pâte à pizza de la page 117. Pot de sauce tomate d'environ 300 g. Jambon sec type serrano."
+    }
+  },
+  {
+    "id": "d1-p93-tartiflette-aux-poireaux-et-au-quinoa",
+    "name": "Tartiflette aux poireaux et au quinoa",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Cuisine française"
+    ],
+    "time": 55,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Poireau",
+        "amount": 400,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Quinoa cuit",
+        "amount": 220,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 200,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (cajou, avoine ou soja)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lardons",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Vin blanc",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Reblochon",
+        "amount": 130,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (ou beurre)"
+      }
+    ],
+    "instructions": [
+      "Dans une poêle huilée ou beurrée, faites fondre les poireaux en rondelles 15 min. Hors du feu, ajoutez 10 cl de crème végétale.",
+      "Dans une autre poêle huilée, faites rissoler l'oignon émincé avec les lardons. Dès que l'oignon est légèrement doré, déglacez avec le vin blanc jusqu'à évaporation. Hors du feu, ajoutez le reste de crème végétale.",
+      "Dans un plat, déposez le quinoa cuit, ajoutez la préparation aux lardons, puis la fondue de poireaux. Déposez des tranches de reblochon sur le dessus et enfournez pour 15 min à 190 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 93,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.23 AM (1).jpeg",
+      "notes": "Section « Plats avec viande ou poisson ». Préparation 20 min + cuisson 35 min. Personnes « 3 ou 4 »: 4 retenues. #SansGluten. Crème 20 cl = 200 ml (10 cl pour les poireaux + 10 cl pour les lardons)."
+    }
+  },
+  {
+    "id": "d1-p91-nuggets-de-poulet-healthy-et-haricots-verts",
+    "name": "Nuggets de poulet healthy et haricots verts",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Escalope de poulet",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Escalope de poulet (grosse)"
+      },
+      {
+        "name": "Haricots verts",
+        "amount": 700,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de sarrasin",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Curcuma",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Curry",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines de sésame (grillées)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un bol, mélangez la farine, le son d'avoine, les épices, le sésame grillé, du sel et du poivre. Battez les œufs dans un autre bol et versez les flocons d'avoine dans un dernier.",
+      "Coupez les escalopes de poulet en morceaux. Roulez chaque morceau dans le premier bol, trempez-le dans le deuxième, puis égouttez-le. Enfin, roulez-le dans le troisième.",
+      "Dans une poêle huilée, faites cuire les nuggets de chaque côté.",
+      "Faites cuire les haricots verts à l'eau, puis faites-les sauter à la poêle avec un peu d'huile, du sel et du poivre. Servez-les avec les nuggets."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 91,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.24 AM.jpeg",
+      "notes": "Préparation 15 min + cuisson 5 min. Personnes « 4 ou 5 »: 4 retenues. Bon à savoir: avec ces nuggets, les haricots verts passent beaucoup mieux auprès des enfants. Curcuma, curry, sésame et huile sans quantité précise."
+    }
+  },
+  {
+    "id": "d1-p87-boulettes-de-b-uf-aux-epices-et-a-la-menthe",
+    "name": "Boulettes de bœuf aux épices et à la menthe",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Plat unique",
+      "Rapide",
+      "Cuisine marocaine"
+    ],
+    "time": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Bœuf haché",
+        "amount": 350,
+        "unit": "g",
+        "stores": [],
+        "note": "Bœuf haché (à 5 % de MG)"
+      },
+      {
+        "name": "Cumin",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Coriandre en poudre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Feuille de menthe",
+        "amount": 20,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1.5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Gousse d'ail (grosse)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Poivron",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mettez la viande hachée dans un récipient et ajoutez l'huile, le son d'avoine, l'ail haché, les épices, puis l'œuf battu. Mélangez bien à l'aide d'une fourchette. Salez et poivrez. Ciselez la menthe et ajoutez-la à la préparation.",
+      "Formez des boulettes avec les mains et faites-les cuire dans une poêle huilée.",
+      "Coupez les poivrons en lamelles et faites-les cuire dans une autre poêle huilée 10 min à feu moyen, jusqu'à ce qu'ils soient tendres.",
+      "Servez les boulettes avec les poivrons."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 87,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.24 AM (1).jpeg",
+      "notes": "Préparation 10 min + cuisson 15 min. #Rapide. Petit conseil: accompagner de semoule complète (eau bouillante, semoule, couvrir 10 min, filet d'huile d'olive, sésame grillé) et de sauce tomate."
+    }
+  },
+  {
+    "id": "d1-p83-sandwichs-d-aubergine-a-l-avocat-jambon-et-chevre",
+    "name": "Sandwichs d'aubergine à l'avocat, jambon et chèvre",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Viande",
+      "Rapide",
+      "Cuisine méditerranéenne"
+    ],
+    "time": 30,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Avocat",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Avocat (gros)"
+      },
+      {
+        "name": "Jambon fumé",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Jambon fumé (tranche)"
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 1.5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Graines de courge",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Basilic (ou coriandre)"
+      }
+    ],
+    "instructions": [
+      "Coupez l'aubergine en tranches dans la longueur. Déposez-les sur une plaque recouverte d'un tapis antiadhésif, badigeonnez d'huile, salez et poivrez. Enfournez pour 20 min à 200 °C. Laissez refroidir.",
+      "Écrasez l'avocat à la fourchette, ajoutez le jus de citron, du cumin, du sel et du poivre. Mélangez.",
+      "Sur chaque tranche d'aubergine, étalez de la crème d'avocat, recouvrez d'une autre tranche d'aubergine, puis tartinez de chèvre frais.",
+      "Déposez dessus le jambon fumé roulé, puis parsemez éventuellement de graines de courge et de basilic."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 83,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.24 AM (2).jpeg",
+      "notes": "Section « Plats végétariens et accompagnements » (page de transition). Préparation 10 min + cuisson 20 min. #Rapide #SansGluten. Petits conseils: cuire l'aubergine la veille; accompagner de tomates, de roquette et d'un cracker à la farine d'épeautre complet. Quantité de jus de citron « 1 ½ c. à soupe ». Contient du jambon fumé."
+    }
+  },
+  {
+    "id": "d1-p81-flans-aux-epinards-et-c-ur-tomate",
+    "name": "Flans aux épinards et cœur tomate",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 35,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Épinards hachés",
+        "amount": 250,
+        "unit": "g",
+        "stores": [],
+        "note": "Épinards hachés (surgelés)"
+      },
+      {
+        "name": "Ricotta",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Pesto",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Pesto (à 30 % de basilic)"
+      },
+      {
+        "name": "Tomate cerise",
+        "amount": 7,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Décongelez les épinards et mélangez-les avec la ricotta et le pesto. Ajoutez ensuite l'œuf et les amandes en poudre. Fouettez la préparation, salez et poivrez.",
+      "Versez la préparation dans des moules à muffins et insérez 1 tomate cerise au centre de chaque empreinte. Enfournez pour 30 min à 180 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 81,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.24 AM (3).jpeg",
+      "notes": "Section « Plats végétariens et accompagnements ». Deux recettes sur la même page (l'autre: Frites de courgette). Préparation 5 min + cuisson 30 min. Quantité « 7 ou 8 »: 7 retenus (7 tomates cerises). #Rapide #SansGluten. Bon à savoir: à accompagner d'une protéine (saumon, poulet ou œuf), d'une salade composée, d'un féculent à IG bas; bon chaud ou froid."
+    }
+  },
+  {
+    "id": "d1-p81-frites-de-courgette",
+    "name": "Frites de courgette",
+    "category": "APERO",
+    "types": [
+      "Végétarien",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 30,
+    "servings": 3,
+    "ingredients": [
+      {
+        "name": "Courgette",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Parmesan",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de sésame",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Graines de sésame (grillées)"
+      },
+      {
+        "name": "Cumin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Cumin (ou paprika)"
+      }
+    ],
+    "instructions": [
+      "Coupez les courgettes en forme de grosses frites.",
+      "Préparez un bol avec l'œuf battu et un autre avec tous les autres ingrédients mélangés.",
+      "Trempez les frites de courgette dans le premier bol, puis roulez-les dans le second. Déposez-les sur une plaque recouverte d'un tapis antiadhésif. Enfournez pour 20 min à 200 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 81,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.24 AM (3).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 20 min. Personnes « 3 ou 4 »: 3 retenues; courgettes « 2 ou 3 »: 2 retenues. #Rapide #SansGluten."
+    }
+  },
+  {
+    "id": "d1-p79-gratin-de-patate-douce-aubergine-et-gorgonzola",
+    "name": "Gratin de patate douce, aubergine et gorgonzola",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Cuisine italienne"
+    ],
+    "time": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Patate douce",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Patate douce (grosse)"
+      },
+      {
+        "name": "Aubergine",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Aubergine (grosse)"
+      },
+      {
+        "name": "Gorgonzola",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Échalote",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Herbes de Provence",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Épluchez et coupez la patate douce en rondelles et faites-la cuire 5 min à l'eau.",
+      "Coupez l'aubergine en rondelles et émincez l'échalote.",
+      "Dans un plat, alternez patate douce, aubergine et gorgonzola. Saupoudrez d'herbes de Provence et d'échalote. Enfournez pour 25 min à 220 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 79,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.26 AM.jpeg",
+      "notes": "Section « Plats végétariens et accompagnements ». Préparation 10 min + cuisson 30 min. #SansGluten. Petit conseil: n'importe quel fromage bleu convient, et ajouter du jambon si pas végétarien."
+    }
+  },
+  {
+    "id": "d1-p77-haricots-blancs-a-l-italienne",
+    "name": "Haricots blancs à l'italienne",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Plat unique",
+      "Rapide",
+      "Cuisine italienne"
+    ],
+    "time": 18,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Haricots blancs",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Haricots blancs (en conserve)"
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Burrata",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Burrata (grosse boule)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Crème végétale (cajou, avoine, soja)"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Pesto",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Pignons de pin",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites rissoler l'oignon et l'ail émincés dans l'huile 3 min à la poêle à feu moyen.",
+      "Ajoutez les tomates, la crème végétale, le parmesan et 1 c. à café de pesto. Salez et poivrez, puis mélangez.",
+      "Rincez et égouttez les haricots blancs, ajoutez-les à la préparation. Faites chauffer encore 5 min en ajoutant un peu d'eau si nécessaire.",
+      "Dans chaque assiette, déposez sur les haricots blancs des morceaux de burrata, un peu de pesto et du basilic ainsi que des pignons de pin si vous le souhaitez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 77,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.27 AM.jpeg",
+      "notes": "Préparation 10 min + cuisson 8 min. #Rapide #SansGluten. Pesto « 3 à 4 c. à soupe » (dont 1 c. à café dans la sauce): 3 retenues. Pignons de pin facultatifs."
+    }
+  },
+  {
+    "id": "d1-p75-dahl-de-lentilles-aux-epinards",
+    "name": "Dahl de lentilles aux épinards",
+    "category": "PLAT UNIQUE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Plat unique",
+      "Cuisine indienne"
+    ],
+    "time": 37,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Lentilles vertes",
+        "amount": 270,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Épinards hachés",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Épinards hachés (surgelés)"
+      },
+      {
+        "name": "Tomates concassées",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Tomates concassées (en conserve avec le jus)"
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Cumin",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Coriandre en poudre",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco légère",
+        "amount": 100,
+        "unit": "ml",
+        "stores": []
+      },
+      {
+        "name": "Coriandre",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites cuire les lentilles à l'eau pendant 25 min. Décongelez les épinards.",
+      "Dans un récipient, mélangez les lentilles, les épinards, les tomates, l'ail finement émincé et les épices (plus ou moins selon votre goût). Salez et poivrez.",
+      "Versez la crème de coco et réchauffez à la casserole ou au micro-ondes.",
+      "Parsemez de coriandre avant de servir."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 75,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.27 AM (1).jpeg",
+      "notes": "Section « Plats végétariens et accompagnements ». Préparation 7 min + cuisson 30 min. #SansGluten #Vegan. Épices: 3 c. à café de cumin + 2 c. à café de coriandre en poudre (ou 4 c. à café de mélange d'épices indiennes). Crème de coco 10 cl = 100 ml. Petit conseil: cuire les lentilles la veille; remplacer les épinards par de la purée de potimarron."
+    }
+  },
+  {
+    "id": "d1-p71-soupe-potimarron-et-courgettes",
+    "name": "Soupe potimarron et courgettes",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Végétal",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Potimarron",
+        "amount": 750,
+        "unit": "g",
+        "stores": [],
+        "note": "Potimarron (avec la peau)"
+      },
+      {
+        "name": "Courgette",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 150,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème végétale (cajou, avoine ou soja)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Basilic",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Chèvre frais",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Chèvre frais (facultatif pour une recette vegan)"
+      },
+      {
+        "name": "Curcuma",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites rissoler l'oignon émincé avec l'huile. Ajoutez le potimarron et les courgettes en morceaux, puis du curcuma, du sel et du poivre. Couvrez les légumes à moitié d'eau et faites cuire 25 min.",
+      "Versez la crème végétale et mixez. Ajoutez de l'eau si nécessaire pour obtenir la consistance souhaitée.",
+      "Répartissez la soupe dans des bols et parsemez de noisettes concassées, de basilic et éventuellement de chèvre frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 71,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.28 AM.jpeg",
+      "notes": "Section « Soupes ». Préparation 15 min + cuisson 25 min. #SansGluten #Vegan (chèvre frais facultatif). Bon à savoir: le potimarron a un IG de 65 mais une charge glycémique faible; la courgette fait baisser l'IG. Crème 15 cl = 150 ml. Eau « à moitié de hauteur »."
+    }
+  },
+  {
+    "id": "d1-p67-creme-de-chou-fleur-au-pesto",
+    "name": "Crème de chou-fleur au pesto",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Cuisine italienne"
+    ],
+    "time": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chou-fleur",
+        "amount": 1000,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Pesto",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Gousse d'ail",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 250,
+        "unit": "ml",
+        "stores": [],
+        "note": "Boisson végétale (à la noix de cajou)"
+      },
+      {
+        "name": "Parmesan",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Parmesan (râpé)"
+      },
+      {
+        "name": "Eau",
+        "amount": 250,
+        "unit": "ml",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un faitout, faites revenir l'oignon et l'ail en morceaux avec l'huile d'olive pendant 2 min. Ajoutez le chou-fleur en morceaux et 25 cl d'eau. Laissez mijoter 25 min à couvert.",
+      "Versez la boisson végétale, ajoutez le parmesan, salez et poivrez. Continuez la cuisson 3 min, puis mixez le tout finement.",
+      "Servez dans des bols en ajoutant le pesto au-dessus, puis poivrez de nouveau."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 67,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.29 AM.jpeg",
+      "notes": "Section « Soupes ». Deux recettes sur la même page (l'autre: Velouté de petits pois au Boursin). Préparation 10 min + cuisson 30 min. Personnes « 3 ou 4 »: 4 retenues; pesto 1 c. à soupe par personne = 4 c. à soupe. #SansGluten. Eau 25 cl = 250 ml; boisson végétale 25 cl = 250 ml. Petit conseil: remplacer le pesto par du curry."
+    }
+  },
+  {
+    "id": "d1-p67-veloute-de-petits-pois-au-boursin",
+    "name": "Velouté de petits pois au Boursin",
+    "category": "SOUPE",
+    "types": [
+      "Soupe",
+      "Végétarien",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Petits pois",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Petits pois (non cuits)"
+      },
+      {
+        "name": "Fromage frais",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Fromage frais (Boursin échalote-ciboulette)"
+      },
+      {
+        "name": "Oignon",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Oignon (petit)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Courgette",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Noix",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une casserole, faites rissoler l'oignon avec l'huile d'olive pendant 2 min. Ajoutez les courgettes coupées en rondelles et les petits pois. Salez et poivrez. Versez de l'eau à mi-hauteur et faites cuire 25 min à feu moyen.",
+      "Ajoutez le Boursin, puis mixez très finement pour éviter les morceaux de petits pois. Ajustez en eau si besoin.",
+      "Servez parsemé de noix concassées, avec un peu de Boursin en plus si vous le souhaitez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 1",
+      "page": 67,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 9.57.29 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 30 min. #SansGluten. Variante: remplacer le Boursin par de la crème végétale. Bon à savoir: la courgette allège la soupe et donne un goût de petits pois équilibré (les petits pois peuvent être surgelés en hiver). Boursin échalote-ciboulette."
+    }
+  },
+  {
+    "id": "d2-p36-carrot-cake-au-chocolat",
+    "name": "Carrot cake au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine américaine"
+    ],
+    "time": 40,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Carotte",
+        "amount": 180,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65 % de cacao)"
+      },
+      {
+        "name": "Beurre",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Cacao en poudre",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Cacao en poudre (sans sucre ajouté)"
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites fondre le chocolat avec le beurre.",
+      "Râpez les carottes. Mixez-les finement avec le chocolat fondu.",
+      "Dans un récipient, mélangez les amandes en poudre, la farine, le cacao et le bicarbonate. Faites un trou au centre et ajoutez-y les œufs tout en mélangeant doucement pour éviter les grumeaux. Versez le sirop d'agave.",
+      "Ajoutez le contenu du mixeur dans la préparation et mélangez. Versez la préparation dans un moule à cake (24 cm de long), parsemez éventuellement d'amandes effilées et enfournez pour 25 min à 180 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 36,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.32 AM.jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 15 min + cuisson 25 min. Glucides: 20 g par portion. Sirop d'agave « 2 à 3 c. à soupe »: 2 retenues. Bicarbonate remplaçable par 1 c. à café de levure chimique."
+    }
+  },
+  {
+    "id": "d2-p38-cake-citron-et-graines-de-chia",
+    "name": "Cake citron et graines de chia",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 45,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Citron",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Graines de chia",
+        "amount": 1.5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 7,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 50 g de sirop d'agave)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine, les amandes en poudre, la levure, le xylitol et le chia. Râpez le zeste des citrons au-dessus.",
+      "Ajoutez la boisson végétale, le jus de 1 citron et demi (soit 100 g), l'huile et 1 œuf. Mélangez bien.",
+      "Séparez le jaune et le blanc des œufs restants. Mettez les jaunes dans la préparation. Montez les blancs en neige avec une pincée de sel, puis incorporez-les délicatement.",
+      "Versez la préparation dans un moule à cake en silicone de 24 cm de long et enfournez pour 30 min à 190 °C. Le couteau doit ressortir sec.",
+      "Attendez que le gâteau soit refroidi, puis faites quelques trous avec un couteau sur le dessus et versez le jus du demi-citron restant."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 38,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.32 AM (1).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 15 min + cuisson 30 min. Glucides: 19 g par portion. Le jus d'1 citron et demi (100 g) va dans la pâte; le jus du demi-citron restant sert à arroser le cake refroidi."
+    }
+  },
+  {
+    "id": "d2-p46-amandier-a-la-banane-et-aux-pepites-de-chocolat",
+    "name": "Amandier à la banane et aux pépites de chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 90,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Amandes en poudre",
+        "amount": 150,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (environ 135 g)"
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Pépites de chocolat noir (à 60-70 % de cacao)"
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 90,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (amande, cajou ou coco à 2 % de MG)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Extrait d'amande amère",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les amandes en poudre avec le bicarbonate et la boisson végétale. Ajoutez l'œuf, la banane écrasée, l'extrait d'amande amère, puis la purée de noisettes. Fouettez bien. Terminez par les pépites de chocolat.",
+      "Versez la préparation dans un moule à gâteau en silicone (Ø 17 cm) ou un moule à cake (24 cm de long). Décorez éventuellement d'amandes effilées. Enfournez pour 20 min à 180 °C.",
+      "Laissez le gâteau refroidir, puis démoulez et mettez 1 h (ou plus) au frais avant dégustation."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 46,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.33 AM.jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 10 min + cuisson 20 min + réfrigération 1 h. #SansGluten. Glucides: 10 g par portion. Bon à savoir: la banane doit être juste jaune (pas trop mûre) pour limiter l'IG."
+    }
+  },
+  {
+    "id": "d2-p42-gateau-choco-noisette",
+    "name": "Gâteau choco-noisette",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 70,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 160,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65 % de cacao)"
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 130,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 70,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Purée de sésame blanc",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Purée de sésame blanc (tahin)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Noisettes (entières)"
+      },
+      {
+        "name": "Boisson végétale (g)",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale pour le glaçage"
+      }
+    ],
+    "instructions": [
+      "Mélangez les noisettes en poudre et le bicarbonate. Ajoutez la compote, puis les œufs. Mélangez, puis terminez avec le sirop d'agave et la purée de sésame.",
+      "Faites fondre doucement le chocolat avec la boisson végétale et mélangez-le à la préparation.",
+      "Versez la préparation dans un moule à gâteau en silicone (Ø 17 cm) ou un moule à cake (24 cm de long). Enfournez pour 20 min à 180 °C. Le dessus du gâteau doit être cuit et non fondant.",
+      "Préparez le glaçage. Faites fondre le chocolat avec la boisson végétale tout doucement, puis étalez avec une spatule sur le gâteau refroidi. Décorez de noisettes concassées et laissez figer 30 min au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 42,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.33 AM (1).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 20 min + cuisson 20 min + réfrigération 30 min. #SansGluten. Glucides: 17 g par portion. Chocolat noir: 100 g à 65 % (pâte) + 60 g à 70 % (glaçage). Variante: noisettes remplacées par des amandes en poudre. Astuce enfants: chocolat noir moins fort en cacao."
+    }
+  },
+  {
+    "id": "d2-p44-gateau-fondant-pommes-et-noisettes",
+    "name": "Gâteau fondant pommes et noisettes",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 60,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Pomme",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 12,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 30 g de sirop d'agave)"
+      },
+      {
+        "name": "Eau",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans une poêle, faites chauffer les pommes coupées en fines lamelles 10 min à feu moyen-fort avec le beurre et le sucre de coco dans 1 c. à soupe d'eau pour les caraméliser légèrement.",
+      "Dans un récipient, mélangez le son d'avoine, les noisettes en poudre et le bicarbonate. Ajoutez la boisson végétale, l'huile, le jus de citron, puis les œufs et le xylitol. Fouettez la préparation.",
+      "Ajoutez les pommes, puis versez la préparation dans un moule à cake en silicone (24 cm de long) et enfournez pour 30 min à 180 °C.",
+      "Environ 5 min avant la fin de la cuisson, parsemez le gâteau de noisettes concassées. Laissez refroidir et démoulez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 44,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.33 AM (2).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 20 min + cuisson 40 min. Glucides: 20 g par portion. Noisettes « 10 à 15 »: 12 retenues. Xylitol 40 g (ou 30 g de sirop d'agave)."
+    }
+  },
+  {
+    "id": "d2-p40-banana-bread-marbre",
+    "name": "Banana bread marbré",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine américaine"
+    ],
+    "time": 50,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Banane",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (pas trop mûre)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 2 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 120,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Margarine",
+        "amount": 70,
+        "unit": "g",
+        "stores": [],
+        "note": "Margarine (ou beurre)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 110,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65 % de cacao)"
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine, le son d'avoine, les amandes en poudre et le bicarbonate. Ajoutez la boisson végétale, puis les œufs et enfin la margarine fondue. Fouettez entre chaque ajout.",
+      "Écrasez les bananes à la fourchette et incorporez-les dans la préparation.",
+      "Séparez la pâte en 2 parties et versez le chocolat fondu dans l'une d'entre elles. Dans un moule à cake en silicone (24 cm de long), alternez les 2 pâtes. Enfournez pour 35 à 40 min à 185 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 40,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.34 AM.jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 10 min + cuisson 35 à 40 min (40 retenues). #SpécialPetitDéj. Glucides: 21 g par portion. Bon à savoir: la banane juste jaune a un IG de 55, mais avec le son d'avoine le cake aura un IG bien plus bas. Margarine 70 g (ou beurre, ou 50 g d'huile d'olive ou de coco)."
+    }
+  },
+  {
+    "id": "d2-p48-gateau-au-yaourt-et-aux-abricots",
+    "name": "Gâteau au yaourt et aux abricots",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine française"
+    ],
+    "time": 50,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Yaourt végétal",
+        "amount": 140,
+        "unit": "g",
+        "stores": [],
+        "note": "Yaourt végétal (ou 1 yaourt de brebis à la grecque)"
+      },
+      {
+        "name": "Abricot",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 8,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Extrait de vanille (ou d'amande amère, ou d'eau de fleur d'oranger)"
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine, les amandes en poudre et la levure. Ajoutez un à un le yaourt, 1 œuf, le sirop d'agave et l'huile, puis l'extrait aromatique. Mélangez pour obtenir une pâte homogène.",
+      "Séparez le jaune et le blanc des œufs restants. Mettez les jaunes dans la préparation. Montez les blancs en neige, puis incorporez-les délicatement.",
+      "Versez la préparation dans un moule à cake (24 cm de long). Coupez les abricots en 4 et enfoncez-les un peu dans la pâte. Parsemez éventuellement d'amandes effilées et enfournez pour 35 min à 190 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 48,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.34 AM (1).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 15 min + cuisson 35 min. #SpécialPetitDéj. Glucides: 18 g par portion. Variante: framboises ou pépites de chocolat; en version nature, ajouter 10 g de sirop d'agave. Extrait de vanille (ou amande amère, ou eau de fleur d'oranger) sans quantité précise."
+    }
+  },
+  {
+    "id": "d2-p54-brownie-healthy-aux-noix-de-pecan",
+    "name": "Brownie healthy aux noix de pécan",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine américaine"
+    ],
+    "time": 205,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Noix de pécan",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Skyr",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Skyr (ou yaourt végétal)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les amandes en poudre avec la boisson végétale, le sirop d'agave et le skyr. Cassez l'œuf et battez le tout.",
+      "Faites fondre tout doucement l'huile avec le chocolat, puis versez dans la préparation. Ajoutez les noix de pécan concassées.",
+      "Versez la préparation dans un moule à gâteau en silicone (Ø 18 cm) ou un moule à cake (24 cm de long) et enfournez pour 15 min à 185 °C.",
+      "Sortez le gâteau du four. Laissez refroidir et mettez-le 3 h au frais. Démoulez, décorez éventuellement de noix de pécan et dégustez frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 54,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.34 AM (2).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 10 min + cuisson 15 min + réfrigération 3 h. #SansGluten. Glucides: 9 g par portion. Variante: noix de pécan remplaçables par des graines de chanvre décortiquées. Le gâteau ne paraît pas très cuit à la sortie du four, mais il fige au froid. Moule Ø 18 cm."
+    }
+  },
+  {
+    "id": "d2-p50-gateau-moelleux-au-chocolat",
+    "name": "Gâteau moelleux au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 35,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65-70 % de cacao)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Huile de noisette (ou d'olive)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les amandes en poudre, le bicarbonate et la compote. Ajoutez les œufs un à un et fouettez. Versez l'huile et mélangez encore.",
+      "Faites fondre doucement le chocolat et ajoutez-le.",
+      "Versez la préparation dans un moule à gâteau en silicone (Ø 17 cm) ou un moule à cake (24 cm de long) et enfournez pour 20 min à 185 °C. Enfoncez un couteau dans le gâteau, il doit ressortir quasiment sec."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 50,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.34 AM (3).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 10 min + cuisson 25 min (20 min indiquées dans le texte; 25 dans l'en-tête, à vérifier). #SansGluten. Glucides: 15 g par portion. Moule Ø 17 cm ou moule à cake 24 cm; le couteau doit ressortir quasiment sec."
+    }
+  },
+  {
+    "id": "d2-p52-pain-d-epices-au-zeste-d-orange",
+    "name": "Pain d'épices au zeste d'orange",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine française"
+    ],
+    "time": 50,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 7,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 170,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Orange",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Cannelle",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Anis vert",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Anis vert (en grains)"
+      },
+      {
+        "name": "Gingembre",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Cardamome",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines, la levure, les amandes en poudre et les épices. Ajoutez la boisson végétale, l'huile, le miel et les jaunes d'œufs (réservez les blancs). Râpez le zeste de l'orange et mélangez.",
+      "Montez les blancs en neige avec une pincée de sel, puis incorporez-les délicatement à la préparation.",
+      "Versez la préparation dans un moule à cake en silicone (24 cm de long) et enfournez pour 30 à 35 min à 185 °C."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 52,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.34 AM (4).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 15 min + cuisson 30 à 35 min (35 retenues). #SpécialPetitDéj. Glucides: 20 g par portion. Petit conseil: possible d'utiliser un mélange spécial d'épices pour pain d'épices. Le miel d'acacia a l'IG le plus bas (environ 35); l'huile d'olive perd son goût à la cuisson."
+    }
+  },
+  {
+    "id": "d2-p56-fondant-coco-et-son-coulis-de-fraises-ou-de-chocolat",
+    "name": "Fondant coco et son coulis de fraises ou de chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 35,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Lait de coco",
+        "amount": 75,
+        "unit": "g",
+        "stores": [],
+        "note": "Lait de coco (à 17 % de MG)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 170,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG)"
+      },
+      {
+        "name": "Farine de coco",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fraise",
+        "amount": 200,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Jus de fruit",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Jus de fruit (au choix)"
+      },
+      {
+        "name": "Eau",
+        "amount": 4,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine avec les œufs un à un. Ajoutez le sirop d'agave, le lait de coco, puis la boisson végétale et fouettez.",
+      "Versez la préparation dans un moule à gâteau en silicone (Ø 17 cm) ou un moule à cake (24 cm de long) et enfournez pour 20 min à 185 °C. Attendez le refroidissement complet avant de démouler et versez le coulis au choix sur le gâteau.",
+      "Coulis de fraises : coupez les fraises en petits morceaux, mettez-les avec le jus de fruit et 4 c. à soupe d'eau dans une casserole et faites chauffer à feu moyen. Laissez réduire 5 min jusqu'à obtenir une consistance de coulis. Mixez le tout.",
+      "Coulis de chocolat : faites fondre tout doucement le chocolat avec la boisson végétale à la casserole ou au micro-ondes au dernier moment."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 56,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.35 AM.jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 15 min + cuisson 20 min. #SansGluten. Glucides: 10 g par portion (les deux coulis). Les ingrédients du coulis de fraises sont listés ci-dessous; pour le coulis de chocolat: 50 g de chocolat noir à 70 % de cacao + 50 g de boisson végétale, à faire fondre doucement au dernier moment. Bon à savoir: on peut utiliser des fruits rouges surgelés pour le coulis. Jus de fruit au choix."
+    }
+  },
+  {
+    "id": "d2-p62-tarte-des-rois-a-la-frangipane",
+    "name": "Tarte des Rois à la frangipane",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 65,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 170,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 230,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou coco à 2 % de MG)"
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Purée d'amande",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Extrait d'amande amère",
+        "amount": 4,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte sablée. Mélangez les ingrédients secs, puis l'huile fondue et l'eau. Malaxez avec les mains. Étalez la pâte sur du papier sulfurisé et transférez-la dans un moule à tarte (Ø 28-30 cm).",
+      "Préparez la crème pâtissière. Faites chauffer la boisson végétale à la casserole. Pendant ce temps, mélangez les jaunes d'œufs avec le sirop d'agave et la farine. Versez petit à petit la boisson végétale chaude sur la préparation et fouettez. Remettez à feu moyen et fouettez jusqu'à ce que le mélange épaississe. Retirez du feu et laissez fondre le beurre en morceaux dedans. Réservez.",
+      "Préparez la crème d'amande. Avec une cuillère en bois, mélangez les amandes en poudre avec les œufs, puis ajoutez la purée d'amandes. Versez la compote, le sirop d'agave et enfin l'extrait d'amande amère. Ajoutez la crème pâtissière et fouettez le mélange.",
+      "Versez la frangipane sur la pâte à tarte (n'oubliez pas la fève !) et enfournez pour 30 min à 190 °C. Le dessus doit être légèrement doré. Laissez refroidir avant dégustation."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 62,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.35 AM (1).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 30 min + cuisson 35 min (30 min au four d'après le texte). #SansGluten (avec farine de quinoa). Glucides: 24 g par portion. Variante: poires ou figues (enlever 15 g de sirop d'agave). Moule à tarte Ø 28-30 cm. Les quantités des trois préparations (pâte sablée, crème pâtissière, crème d'amande) ont été additionnées: farine d'orge 150 + 20 g, amandes en poudre 50 + 180 g, sirop d'agave 20 + 60 g."
+    }
+  },
+  {
+    "id": "d2-p60-tarte-aux-abricots",
+    "name": "Tarte aux abricots",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 60,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Abricot",
+        "amount": 6,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 45,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 30 g de sirop d'agave)"
+      },
+      {
+        "name": "Crème végétale amande",
+        "amount": 90,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Purée d'amande",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Lait d'amande",
+        "amount": 160,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Extrait d'amande amère",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Pistaches",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Pistaches (concassées, facultatif)"
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte sablée. Mélangez les ingrédients secs, puis ajoutez l'huile fondue et l'eau. Malaxez avec les mains.",
+      "Étalez la pâte sur du papier sulfurisé (farinez un peu le dessus si elle est collante) et transférez-la dans un moule à tarte (Ø 28-30 cm). Piquez avec une fourchette et faites cuire à blanc 8 min à 190 °C.",
+      "Préparez la garniture. Mélangez les amandes en poudre et le xylitol. Ajoutez la crème végétale et la purée d'amandes, puis les œufs et fouettez pour obtenir un mélange homogène. Versez le lait d'amande et l'extrait d'amande amère.",
+      "Coupez les abricots en quartiers et disposez-les sur la pâte. Versez la préparation aux œufs et enfournez pour 30 min à 190 °C. Décorez éventuellement avec des pistaches dorées à la poêle 3 min sans matière grasse."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 60,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.35 AM (2).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 20 min + cuisson 40 min. #SansGluten. Glucides: 26 g par portion. Variante: poires à la place des abricots. Moule à tarte Ø 28-30 cm. Amandes en poudre: 50 g (pâte) + 50 g (garniture) = 100 g."
+    }
+  },
+  {
+    "id": "d2-p64-tarte-choco-noisette",
+    "name": "Tarte choco-noisette",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 170,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Amandes en poudre (ou de noisettes)"
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65-70 % de cacao)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 140,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (entières ou en poudre)"
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (à environ 10 % de MG)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (coco à 2 % de MG, cajou, soja...)"
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte sablée. Mélangez les ingrédients secs, puis l'huile fondue et l'eau. Malaxez avec les mains. Étalez sur du papier sulfurisé et transférez dans un moule à tarte (Ø 28-30 cm).",
+      "Enfournez pour 15 à 20 min à 200 °C. La pâte doit être dorée. Laissez refroidir.",
+      "Préparez la ganache choco-noisette. Faites dorer les noisettes entières 12 min au four à 160 °C. Retirez ensuite grossièrement la peau. Si vous utilisez des noisettes en poudre, faites-les dorer au four 8 à 10 min à 160 °C.",
+      "Dans un blender, mixez les noisettes si elles sont entières. Ajoutez l'huile, la crème et la boisson végétale, puis le chocolat préalablement fondu tout doucement afin qu'il soit bien liquide. Mixez à pleine puissance pour avoir une texture bien lisse.",
+      "Versez la ganache sur la tarte et laissez figer 2 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 64,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.35 AM (3).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 25 min + cuisson 25 min environ + réfrigération 2 h. #Vegan. Glucides: 22 g par portion. Les amandes peuvent être remplacées par des noisettes en poudre; noisettes entières à dorer 12 min à 160 °C (ou en poudre 8 à 10 min). Crème végétale à environ 10 % de MG."
+    }
+  },
+  {
+    "id": "d2-p70-cookies-aux-noisettes-cacahuetes-et-chocolat",
+    "name": "Cookies aux noisettes, cacahuètes et chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine américaine"
+    ],
+    "time": 25,
+    "servings": 9,
+    "ingredients": [
+      {
+        "name": "Noisettes",
+        "amount": 25,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Purée de cacahuètes",
+        "amount": 65,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Pépites de chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou mélange quinoa-pois chiches pour une version sans gluten)"
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Sirop d'agave (ou 40 g de sucre de coco)"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez tous les ingrédients secs. Ajoutez la boisson végétale, le sirop d'agave, l'huile fondue et la purée de cacahuètes.",
+      "Malaxez la pâte avec les mains, ajoutez les pépites de chocolat et répartissez-les bien. Formez des boules et écrasez-les sur une plaque trouée munie d'un tapis antiadhésif.",
+      "Ajoutez les noisettes concassées et enfournez pour 15 min à 180 °C. Laissez refroidir et servez."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 70,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.36 AM.jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + cuisson 15 min. PORTIONS = 9 cookies. #SansGluten #Vegan. Glucides: 14 g par portion (2 cookies conseillés). Noisettes « 20 ou 30 (2 ou 3 par cookie) »: 25 retenues."
+    }
+  },
+  {
+    "id": "d2-p66-madeleines-healthy",
+    "name": "Madeleines healthy",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine française"
+    ],
+    "time": 82,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de noisette (ou de coco désodorisée ou non)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 1.5,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les ingrédients secs. Ajoutez la boisson végétale, la compote, l'huile (si vous utilisez l'huile de coco, faites-la fondre), l'œuf et la vanille. Mélangez entre chaque ajout.",
+      "Versez la préparation dans des moules à madeleines en silicone (ou des moules en métal graissés et farinés).",
+      "Mettez 1 h au frais, puis enfournez pour 5 min dans le four chaud à 210 °C, puis baissez à 180 °C pour 7 min."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 66,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.36 AM (1).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + cuisson 12 min + réfrigération 1 h. PORTIONS = 7 madeleines. #SansGluten. Glucides: 9 g par portion. Secret de la bosse: choc thermique (1 h au frais, puis 5 min à 210 °C et 7 min à 180 °C). Vanille 1 ½ c. à café (ou zeste de citron ou d'orange)."
+    }
+  },
+  {
+    "id": "d2-p72-cookies-crus-choco-noisette",
+    "name": "Cookies crus choco-noisette",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Petit-déjeuner",
+      "Cuisine américaine"
+    ],
+    "time": 130,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de noisette (ou de colza)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 24,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Noisettes (entières)"
+      }
+    ],
+    "instructions": [
+      "Faites fondre le chocolat.",
+      "Mixez les flocons d'avoine avec les noisettes en poudre. Ajoutez la compote, la purée de noisettes, l'huile, puis le chocolat fondu. Malaxez avec les mains jusqu'à obtenir une pâte homogène.",
+      "Formez des boules, aplatissez-les et enfoncez 3 noisettes dans chacune. Déposez-les sur du papier sulfurisé ou sur un tapis antiadhésif, puis laissez figer 2 h au réfrigérateur."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 72,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.36 AM (2).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + réfrigération 2 h (sans cuisson). PORTIONS = 8 cookies. #SpécialPetitDéj #Vegan. Glucides: 11 g par cookie. Se gardent au moins 10 jours au frais."
+    }
+  },
+  {
+    "id": "d2-p78-congolais-express",
+    "name": "Congolais express",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 25,
+    "servings": 14,
+    "ingredients": [
+      {
+        "name": "Banane",
+        "amount": 180,
+        "unit": "g",
+        "stores": [],
+        "note": "Banane (juste jaune, environ 2)"
+      },
+      {
+        "name": "Noix de coco râpée",
+        "amount": 120,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Blanc d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Blanc d'œuf (ou 80 g de jus de pois chiches en bocal pour une version vegan)"
+      }
+    ],
+    "instructions": [
+      "Écrasez la banane et mélangez-la avec la noix de coco râpée.",
+      "Montez les blancs d'œufs en neige et ajoutez-les à la préparation.",
+      "Formez des boules avec les mains et mettez-les sur une plaque trouée munie d'un tapis antiadhésif. Enfournez pour 15 min à 185 °C. Le dessus doit être légèrement doré. À déguster tiède ou froid."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 78,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.36 AM (3).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + cuisson 15 min. PORTIONS = 14 congolais (2 ou 3 conseillés par personne). #SansGluten #Vegan (avec jus de pois chiches). Glucides: 3 g par portion. Variante: chocolat fondu sur le dessus."
+    }
+  },
+  {
+    "id": "d2-p74-biscuits-fourres-au-chocolat",
+    "name": "Biscuits fourrés au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 90,
+    "servings": 12,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 90,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Boisson végétale (g)",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale pour la ganache (cajou, avoine ou coco à 2 % de MG)"
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte. Mélangez la farine et le son d'avoine. Ajoutez la boisson végétale, l'huile fondue, le sirop d'agave et la vanille. Malaxez avec les mains pour former une boule.",
+      "Séparez la pâte en 22 à 24 petites boules. Sur une grille munie d'un tapis antiadhésif, écrasez les boules pour former des disques (Ø 4 à 5 cm). Enfournez pour 12 min à 190 °C. Les biscuits doivent être dorés.",
+      "Attendez le refroidissement complet pour que les biscuits durcissent avant de les fourrer.",
+      "Préparez la ganache. Faites fondre le chocolat avec la boisson végétale dans une casserole. À l'aide d'une cuillère, étalez la ganache sur un biscuit et refermez avec un autre biscuit. Mettez-les 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 74,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM.jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 15 min + cuisson 15 min (12 min d'après le texte) + réfrigération 1 h. PORTIONS = 12 biscuits fourrés. #Vegan. Glucides: 12 g par portion. Version chocolat à 70 % pour les adultes et à 50 % pour les enfants."
+    }
+  },
+  {
+    "id": "d2-p76-biscuits-sables-sesame-et-citron-vert",
+    "name": "Biscuits sablés sésame et citron vert",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 30,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Graines de sésame",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Graines de sésame doré (grillées)"
+      },
+      {
+        "name": "Citron vert",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Farine d'épeautre T150",
+        "amount": 45,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine de grand épeautre T150 (ou de blé T150)"
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la farine, le son d'avoine, les amandes en poudre, le sucre de coco et le sésame.",
+      "Ajoutez le zeste et 35 g de jus de citron vert, puis l'huile fondue. Tassez la pâte à l'aide d'une grande cuillère pour bien l'homogénéiser.",
+      "Sur une plaque trouée munie d'un tapis antiadhésif, formez des disques de pâte bien tassée avec un emporte-pièce. Enfournez pour 15 à 20 min à 190 °C. Les biscuits doivent être dorés.",
+      "Attendez le refroidissement complet avant de déplacer les biscuits afin qu'ils puissent durcir."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 76,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM (1).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + cuisson 20 min (15 à 20 min dans le texte). PORTIONS = 7 biscuits (2 conseillés). #Vegan. Glucides: 11 g par portion. Jus de citron vert: 35 g."
+    }
+  },
+  {
+    "id": "d2-p80-pancakes-a-la-banane",
+    "name": "Pancakes à la banane",
+    "category": "PETIT-DÉJEUNER",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 10,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (juste jaune)"
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 6,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 350,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile d'olive (ou de noisette)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les farines, les amandes en poudre et la levure. Écrasez la banane et incorporez-la.",
+      "Versez la boisson végétale doucement en remuant, puis l'huile. Ajoutez les œufs et fouettez la préparation.",
+      "Dans une poêle huilée bien chaude ou une crêpière, faites cuire les pancakes de chaque côté, puis dégustez chaud ou tiède."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 80,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM (2).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Deux recettes sur la même page (l'autre: Crêpes légères). Préparation 5 min + cuisson 5 min. PORTIONS = 10 pancakes (2 conseillés). Glucides: 13 g par portion. Variante: farine d'orge remplaçable par de la farine de petit épeautre."
+    }
+  },
+  {
+    "id": "d2-p80-crepes-legeres",
+    "name": "Crêpes légères",
+    "category": "PÂTE",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 10,
+    "servings": 9,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Huile de noisette (ou d'olive)"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Extrait de vanille (ou 1 c. à soupe de rhum ou d'eau de fleur d'oranger)"
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez les ingrédients de la pâte à crêpes dans l'ordre, un à un.",
+      "Versez une louche de pâte dans une poêle huilée bien chaude ou une crêpière et retournez-la. Attention, il faut cuire les crêpes un peu plus longtemps que les crêpes classiques avant de les retourner.",
+      "Garnissez au miel et au jus de citron, ou au chocolat fondu avec de la purée de noisettes."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 80,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM (2).jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 5 min + cuisson 2 à 3 min par crêpe. PORTIONS = 9 crêpes (2 conseillées). #SansGluten (avec farine de quinoa). Glucides: 16 g par portion (garniture au miel ou au chocolat). Garniture au miel: un filet de miel d'acacia + un peu de jus de citron. Garniture au chocolat: 1 ou 2 carrés de chocolat noir à 70 % + 1 c. à café de purée de noisettes."
+    }
+  },
+  {
+    "id": "d2-p86-cup-crue-poire-et-chocolat",
+    "name": "Cup crue poire et chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 137,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Flocons d'avoine",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Purée de cacahuètes",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Poire",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Boisson végétale (g)",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale pour la garniture (cajou, avoine, noisette, coco à 2 % de MG)"
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte crue. Mixez tous les ingrédients dans un blender. Tassez la pâte dans des moules à tartelettes ou à muffins en silicone et faites un creux au centre pour former des cups. Les bords doivent être assez épais.",
+      "Mettez 1 h 30 au frais. La pâte ne se tient pas comme une pâte à tarte classique, mais en refroidissant, l'huile va durcir et la rendre plus solide.",
+      "Préparez la garniture. Faites fondre doucement le chocolat et la boisson végétale à la casserole. Coupez la poire en petits morceaux.",
+      "Garnissez les tartelettes avec de la poire et du chocolat fondu. Laissez figer 30 min au frais avant dégustation."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 86,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM (3).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 15 min + cuisson 2 min + réfrigération 2 h (1 h 30 pour la pâte + 30 min pour la garniture). PORTIONS = 6 cups (1 ou 2 conseillées). #Vegan. Glucides: 14 g par portion."
+    }
+  },
+  {
+    "id": "d2-p82-barres-de-cereales",
+    "name": "Barres de céréales",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Petit-déjeuner",
+      "Dessert",
+      "Rapide"
+    ],
+    "time": 85,
+    "servings": 5,
+    "ingredients": [
+      {
+        "name": "Son d'avoine",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (ou amandes, concassées)"
+      },
+      {
+        "name": "Graines de courge",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de lin",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Graines de lin (ou de chia, broyées)"
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 15,
+        "unit": "g",
+        "stores": [],
+        "note": "Miel d'acacia (ou sirop d'agave pour une version vegan)"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de coco (désodorisée ou non)"
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Pépites de chocolat noir (à 60-70 % de cacao minimum)"
+      }
+    ],
+    "instructions": [
+      "Mélangez le son, les flocons d'avoine, les noisettes, les graines de courge et de lin.",
+      "Ajoutez la compote, le miel et l'huile fondue. Mélangez en tassant avec une cuillère.",
+      "Ajoutez les pépites de chocolat, puis tassez bien la pâte dans des moules en silicone ou en vous aidant d'un emporte-pièce sur environ 1 cm d'épaisseur.",
+      "Enfournez pour 15 min à 180 °C. Les barres doivent être dorées. Attendez qu'elles soient refroidies, puis mettez-les 1 h au frais avant de démouler."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 82,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.37 AM (4).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 10 min + cuisson 15 min + réfrigération 1 h. PORTIONS = 5 barres (1 ou 2 conseillées). #SpécialPetitDéj #Vegan (avec sirop d'agave). Glucides: 14 g par portion."
+    }
+  },
+  {
+    "id": "d2-p84-biscuits-chocolat-et-orange-facon-pim-s",
+    "name": "Biscuits chocolat et orange façon Pim's",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 155,
+    "servings": 16,
+    "ingredients": [
+      {
+        "name": "Orange",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Orange (grosse)"
+      },
+      {
+        "name": "Agar-agar",
+        "amount": 2,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 65,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la marmelade d'orange. Dans une casserole, portez 300 g de jus d'orange à ébullition, puis ajoutez l'agar-agar d'un coup et fouettez sans vous arrêter pendant 1 min à feu assez fort. Versez le liquide encore chaud dans un bol et laissez refroidir un peu. Râpez le zeste d'1 orange au-dessus et mélangez. Laissez refroidir environ 1 h au frais jusqu'à la formation d'un gel. Écrasez-le grossièrement en purée.",
+      "Préparez la génoise. Mélangez la farine avec les amandes en poudre et le bicarbonate. Ajoutez la boisson végétale, le sirop d'agave, 2 jaunes d'œufs et le jus de citron. Montez les 2 blancs en neige avec une pincée de sel et incorporez-les délicatement.",
+      "Sur une plaque munie d'un tapis antiadhésif, étalez la préparation en un carré d'environ 23 cm de côté. Enfournez pour 15 min à 180 °C. Laissez refroidir.",
+      "Préparez le nappage. Faites fondre doucement le chocolat avec l'huile et la boisson végétale. Coupez la génoise en carrés, puis coupez les angles pour obtenir des biscuits ronds. Déposez la marmelade d'orange et nappez de chocolat juste fondu. Laissez figer 45 min au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 84,
+      "confidence": 0.9,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.38 AM.jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 30 min + cuisson 20 min + réfrigération 1 h 45. PORTIONS = 16 biscuits (2 à 3 conseillés). #SansGluten (avec farine de quinoa). Glucides: 6 g par portion. Marmelade: 300 g de jus de 2 grosses oranges + zeste d'1 orange + 2 g d'agar-agar."
+    }
+  },
+  {
+    "id": "d2-p90-bowl-cake-express-au-c-ur-fondant",
+    "name": "Bowl cake express au cœur fondant",
+    "category": "PETIT-DÉJEUNER",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine américaine"
+    ],
+    "time": 8,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Farine de coco",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 2.5,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 90,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao, 1 ou 2 carrés)"
+      },
+      {
+        "name": "Graines",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines (lin et chanvre broyés)"
+      },
+      {
+        "name": "Purée d'oléagineux",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Fruits rouges",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un bol, mélangez la farine, le son d'avoine, les amandes en poudre et la levure. Ajoutez l'œuf, la compote et la boisson végétale. Mélangez.",
+      "Ajoutez le chocolat au centre et faites chauffer 2 min 30 au micro-ondes à 850 W. Attendez 5 min avant de démouler dans une assiette. Ajoutez le topping de votre choix."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 90,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.38 AM (1).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 5 min + cuisson 2 min 30 au micro-ondes (850 W). #SpécialPetitDéj. Glucides: 24 g par portion. 1 ou 2 carrés de chocolat noir à 70 %. Toppings au choix: graines (lin et chanvre broyés), purée d'oléagineux, pépites de chocolat, fruits rouges. Variante: pâte à tartiner (p. 81) et noix de coco râpée."
+    }
+  },
+  {
+    "id": "d2-p88-tartelettes-au-citron",
+    "name": "Tartelettes au citron",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 110,
+    "servings": 7,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 110,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 1.5,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 45,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé (c. à soupe)",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Farine d'orge mondé pour la crème (rase, ou de quinoa)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fromage blanc",
+        "amount": 90,
+        "unit": "g",
+        "stores": [],
+        "note": "Fromage blanc (type skyr)"
+      },
+      {
+        "name": "Xylitol",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 35 g de sirop d'agave)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Beurre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte sablée. Mélangez tous les ingrédients avec l'eau et malaxez avec les mains. Divisez la pâte en 7 et étalez chaque part dans des moules à tartelettes (Ø 8 cm). Enfournez pour 15 min à 200 °C. La pâte doit être dorée.",
+      "Préparez la crème au citron. Dans une casserole, mélangez la farine avec la boisson végétale. Ajoutez le fromage blanc. Râpez le zeste du citron au-dessus et versez 45 g de jus, puis fouettez. Ajoutez le xylitol, l'œuf entier et le jaune, puis mélangez.",
+      "Mettez la casserole à feu moyen et fouettez sans cesse jusqu'à épaississement de la crème (8 min environ).",
+      "Hors du feu, ajoutez le beurre en morceaux et laissez-le fondre. Mélangez.",
+      "Remplissez les tartelettes refroidies de crème au citron et mettez 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 88,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.38 AM (2).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 25 min + cuisson 25 min + réfrigération 1 h. PORTIONS = 7 tartelettes (1 ou 2 conseillées). #SansGluten (avec farine de quinoa). Glucides: 20 g par portion. Moules à tartelettes Ø 8 cm. Jus de citron: 45 g."
+    }
+  },
+  {
+    "id": "d2-p92-choux-au-chocolat",
+    "name": "Choux au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 255,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Beurre",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 210,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 70,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG, ou une autre)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Sirop d'agave (ou 15 g de xylitol)"
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 110,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte à choux. Dans une casserole, faites fondre le beurre avec l'eau à feu moyen. Toujours sur le feu, ajoutez le sel et les farines d'un coup et mélangez sans arrêt avec une cuillère en bois. La pâte sera un peu épaisse. Hors du feu, ajoutez les œufs battus un à un en continuant de mélanger. Mettez la pâte dans une poche à douille.",
+      "Sur une plaque munie d'un tapis antiadhésif, formez 10 choux en tenant la poche à douille à la verticale, à 1 cm du tapis. Parsemez d'amandes effilées et enfournez pour 30 à 35 min à 190 °C sans ouvrir le four (baissez à 180 °C après 20 min).",
+      "Préparez la crème pâtissière chocolat. Faites chauffer la boisson végétale à la casserole. Dans un bol, mélangez la farine avec le sirop d'agave et les jaunes d'œufs. Versez la boisson chaude peu à peu en fouettant. Remettez le tout dans la casserole et fouettez à feu moyen-fort jusqu'à ce que le mélange épaississe.",
+      "Hors du feu, ajoutez le chocolat et le beurre en morceaux, laissez fondre en remuant. Laissez refroidir 2 h au frais (ou 1 h au congélateur).",
+      "Coupez les choux refroidis en 2 et fourrez-les de crème à l'aide d'une cuillère. Refermez et laissez 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 92,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.38 AM (3).jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 35 min + cuisson 40 min + réfrigération 3 h. PORTIONS = 10 choux. Glucides: 19 g par portion. Variante: couronne à la place des petits choux. Possible de se passer de sucrant dans la crème pâtissière avec du chocolat à 65 %. Farine d'orge: 60 g (pâte) + 10 g (crème); beurre: 60 g (pâte) + 40 g (crème, ou 30 g d'huile de coco)."
+    }
+  },
+  {
+    "id": "d2-p96-fraisier",
+    "name": "Fraisier",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 130,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 65,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Extrait d'amande amère",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Fromage blanc",
+        "amount": 250,
+        "unit": "g",
+        "stores": [],
+        "note": "Fromage blanc (skyr)"
+      },
+      {
+        "name": "Mascarpone",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 40 g de sirop d'agave)"
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 3,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Fraise",
+        "amount": 22,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la génoise. Mélangez la farine, les amandes en poudre et le bicarbonate. Ajoutez la boisson végétale et le sirop d'agave. Incorporez les 3 jaunes d'œufs et éventuellement l'extrait d'amande amère, puis mélangez énergiquement. Montez les blancs en neige avec une pincée de sel, puis incorporez-les délicatement.",
+      "Étalez la pâte sur un tapis antiadhésif en un carré de 24 cm de côté et 1 cm d'épaisseur environ. Enfournez pour 15 min à 180 °C. La génoise doit être dorée.",
+      "Préparez la crème vanille. Mélangez le skyr et le mascarpone. Ajoutez le xylitol et la vanille, puis le jaune d'œuf. Montez le blanc en neige avec une pincée de sel, puis incorporez-le délicatement.",
+      "Prenez un cadre en inox (24 x 17 cm). Découpez la génoise à ces dimensions et mettez-la dans le fond. Coupez les fraises en 2 dans le sens de la longueur et disposez-les sur le pourtour, face coupée contre le cadre.",
+      "Ajoutez la moitié de la crème dans le fond, puis mettez les fraises restantes coupées en petits morceaux. Recouvrez du reste de crème. Lissez la crème et mettez 1 h 30 au frais. Décorez avec quelques fraises et éventuellement de la menthe."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 96,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.39 AM.jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 25 min + cuisson 15 min + réfrigération 1 h 30. #SansGluten (avec farine de quinoa). Glucides: 19 g par portion. Variante: framboises à la place des fraises. Fraises « 20 à 25 »: 22 retenues. Cadre en inox 24 x 17 cm. Œufs: 3 (génoise) + 1 (crème) = 4."
+    }
+  },
+  {
+    "id": "d2-p98-buche-de-noel-choco-noisette",
+    "name": "Bûche de Noël choco-noisette",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 175,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 90,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG)"
+      },
+      {
+        "name": "Boisson végétale (c. à soupe)",
+        "amount": 8,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Boisson végétale pour imbiber la génoise"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 55,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 250,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 115,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème de coco (à 17 % de MG)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 170,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Tofu soyeux",
+        "amount": 145,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Noisettes (décor)"
+      }
+    ],
+    "instructions": [
+      "Préparez la génoise. Mélangez la farine, les amandes en poudre et le bicarbonate. Ajoutez 60 g de boisson végétale, puis 3 jaunes d'œufs et enfin 35 g de sirop d'agave. Montez les 3 blancs en neige avec une pincée de sel et incorporez-les délicatement.",
+      "Étalez la pâte sur une grille munie d'un tapis antiadhésif (idéalement à bord) sur 25 x 35 cm. Enfournez pour 15 min à 180 °C.",
+      "Préparez la ganache chocolat. Faites fondre 170 g de chocolat avec la crème de coco à feu doux dans une casserole en remuant.",
+      "Préparez la crème noisette. Mélangez vigoureusement la purée de noisettes, 20 g de sirop d'agave et le tofu soyeux dans un bol.",
+      "Humidifiez un peu la génoise avec de la boisson végétale. Étalez dessus la ganache chocolat, puis la crème noisette. Roulez doucement sans trop serrer. Mettez 1 h au frais.",
+      "Préparez le glaçage. Faites fondre doucement 80 g de chocolat avec 30 g de boisson végétale et l'huile de coco. Humidifiez encore un peu la génoise. Après absorption, étalez le glaçage, dessinez des lignes sinueuses avec une fourchette. Décorez de noisettes concassées et mettez encore 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 98,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.39 AM (1).jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 35 min + cuisson 20 min + réfrigération 2 h (1 h + 1 h). #SansGluten (avec farine de quinoa). Glucides: 23 g par portion. Le tofu soyeux apporte peu de matière grasse; avec la purée de noisettes, texture type crème au beurre. Quantités additionnées: boisson coco 60 + 30 g, sirop d'agave 35 + 20 g, chocolat noir 170 + 80 g."
+    }
+  },
+  {
+    "id": "d2-p100-buche-mangue-coco",
+    "name": "Bûche mangue-coco",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 235,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Mangue",
+        "amount": 450,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Feuille de gélatine",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Feuille de gélatine (5 g)"
+      },
+      {
+        "name": "Petits-suisses",
+        "amount": 165,
+        "unit": "g",
+        "stores": [],
+        "note": "Petits-suisses (environ 3)"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 145,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème de coco (à 10 % de MG)"
+      },
+      {
+        "name": "Orange",
+        "amount": 0.5,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Yaourt végétal coco",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Yaourt végétal coco (ou soja vanille)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Pépites de chocolat noir",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Pépites de chocolat noir (à 70 % de cacao, ou noix de coco râpée)"
+      }
+    ],
+    "instructions": [
+      "Préparez la génoise. Mélangez la farine, les amandes en poudre et le bicarbonate. Ajoutez la boisson végétale, puis 3 jaunes d'œufs et enfin 35 g de sirop d'agave. Montez les 3 blancs en neige avec une pincée de sel et incorporez-les délicatement. Étalez la pâte sur une grille munie d'un tapis antiadhésif sur 25 x 35 cm. Enfournez pour 15 min à 180 °C. Laissez refroidir.",
+      "Préparez la crème à la mangue. Réhydratez la gélatine dans un bol d'eau. Mixez dans un blender 200 g de mangue, les petits-suisses, la crème de coco et 40 g de sirop d'agave. Prélevez un peu de préparation, faites chauffer dans une casserole, ajoutez la gélatine égouttée et fouettez. Hors du feu, ajoutez le reste de la préparation et fouettez.",
+      "Dans un moule à bûche en silicone, tapissez environ les deux tiers de génoise. Arrosez de jus d'orange. Versez la crème à la mangue et laissez figer 1 h au congélateur.",
+      "Ajoutez 250 g de mangue en petits morceaux, couvrez avec le reste de génoise. Arrosez avec le reste de jus d'orange et mettez 2 h au frais.",
+      "Démoulez la bûche, étalez le yaourt végétal sur le dessus et décorez de noisettes concassées et de pépites de chocolat."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 100,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.40 AM.jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 35 min + cuisson 20 min + congélation 1 h + réfrigération 2 h. #SansGluten (avec farine de quinoa). Glucides: 22 g par portion. Mangue: 200 g (crème) + 250 g (finition) = 450 g. Petits-suisses 165 g (environ 3). Moule à bûche en silicone (ou moule à cake de 25 cm)."
+    }
+  },
+  {
+    "id": "d2-p102-moelleux-fourre-facon-kinder-delice",
+    "name": "Moelleux fourré façon Kinder Délice",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 130,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 80,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Cacao en poudre",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 110,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Boisson végétale (c. à soupe)",
+        "amount": 10,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Boisson végétale pour imbiber la génoise"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 400,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème de coco (à 24 % de MG)"
+      },
+      {
+        "name": "Xylitol",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 25 g de sirop d'agave)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Noix de coco râpée",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la génoise. Mélangez la farine, les amandes en poudre, le cacao et le bicarbonate. Ajoutez la boisson végétale, le sirop d'agave et les 3 jaunes d'œufs. Montez les 3 blancs en neige et incorporez-les délicatement. Sur une grille munie d'un tapis antiadhésif (idéalement à bord), étalez la pâte sur 25 x 35 cm. Enfournez pour 15 min à 180 °C.",
+      "Laissez refroidir, puis imbibez la génoise de boisson végétale et coupez-la en 2 parties égales.",
+      "Préparez la chantilly. Mettez la crème de coco 30 min au frais. Battez-la au mixeur; quand elle commence à épaissir, ajoutez le xylitol et arrêtez quand elle est ferme.",
+      "Déposez la chantilly sur une génoise et recouvrez avec l'autre.",
+      "Préparez le nappage chocolat. Faites fondre le chocolat avec la boisson végétale à feu doux, puis étalez sur le gâteau. Parsemez de noix de coco râpée. Laissez figer 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 102,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.40 AM (1).jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 25 min + cuisson 15 min + réfrigération 1 h 30. #SansGluten (avec farine de quinoa). Glucides: 19 g par portion. Il faut une crème de coco à au moins 24 % de MG sinon la chantilly ne prend pas (ou crème classique à 30 % de MG avec un peu de vanille). Chantilly: 40 cl = 400 ml, à mettre 30 min au frais au préalable."
+    }
+  },
+  {
+    "id": "d2-p104-rocher-praline-et-chocolat",
+    "name": "Rocher praliné et chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 107,
+    "servings": 9,
+    "ingredients": [
+      {
+        "name": "Sucre de coco",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Purée de noisette (grillées)"
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65-70 % de cacao)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (concassées, ou amandes)"
+      },
+      {
+        "name": "Eau",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites chauffer rapidement le sucre de coco avec 1 c. à café d'eau à la casserole. Dès que le liquide est un peu visqueux, retirez du feu. Ajoutez la purée de noisettes et mélangez.",
+      "Faites fondre 35 g de chocolat à feu très doux, puis incorporez-le. Laissez figer 30 min au frais.",
+      "Préparez l'enrobage chocolat. Faites fondre 65 g de chocolat à feu très doux. Ajoutez les noisettes concassées, puis mélangez.",
+      "Sortez la pâte pralinée du réfrigérateur et formez des boules avec les mains. Enrobez chaque boule avec le chocolat encore chaud et déposez-les sur du papier antiadhésif. Laissez figer au moins 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 104,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.41 AM.jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 15 min + cuisson 2 min + réfrigération 1 h 30. PORTIONS = 9 rochers (1 ou 2 conseillés). #SansGluten #Vegan. Glucides: 7 g par portion. Chocolat: 35 g (pâte pralinée) + 65 g (enrobage) = 100 g. 1 c. à café d'eau pour le sucre de coco."
+    }
+  },
   {
     "id": "zs-p177-bowl-cake-sale-a-la-grecque",
     "name": "Bowl cake salé à la grecque",
@@ -440,10 +10266,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "stores": []
       },
       {
-        "name": "Pépites de chocolat à 70 % de cacao",
+        "name": "Pépites de chocolat noir",
         "amount": 50,
         "unit": "g",
-        "stores": []
+        "stores": [],
+        "note": "pépites de chocolat à 70 % de cacao"
       },
       {
         "name": "Graines de tournesol",
@@ -509,10 +10336,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "stores": []
       },
       {
-        "name": "Lait d'amande sans sucre ajouté",
+        "name": "Lait d'amande",
         "amount": 70,
         "unit": "g",
-        "stores": []
+        "stores": [],
+        "note": "lait d'amande sans sucre ajouté"
       },
       {
         "name": "Extrait d'amande amère",
@@ -593,10 +10421,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "note": "sirop d'agave (ou 50 g de xylitol)"
       },
       {
-        "name": "Extrait de vanille liquide",
+        "name": "Extrait de vanille",
         "amount": 1,
         "unit": "c. à café",
-        "stores": []
+        "stores": [],
+        "note": "extrait de vanille liquide"
       }
     ],
     "instructions": [
@@ -903,10 +10732,11 @@ export const importedRecipes: ImportedRecipe[] = [
     "servings": 8,
     "ingredients": [
       {
-        "name": "Tofu frais",
+        "name": "Tofu",
         "amount": 200,
         "unit": "g",
-        "stores": []
+        "stores": [],
+        "note": "tofu frais"
       },
       {
         "name": "Farine de sarrasin",
@@ -929,7 +10759,7 @@ export const importedRecipes: ImportedRecipe[] = [
         "note": "graines de tournesol concassées"
       },
       {
-        "name": "Sésame doré",
+        "name": "Graines de sésame",
         "amount": 10,
         "unit": "g",
         "stores": []
@@ -1019,7 +10849,7 @@ export const importedRecipes: ImportedRecipe[] = [
         "stores": []
       },
       {
-        "name": "Farine de petit épeautre",
+        "name": "Farine d'épeautre T150",
         "amount": 40,
         "unit": "g",
         "stores": [],
@@ -2042,10 +11872,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "note": "fleurette de brocoli"
       },
       {
-        "name": "Sardine au citron sans huile",
+        "name": "Sardines",
         "amount": 5,
         "unit": "pièce",
-        "stores": []
+        "stores": [],
+        "note": "sardine au citron sans huile"
       },
       {
         "name": "Noix",
@@ -2587,10 +12418,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "stores": []
       },
       {
-        "name": "Graines de courge et de tournesol",
+        "name": "Graines de courge",
         "amount": 0,
         "unit": "au goût",
-        "stores": []
+        "stores": [],
+        "note": "graines de courge et de tournesol"
       },
       {
         "name": "Purée de sésame blanc",
@@ -2931,10 +12763,11 @@ export const importedRecipes: ImportedRecipe[] = [
         "stores": []
       },
       {
-        "name": "Graines d'anis vert",
+        "name": "Anis vert",
         "amount": 1,
         "unit": "c. à café",
-        "stores": []
+        "stores": [],
+        "note": "graines d'anis vert"
       },
       {
         "name": "Gruyère râpé",
