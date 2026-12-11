@@ -9839,6 +9839,1308 @@ export const importedRecipes: ImportedRecipe[] = [
     }
   },
   {
+    "id": "d2-p106-truffes-dorees-chocolat-noisette",
+    "name": "Truffes dorées chocolat-noisette",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 180,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème de coco (à 17 % de MG)"
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 15,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (concassées)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 10,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 5,
+        "unit": "g",
+        "stores": [],
+        "note": "Miel d'acacia (ou sirop d'agave pour une version vegan)"
+      },
+      {
+        "name": "Noisettes (pièce)",
+        "amount": 10,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Noisettes (entières)"
+      }
+    ],
+    "instructions": [
+      "Faites fondre doucement le chocolat avec la crème de coco. Laissez refroidir 30 min au congélateur, mais pas plus, sinon la pâte sera trop dure.",
+      "Pendant ce temps, mélangez le son et les flocons d'avoine ainsi que les noisettes concassées. Ajoutez l'huile et le miel. Mélangez bien. Enfournez pour 12 min à 180 °C.",
+      "Sortez la ganache chocolat du congélateur et formez des boules en mettant 1 noisette dans chaque. Roulez les boules un peu collantes dans le mélange de céréales et noisettes. Mettez 2 h au frais avant dégustation."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 106,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.42 AM.jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 15 min + cuisson 15 min (12 min au four) + congélation 30 min + réfrigération 2 h. PORTIONS = 10 rochers (1 ou 2 conseillés). #Vegan (miel remplaçable par du sirop d'agave). Glucides: 6 g par portion. Variante sans gluten: une amande ou une noix au centre, roulées dans la noix de coco râpée ou le cacao en poudre. Noisettes entières « 9 ou 10 »: 10 retenues. Ne pas laisser plus de 30 min au congélateur sinon la pâte est trop dure."
+    }
+  },
+  {
+    "id": "d2-p110-tiramisu",
+    "name": "Tiramisu",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine italienne"
+    ],
+    "time": 230,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Bicarbonate (ou 1 c. à café de levure chimique)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 80,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre à 2 % de MG)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 4,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Café",
+        "amount": 1,
+        "unit": "verre",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 40 g de sirop d'agave)"
+      },
+      {
+        "name": "Mascarpone",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Yaourt végétal nature",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Yaourt végétal nature (ou fromage blanc type skyr ou de brebis)"
+      },
+      {
+        "name": "Cacao en poudre",
+        "amount": 3,
+        "unit": "c. à soupe",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la génoise. Mélangez la farine avec les amandes en poudre et le bicarbonate. Ajoutez 40 g de boisson végétale, le sirop d'agave et 2 jaunes d'œufs. Montez les 2 blancs en neige avec une pincée de sel et incorporez-les délicatement.",
+      "Sur une plaque munie d'un tapis antiadhésif, étalez la pâte en un rectangle de 24 x 17 cm sur environ 1 cm d'épaisseur. Enfournez pour 15 min à 180 °C. Le dessus doit être légèrement doré. Laissez refroidir.",
+      "Préparez la crème. Mélangez 2 jaunes d'œufs avec le xylitol, puis ajoutez le mascarpone, 40 g de boisson végétale et le yaourt végétal. Fouettez. Montez les 2 blancs en neige et incorporez-les délicatement.",
+      "Quand la génoise est refroidie, découpez-la à la taille de votre moule, puis déposez-la au fond (ou répartissez-la dans des verrines). Imbibez-la généreusement de café. Recouvrez de crème et mettez 3 h au frais. Saupoudrez de cacao juste avant de servir."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 110,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.42 AM (1).jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 35 min + cuisson 15 min + réfrigération 3 h. #SansGluten (avec farine de quinoa). Glucides: 18 g par portion. Œufs: 2 (génoise) + 2 (crème) = 4; boisson végétale: 40 g (génoise) + 40 g (crème) = 80 g. Génoise en rectangle de 24 x 17 cm."
+    }
+  },
+  {
+    "id": "d2-p108-barres-coco-facon-bounty",
+    "name": "Barres coco façon Bounty",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide"
+    ],
+    "time": 137,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Noix de coco râpée",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Lait de coco",
+        "amount": 30,
+        "unit": "g",
+        "stores": [],
+        "note": "Lait de coco (à 10 % de MG)"
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Chocolat noir",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao au minimum)"
+      }
+    ],
+    "instructions": [
+      "Mélangez dans l'ordre la noix de coco râpée, le lait de coco et l'huile, puis tassez bien la préparation à l'aide d'une cuillère à soupe. Malaxez avec les mains et formez 4 barres. Laissez figer 1 h au frais.",
+      "Faites fondre le chocolat à feu doux, puis enrobez généreusement les barres avec le mélange à l'aide d'une petite cuillère en les tenant avec une pique en bois. Posez-les sur un tapis antiadhésif. Remettez 1 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 108,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.44 AM.jpeg",
+      "notes": "Section « Gâteaux de fêtes et petites douceurs ». Préparation 15 min + cuisson 2 min (fonte du chocolat) + réfrigération 2 h. PORTIONS = 4 barres (1 ou 2 conseillées). #SansGluten #Vegan. Glucides: 6 g par portion. Lait de coco à 10 % de MG."
+    }
+  },
+  {
+    "id": "d2-p118-soupe-fraiche-mangue-passion-coco",
+    "name": "Soupe fraîche mangue-passion-coco",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine exotique"
+    ],
+    "time": 100,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Mangue",
+        "amount": 350,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fruit de la passion",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Framboise",
+        "amount": 28,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 8,
+        "unit": "c. à soupe",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG ou une autre)"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Citron (gros)"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 200,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème de coco (à 17 % de MG)"
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Copeaux de noix de coco",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Dans un mixeur, mettez la mangue, la boisson végétale, environ 70 g de jus de citron et le jus (avec les graines) de 1 fruit de la Passion et demi. Mixez, puis mettez 1 h au frais.",
+      "Pendant ce temps, réservez la crème de coco 30 min au congélateur, mais pas plus pour obtenir une crème juste glacée.",
+      "Au dernier moment, versez la soupe de mangue dans les bols. Disposez 7 framboises par personne et un peu du fruit de la Passion restant au centre. Déposez la crème de coco et décorez éventuellement de menthe et de copeaux de coco."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 118,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.44 AM (1).jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 10 min + réfrigération 1 h + congélation 30 min. #SansGluten #Vegan. Glucides: 19 g par portion. Crème de coco 20 cl = 200 ml. Jus de citron: environ 70 g."
+    }
+  },
+  {
+    "id": "d2-p116-verrines-de-chia-myrtilles-framboises-et-menthe",
+    "name": "Verrines de chia, myrtilles, framboises et menthe",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Graines de chia",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Myrtilles",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      },
+      {
+        "name": "Framboises",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 400,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (coco à 2 % de MG, cajou, soja...)"
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Mélangez la boisson végétale et le chia avec un fouet. Attendez 5 min et recommencez. Réservez 40 min au frais pour laisser gonfler les graines.",
+      "Fouettez de nouveau pour décoller les éventuelles graines collées entre elles. Ajoutez la vanille.",
+      "Versez le pudding de chia dans des verrines, puis déposez les fruits et la menthe ciselée sur le dessus."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 116,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.45 AM.jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 10 min + réfrigération 40 min. #SansGluten #Vegan. Glucides: 5 g par verrine. Pour plus de gourmandise: 10 cl de crème de coco dans le pudding."
+    }
+  },
+  {
+    "id": "d2-p114-mousse-au-chocolat-aquafaba",
+    "name": "Mousse au chocolat (aquafaba)",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 133,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 90,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou, coco ou noisette à 2 % de MG)"
+      },
+      {
+        "name": "Jus de pois chiches",
+        "amount": 110,
+        "unit": "g",
+        "stores": [],
+        "note": "Jus de pois chiches (aquafaba, ou à défaut 2 à 3 blancs d'œufs)"
+      },
+      {
+        "name": "Sel",
+        "amount": 1,
+        "unit": "pincée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites fondre le chocolat avec la boisson végétale.",
+      "Montez le jus de pois chiches en neige avec une pincée de sel. Incorporez-le délicatement dans le chocolat.",
+      "Répartissez la mousse dans des verrines et laissez figer 2 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 114,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.47 AM.jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Deux recettes sur la même page (l'autre: Crème chocolat épaisse à la courge butternut). Préparation 10 min + cuisson 3 min + réfrigération 2 h. #SansGluten #Vegan. Glucides: 18 g par portion. Le jus de pois chiches (aquafaba) monte en neige; à défaut 2 à 3 blancs d'œufs."
+    }
+  },
+  {
+    "id": "d2-p114-creme-chocolat-epaisse-a-la-courge-butternut",
+    "name": "Crème chocolat épaisse à la courge butternut",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 247,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 65-70 % de cacao au minimum)"
+      },
+      {
+        "name": "Courge butternut",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Courge butternut (cuite)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG, ou une autre)"
+      }
+    ],
+    "instructions": [
+      "Faites fondre doucement le chocolat avec la boisson végétale.",
+      "Dans un blender, mixez finement la courge butternut avec le chocolat fondu.",
+      "Versez la préparation dans des pots en verre et laissez figer 4 h au frais."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 114,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.47 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 5 min + cuisson 2 min + réfrigération 4 h. #SansGluten #Vegan. Glucides: 26 g par portion. Variante: courge remplacée par du potiron ou du potimarron."
+    }
+  },
+  {
+    "id": "d2-p112-ile-flottante-au-chocolat",
+    "name": "Île flottante au chocolat",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 300,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (cajou ou une autre)"
+      },
+      {
+        "name": "Jaune d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Blanc d'œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Xylitol",
+        "amount": 20,
+        "unit": "g",
+        "stores": [],
+        "note": "Xylitol (ou 15 g de sirop d'agave)"
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 1,
+        "unit": "poignée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la crème anglaise chocolat. Faites fondre le chocolat avec la boisson végétale à la casserole à feu moyen-doux. Ajoutez les jaunes d'œufs et fouettez sans vous arrêter sur le feu jusqu'à ce que le mélange épaississe un peu. Laissez la sauce refroidir complètement. Réservez au frais.",
+      "Préparez les îles. Montez les blancs en neige bien ferme et, à mi-parcours, ajoutez le xylitol.",
+      "Faites frémir de l'eau dans une poêle et déposez 1 grosse cuillerée de blancs en neige. Laissez 30 secondes et retournez pour cuire l'autre face encore 30 secondes. Sortez de l'eau et égouttez. Recommencez 3 fois.",
+      "Faites légèrement dorer les amandes effilées 2 à 3 min dans une poêle chaude sans ajout de matière grasse en remuant de temps en temps.",
+      "Versez la crème chocolat dans des ramequins. Ajoutez une île dans chacun et parsemez d'amandes effilées grillées."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 112,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.47 AM (1).jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 25 min + cuisson 10 min (+ refroidissement complet de la crème). #SansGluten. Glucides: 16 g par portion. Xylitol 20 g (ou 15 g de sirop d'agave)."
+    }
+  },
+  {
+    "id": "d2-p115-creme-vanille-ou-cafe-express",
+    "name": "Crème vanille ou café express",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine française"
+    ],
+    "time": 65,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Lait de coco",
+        "amount": 130,
+        "unit": "g",
+        "stores": [],
+        "note": "Lait de coco (à 17 % de MG)"
+      },
+      {
+        "name": "Tofu soyeux",
+        "amount": 300,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 25,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 2,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Extrait de vanille (ou 2 c. à soupe de café liquide fort)"
+      }
+    ],
+    "instructions": [
+      "Mixez tous les ingrédients, puis versez la préparation dans 4 pots en verre et laissez refroidir 1 h au frais.",
+      "Aromatisez selon votre goût à la vanille ou au café."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 115,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.48 AM.jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Deux recettes sur la même page (l'autre: Chocolat viennois végétal). Préparation 5 min + réfrigération 1 h. #SansGluten #Vegan. Glucides: 8 g par pot. Sirop d'agave « 25 à 30 g »: 25 retenus. Vanille: 2 c. à café d'extrait (ou 2 c. à soupe de café liquide fort)."
+    }
+  },
+  {
+    "id": "d2-p115-chocolat-viennois-vegetal",
+    "name": "Chocolat viennois végétal",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine autrichienne"
+    ],
+    "time": 72,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 60,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao au minimum)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 330,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (noisette, coco à 2 % de MG, amande ou soja)"
+      },
+      {
+        "name": "Crème de coco",
+        "amount": 150,
+        "unit": "ml",
+        "stores": [],
+        "note": "Crème de coco (à 24 % de MG)"
+      }
+    ],
+    "instructions": [
+      "Mettez la crème de coco 1 h au frais avant de la monter en chantilly.",
+      "Faites fondre le chocolat avec la boisson végétale à feu doux, puis fouettez le mélange. Réservez.",
+      "Montez la crème de coco en chantilly au batteur électrique.",
+      "Remplissez 2 verres du chocolat chaud et déposez la chantilly au-dessus."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 115,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.48 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 2 min + réfrigération 1 h (de la crème de coco avant de la monter en chantilly). #SansGluten #Vegan. Glucides: 16 g par portion. Crème de coco à 24 % de MG obligatoire sinon la chantilly ne monte pas. Crème de coco 15 cl = 150 ml. Variante: mélanger chantilly et chocolat 2 h au frais pour une boisson proche du Yop."
+    }
+  },
+  {
+    "id": "d2-p124-nice-cream-mangue-et-citron-vert",
+    "name": "Nice cream mangue et citron vert",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine exotique"
+    ],
+    "time": 245,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Mangue surgelée",
+        "amount": 200,
+        "unit": "g",
+        "stores": [],
+        "note": "Mangue surgelée (en morceaux)"
+      },
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (juste jaune)"
+      },
+      {
+        "name": "Boisson végétale",
+        "amount": 115,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale coco (à 2 % de MG, ou une autre)"
+      },
+      {
+        "name": "Citron vert",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Menthe",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Au moins 4 h avant, coupez la banane en rondelles et congelez-les.",
+      "Décongelez à moitié les morceaux de mangue (afin de ne pas bloquer le blender).",
+      "Dans le blender, mettez les fruits, puis versez la boisson végétale. Mixez jusqu'à obtenir une consistance lisse.",
+      "Servez aussitôt dans des ramequins et râpez le zeste de citron vert au-dessus. Décorez éventuellement de feuilles de menthe."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 124,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.48 AM (1).jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 5 min + congélation 4 h (de la banane). #SansGluten #Vegan. Glucides: 25 g par portion. Variante fraise: 100 g de mangue surgelée, 1 banane congelée, 175 g de fraises fraîches, 25 g de boisson végétale, menthe."
+    }
+  },
+  {
+    "id": "d2-p122-ananas-roti-et-orange",
+    "name": "Ananas rôti et orange",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Rapide",
+      "Cuisine exotique"
+    ],
+    "time": 15,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Ananas",
+        "amount": 5,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Ananas (fine tranche)"
+      },
+      {
+        "name": "Orange",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Miel d'acacia",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Miel d'acacia (1 filet, ou sirop d'agave pour une version vegan)"
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Huile d'olive (1 filet)"
+      },
+      {
+        "name": "Yaourt végétal nature",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Yaourt végétal nature (coco ou autre)"
+      },
+      {
+        "name": "Noisettes",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Noisettes (ou amandes, noix de coco râpée...)"
+      },
+      {
+        "name": "Grains de grenade",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Coupez finement l'ananas et poêlez-le avec le miel et l'huile jusqu'à ce qu'il soit doré.",
+      "Composez les assiettes avec des quartiers d'orange fraîche, l'ananas rôti, du yaourt végétal, puis parsemez de noisettes concassées et de grains de grenade."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 122,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.48 AM (2).jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 10 min + cuisson 5 min. #SansGluten #Vegan (avec sirop d'agave). Glucides: 54 g par portion. Conseil: ajouter de la menthe, de la noix de coco râpée et/ou de la cannelle. Miel, huile, noisettes et grenade sans quantité précise."
+    }
+  },
+  {
+    "id": "d2-p120-crumble-rhubarbe-et-fraises",
+    "name": "Crumble rhubarbe et fraises",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine britannique"
+    ],
+    "time": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "Rhubarbe",
+        "amount": 300,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Fraise",
+        "amount": 250,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Banane",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (juste jaune, ou 100 g de compote de pomme sans sucre ajouté)"
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 35,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de blé T150",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine de blé T150 (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 25,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes (concassées)"
+      },
+      {
+        "name": "Amandes",
+        "amount": 10,
+        "unit": "g",
+        "stores": [],
+        "note": "Amandes (concassées)"
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 35,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de noisette (ou d'olive ou de coco)"
+      }
+    ],
+    "instructions": [
+      "Préparez la compotée de fruits. Coupez la rhubarbe en tronçons de 5 mm d'épaisseur environ. Mettez le tout dans un bol en verre et ajoutez 15 g de sucre de coco. Faites chauffer 5 min au micro-ondes à 850 W ou à la casserole jusqu'à ce que la rhubarbe soit bien fondante.",
+      "Ajoutez les fraises coupées en gros morceaux et la banane écrasée. Déposez les fruits dans un plat à gratin.",
+      "Préparez la pâte à crumble. Mélangez les farines, les amandes en poudre, 20 g de sucre de coco, les noisettes et les amandes. Ajoutez l'huile, puis émiettez la pâte dans les mains pour qu'elle soit comme du sable.",
+      "Recouvrez les fruits de pâte et enfournez pour 20 min à 180 °C. La pâte doit être légèrement dorée."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 120,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.50 AM.jpeg",
+      "notes": "Section « Crèmes, desserts aux fruits et desserts glacés ». Préparation 15 min + cuisson 20 min. #SansGluten #Vegan. Glucides: 28 g par portion. Variante: 4 figues et 2 poires. Sucre de coco: 15 g (compotée) + 20 g (crumble) = 35 g."
+    }
+  },
+  {
+    "id": "d2-p59-tarte-aux-pommes",
+    "name": "Tarte aux pommes",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 60,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Farine d'orge mondé (ou de quinoa pour une version sans gluten)"
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Amandes en poudre (ou de noisettes)"
+      },
+      {
+        "name": "Sucre de coco",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 50,
+        "unit": "g",
+        "stores": [],
+        "note": "Huile de coco désodorisée (ou de beurre)"
+      },
+      {
+        "name": "Eau",
+        "amount": 60,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Compote de pomme",
+        "amount": 370,
+        "unit": "g",
+        "stores": [],
+        "note": "Compote de pomme (sans sucre ajouté)"
+      },
+      {
+        "name": "Pomme",
+        "amount": 3,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Pomme (verte)"
+      },
+      {
+        "name": "Beurre",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes effilées",
+        "amount": 2,
+        "unit": "poignée",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte. Mélangez la farine, les amandes en poudre et le sucre de coco. Ajoutez l'huile fondue, l'eau et malaxez.",
+      "Étalez la pâte sur une feuille de papier sulfurisé et transférez le tout dans un moule à tarte de 28 cm de diamètre (plus pratique pour éviter les cassures).",
+      "Préparez la garniture. Étalez la compote sur la pâte. Coupez très finement les pommes en tranches (sinon, elles ne seront pas assez cuites) et disposez-les sur la tarte. Badigeonnez de beurre fondu. Enfournez pour 40 min à 200 °C.",
+      "Environ 15 min avant la fin de la cuisson, parsemez d'amandes effilées."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 59,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.50 AM (1).jpeg",
+      "notes": "Section « Gâteaux, cakes et tartes ». Préparation 20 min + cuisson 40 min. #SansGluten (avec farine de quinoa). Glucides: 29 g par portion. Pommes vertes « 3 ou 4 »: 3 retenues. Moule à tarte Ø 28 cm. Un filet de miel d'acacia peut être ajouté après cuisson."
+    }
+  },
+  {
+    "id": "d2-p73-sables-aux-figues-facon-figolu",
+    "name": "Sablés aux figues façon Figolu",
+    "category": "DESSERT",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Dessert",
+      "Cuisine française"
+    ],
+    "time": 40,
+    "servings": 8,
+    "ingredients": [
+      {
+        "name": "Farine d'orge mondé",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Noisettes en poudre",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Noisettes en poudre (ou amandes)"
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 30,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Huile de coco désodorisée",
+        "amount": 40,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Extrait de vanille",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 2,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Figues",
+        "amount": 125,
+        "unit": "g",
+        "stores": [],
+        "note": "Figues (fraîches ou surgelées, avec la peau)"
+      },
+      {
+        "name": "Abricot sec",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Préparez la pâte. Mélangez la farine, le son d'avoine et les noisettes en poudre. Ajoutez le sirop d'agave, l'huile de coco fondue, l'extrait de vanille et l'eau. Malaxez avec les mains.",
+      "Étalez la pâte sur 4 mm d'épaisseur sur du papier sulfurisé en forme de grand rectangle long (12 x 36 cm).",
+      "Préparez la purée de figues. Mixez les figues avec les abricots secs pour obtenir une purée.",
+      "Étalez la purée sur la pâte dans le sens de la longueur, sur la partie droite, en laissant 1 cm de bord libre sur le côté droit. Rabattez la partie gauche de la pâte pour fermer en soulevant le papier sulfurisé pour éviter les cassures. Si celles-ci se forment quand même, étalez un peu d'eau avec votre doigt pour réparer.",
+      "Coupez en 8 tronçons et déposez les biscuits sur du papier sulfurisé. Dessinez quelques rayures sur le dessus avec un couteau. Enfournez pour 20 min à 185 °C. Les biscuits doivent être bien dorés."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 73,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.50 AM (2).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 20 min + cuisson 20 min. PORTIONS = 8 biscuits. #Vegan. Glucides: 16 g par biscuit. Abricots secs remplaçables par des pruneaux (charge glycémique à surveiller: petite quantité)."
+    }
+  },
+  {
+    "id": "d2-p81-pate-a-tartiner-express",
+    "name": "Pâte à tartiner express",
+    "category": "SAUCE",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Petit-déjeuner",
+      "Rapide"
+    ],
+    "time": 7,
+    "servings": 10,
+    "ingredients": [
+      {
+        "name": "Chocolat noir",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Chocolat noir (à 70 % de cacao)"
+      },
+      {
+        "name": "Crème végétale",
+        "amount": 90,
+        "unit": "g",
+        "stores": [],
+        "note": "Crème végétale (à environ 8 % de MG)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 100,
+        "unit": "g",
+        "stores": [],
+        "note": "Purée de noisette (grillées)"
+      },
+      {
+        "name": "Huile de noisette",
+        "amount": 20,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Sirop d'agave",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites chauffer tous les ingrédients dans une casserole à feu doux.",
+      "Dès que le chocolat est fondu, mélangez, puis mixez finement dans un blender pour obtenir une pâte lisse.",
+      "Laissez refroidir à température ambiante dans un pot en verre avant de déguster."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 81,
+      "confidence": 0.85,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.51 AM.jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Deux recettes sur la même page (l'autre: Pains moelleux express). Préparation 5 min + cuisson 2 min. Quantité: 1 pot de 325 g (nombre de portions estimé à 10). #SansGluten #Vegan. Glucides: 54 g par pot. Crème végétale à environ 8 % de MG."
+    }
+  },
+  {
+    "id": "d2-p81-pains-moelleux-express",
+    "name": "Pains moelleux express",
+    "category": "PAIN",
+    "types": [
+      "Végétarien",
+      "Petit-déjeuner",
+      "Cuisine française"
+    ],
+    "time": 70,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Farine de blé T150",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de coco",
+        "amount": 100,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Farine de pois chiche",
+        "amount": 75,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Amandes en poudre",
+        "amount": 50,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Psyllium",
+        "amount": 40,
+        "unit": "g",
+        "stores": [],
+        "note": "Psyllium (blond, en poudre)"
+      },
+      {
+        "name": "Levure chimique",
+        "amount": 1,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Sachet de levure chimique"
+      },
+      {
+        "name": "Sel",
+        "amount": 0.5,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Bicarbonate",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Eau",
+        "amount": 450,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Œuf",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      },
+      {
+        "name": "Huile d'olive",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Jus de citron",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": [],
+        "note": "Jus de citron (ou de vinaigre)"
+      },
+      {
+        "name": "Graines de pavot",
+        "amount": 0,
+        "unit": "au goût",
+        "stores": [],
+        "note": "Graines de pavot (ou autres)"
+      }
+    ],
+    "instructions": [
+      "Mélangez les ingrédients secs, puis ajoutez l'eau.",
+      "Battez les œufs avec l'huile et le jus de citron. Versez dans la préparation.",
+      "Malaxez avec les mains, puis formez 2 pâtons ovales. Posez-les sur une grille recouverte de papier antiadhésif et, avec un couteau, faites des entailles sur le dessus. Parsemez de graines de pavot.",
+      "Enfournez pour 1 h à 190 °C. Attendez le refroidissement complet pour couper et déguster les pains."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 81,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.51 AM.jpeg",
+      "notes": "Deux recettes sur la même page. Préparation 10 min + cuisson 1 h. PORTIONS = 2 pains. #SpécialPetitDéj. Glucides: 65 g par pain. Réduit en glucides et en gluten grâce au psyllium (en magasin bio). Bon nature ou tartiné de purée d'oléagineux, de pâte à tartiner ou de confiture sans sucre. Attendre le refroidissement complet pour couper."
+    }
+  },
+  {
+    "id": "d2-p91-porridge-aux-fruits-ou-chocolat-et-noisettes",
+    "name": "Porridge aux fruits ou chocolat et noisettes",
+    "category": "PETIT-DÉJEUNER",
+    "types": [
+      "Végétarien",
+      "Végétal",
+      "Petit-déjeuner",
+      "Rapide",
+      "Cuisine britannique"
+    ],
+    "time": 10,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Boisson végétale",
+        "amount": 150,
+        "unit": "g",
+        "stores": [],
+        "note": "Boisson végétale (au choix)"
+      },
+      {
+        "name": "Son d'avoine",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Flocons d'avoine",
+        "amount": 15,
+        "unit": "g",
+        "stores": []
+      },
+      {
+        "name": "Graines de chia",
+        "amount": 1,
+        "unit": "c. à café",
+        "stores": []
+      },
+      {
+        "name": "Banane",
+        "amount": 0.33,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Banane (juste jaune, ou 1 c. à café de miel d'acacia ou de sirop de yacon)"
+      },
+      {
+        "name": "Myrtilles",
+        "amount": 20,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Myrtilles (ou autres fruits rouges)"
+      },
+      {
+        "name": "Purée de noisette",
+        "amount": 1,
+        "unit": "c. à soupe",
+        "stores": []
+      },
+      {
+        "name": "Noisettes",
+        "amount": 6,
+        "unit": "pièce",
+        "stores": [],
+        "note": "Noisettes (ou amandes)"
+      },
+      {
+        "name": "Feuille de menthe",
+        "amount": 2,
+        "unit": "pièce",
+        "stores": []
+      }
+    ],
+    "instructions": [
+      "Faites chauffer la boisson végétale à la casserole. Hors du feu, ajoutez le son et les flocons d'avoine ainsi que le chia (il est possible aussi de réchauffer le tout 1 min 30 au micro-ondes). Mélangez et laissez gonfler 5 min.",
+      "Préparez l'accompagnement aux fruits. Écrasez la banane et mélangez-la au porridge. Sur le dessus, ajoutez la purée de noisettes, les myrtilles et les noisettes concassées. Ciselez éventuellement les feuilles de menthe.",
+      "Pour l'accompagnement au chocolat : laissez fondre le chocolat en morceaux dans le porridge encore chaud et mélangez. Sur le dessus, ajoutez la purée de noisettes et la noix de coco râpée."
+    ],
+    "source": {
+      "book": "Je réussis ma détox sucre 2",
+      "page": 91,
+      "confidence": 0.95,
+      "image": "WhatsApp Image 2026-12-11 at 10.03.51 AM (1).jpeg",
+      "notes": "Section « Biscuits, muffins, crêpes et Cie ». Préparation 5 min + cuisson 5 min. #SpécialPetitDéj #Vegan. Glucides: 39 g avec les fruits, 24 g avec le chocolat. Ingrédients listés pour l'accompagnement aux fruits. Accompagnement au chocolat (alternative): 2 carrés de chocolat noir à 70 % + 2 à 3 c. à café de purée de noisettes + 1 c. à soupe de noix de coco râpée. Version overnight possible (petits flocons d'avoine trempés une nuit au frais)."
+    }
+  },
+  {
     "id": "zs-p177-bowl-cake-sale-a-la-grecque",
     "name": "Bowl cake salé à la grecque",
     "category": "PETIT-DÉJEUNER",
