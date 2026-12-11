@@ -347,3 +347,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .catalog-table .store-checks { font-size: 10px; }
 .catalog-unit { width: 90px; border: 1px solid #e6eae5; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #39463d; }
 .catalog-help + .recipe-search { margin-bottom: 14px; max-width: 360px; }
+
+.library-source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #8b968d; font-size: 9px; }
+.confidence-chip { font-style: normal; font-weight: 700; font-size: 8px; padding: 2px 7px; border-radius: 10px; letter-spacing: .02em; }
+.confidence-high { background: #e4f1e6; color: #2f6b3d; }
+.confidence-medium { background: #fbeed6; color: #9a6410; }
+.confidence-low { background: #f8dfdb; color: #a63a2a; }
+.library-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+.library-filters .recipe-search { flex: 1 1 220px; }
+.library-filters select { height: 36px; border: 1px solid #e6eae5; border-radius: 4px; padding: 0 8px; font-size: 10px; color: #39463d; background: #fff; max-width: 260px; }
