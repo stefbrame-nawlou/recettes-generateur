@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
+import { importedRecipes } from './importedRecipes'
 
 type StoreChoice = { name: string; preference: number }
 type UnitConversion = { unit: string; factorToBaseUnit: number }
@@ -10,7 +11,9 @@ type Ingredient = {
   stores: StoreChoice[]
   baseUnit?: string
   unitConversions?: UnitConversion[]
+  note?: string
 }
+type RecipeSource = { book: string; page: number | null; confidence?: number; image?: string; notes?: string }
 type Recipe = {
   id: string
   name: string
@@ -20,7 +23,10 @@ type Recipe = {
   servings: number
   ingredients: Ingredient[]
   instructions: string[]
+  source?: RecipeSource
 }
+// Recipe ingredients with an empty store list inherit the stores of their catalog entry.
+type IngredientInfo = { name: string; baseUnit: string; stores: string[] }
 type RecipeDraft = Omit<Recipe, 'id'> & { id?: string }
 type PlanItem = {
   id: string
@@ -58,12 +64,23 @@ type SharedAppState = {
   lists: GroceryList[]
   savedPlans: SavedWeeklyPlan[]
   recipeMetadata: RecipeMetadata
+  ingredientCatalog: IngredientInfo[]
+  seededRecipeIds: string[]
 }
 type RemoteFamilyState = { state: SharedAppState | null; updatedAt: string | null }
 type SyncStatus = 'local' | 'connecting' | 'connected' | 'syncing' | 'error'
 
 const storeNames = ['Colruyt ch. Wavre', 'Delhaize Hankar', 'Delhaize Boileau', 'Carrefour Thieffry', 'Farm Hankar']
-const availableStoreNames = storeNames; const legacyStoreAliases: Record<string, string> = { Boucherie: 'Delhaize Hankar', Marché: 'Farm Hankar', Supermarché: 'Colruyt ch. Wavre', Fromagerie: 'Delhaize Boileau' }
+const availableStoreNames = storeNames
+const defaultStoreNames = storeNames.filter((name) => /^(Colruyt|Delhaize|Carrefour)/.test(name))
+const catalogStorageKey = 'table-and-thyme-ingredient-catalog'
+const seededStorageKey = 'table-and-thyme-seeded-recipe-ids'
+const legacyStoreAliases: Record<string, string> = {
+  Boucherie: 'Delhaize Hankar',
+  Marché: 'Farm Hankar',
+  Supermarché: 'Colruyt ch. Wavre',
+  Fromagerie: 'Delhaize Boileau',
+}
 const recipeStorageKey = 'table-and-thyme-recipes'
 
 const baseRecipes: Recipe[] = [
@@ -147,29 +164,136 @@ const legacyTextTranslations: Record<string, string> = {
   'Weekly plan': 'Menu de la semaine',
 }
 
+const mojibakeReplacements: Record<string, string> = {
+  'Ã‰': 'É',
+  'Ã€': 'À',
+  'Ã©': 'é',
+  'Ã¨': 'è',
+  'Ãª': 'ê',
+  'Ã ': 'à',
+  'Ã¢': 'â',
+  'Ã®': 'î',
+  'Ã»': 'û',
+  'Ã´': 'ô',
+  'Ã¯': 'ï',
+  'Ã¼': 'ü',
+  'Ã¶': 'ö',
+  'Ã§': 'ç',
+  'Ã±': 'ñ',
+  'Ã³': 'ó',
+  'Ãº': 'ú',
+  'Ã£': 'ã',
+  'Ã¹': 'ù',
+  'Ã­': 'í',
+  'Ã—': '×',
+  'Â°': '°',
+  'Â·': '·',
+  'â€™': '’',
+  'â€¦': '…',
+  'â†\u0090': '←',
+  'â†’': '→',
+  'âˆ’': '−',
+  'âŒƒ': '⌃',
+  'âŒ„': '⌄',
+  'âŒ•': '⌕',
+  'âŒ–': '⌖',
+  'â–¤': '▤',
+  'â–¦': '▦',
+  'â—·': '◷',
+  'â˜…': '★',
+  'â˜·': '☷',
+  'âœ³': '✳',
+}
+
+function repairFrenchText(value: string): string {
+  return Object.entries(mojibakeReplacements)
+    .sort(([left], [right]) => right.length - left.length)
+    .reduce((text, [broken, correct]) => text.split(broken).join(correct), value)
+}
+
+function normalizeStoreName(value: string): string {
+  const repaired = repairFrenchText(value)
+  const normalized = legacyStoreAliases[repaired] ?? repaired
+  return storeNames.includes(normalized) ? normalized : storeNames[0]
+}
+
+function readRecipes(): Recipe[] {
+  const saved = readStored<Recipe[] | null>(recipeStorageKey, null)
+  return normalizeRecipes(saved?.length ? saved : baseRecipes)
+}
+
+// Adds imported recipes that were never seeded on this data set; deleted ones stay deleted.
+function applySeed(current: Recipe[], seededIds: string[]): { recipes: Recipe[]; seededIds: string[]; changed: boolean } {
+  const known = new Set(seededIds)
+  const present = new Set(current.map((recipe) => recipe.id))
+  const added = normalizeRecipes(importedRecipes.filter((recipe) => !known.has(recipe.id) && !present.has(recipe.id)))
+  const nextSeeded = [...new Set([...seededIds, ...importedRecipes.map((recipe) => recipe.id)])]
+  return { recipes: added.length ? [...current, ...added] : current, seededIds: nextSeeded, changed: added.length > 0 || nextSeeded.length !== seededIds.length }
+}
+
+function completeCatalog(catalog: IngredientInfo[], recipes: Recipe[]): IngredientInfo[] {
+  const known = new Set(catalog.map((entry) => entry.name.toLowerCase()))
+  const unitCounts = new Map<string, Map<string, number>>()
+  recipes.forEach((recipe) => recipe.ingredients.forEach((ingredient) => {
+    const key = ingredient.name.toLowerCase()
+    const counts = unitCounts.get(key) ?? new Map<string, number>()
+    const unit = ingredient.baseUnit ?? ingredient.unit
+    counts.set(unit, (counts.get(unit) ?? 0) + (unit === 'au goût' ? 0.1 : 1))
+    unitCounts.set(key, counts)
+  }))
+  const added: IngredientInfo[] = []
+  recipes.forEach((recipe) => recipe.ingredients.forEach((ingredient) => {
+    const key = ingredient.name.toLowerCase()
+    if (!key || known.has(key)) return
+    known.add(key)
+    const [baseUnit] = [...(unitCounts.get(key) ?? [])].sort((a, b) => b[1] - a[1])[0] ?? [ingredient.unit]
+    added.push({ name: ingredient.name, baseUnit, stores: [...defaultStoreNames] })
+  }))
+  return added.length ? [...catalog, ...added].sort((a, b) => a.name.localeCompare(b.name, 'fr')) : catalog
+}
+
+function readInitialRecipeData() {
+  const seeded = applySeed(readRecipes(), readStored<string[]>(seededStorageKey, []))
+  const catalog = completeCatalog(readStored<IngredientInfo[]>(catalogStorageKey, []), seeded.recipes)
+  return { ...seeded, catalog }
+}
+
+function effectiveStores(ingredient: Ingredient, catalog: IngredientInfo[]): StoreChoice[] {
+  if (ingredient.stores.length) return ingredient.stores
+  const entry = catalog.find((item) => item.name.toLowerCase() === ingredient.name.toLowerCase())
+  const names = entry?.stores.length ? entry.stores : defaultStoreNames
+  return names.map((name, index) => ({ name, preference: index + 1 }))
+}
+
+function preferredStore(ingredient: Ingredient, catalog: IngredientInfo[], chosen?: string): string {
+  const options = effectiveStores(ingredient, catalog)
+  if (chosen && options.some((store) => store.name === chosen)) return chosen
+  return [...options].sort((a, b) => a.preference - b.preference)[0].name
+}
+
 function normalizeRecipes(source: Recipe[]): Recipe[] {
   return source.map((recipe) => ({
     ...recipe,
+    name: repairFrenchText(recipe.name),
+    category: repairFrenchText(recipe.category),
+    types: recipe.types.map(repairFrenchText),
     ingredients: recipe.ingredients.map((ingredient) => {
       const seen = new Set<string>()
       const stores = ingredient.stores.flatMap((store) => {
-        const name = legacyStoreAliases[store.name] ?? store.name
-        if (!storeNames.includes(name) || seen.has(name)) return []
+        const name = normalizeStoreName(store.name)
+        if (seen.has(name)) return []
         seen.add(name)
         return [{ ...store, name, preference: seen.size }]
       })
       return {
         ...ingredient,
-        stores: stores.length ? stores : storeNames.map((name, index) => ({ name, preference: index + 1 })),
+        name: repairFrenchText(ingredient.name),
+        unit: repairFrenchText(ingredient.unit),
+        stores,
       }
     }),
+    instructions: recipe.instructions.map(repairFrenchText),
   }))
-}
-
-function readRecipes(): Recipe[] {
-  const saved = readStored<Recipe[] | null>(recipeStorageKey, null)
-
-  return normalizeRecipes(saved?.length ? saved : baseRecipes)
 }
 
 function displayFrench(value: string): string {
@@ -178,7 +302,7 @@ function displayFrench(value: string): string {
 
 function displayFrenchUnit(unit: string, amount = 1): string {
   const singular = ({ pc: 'pièce', pcs: 'pièce', cans: 'boîte', can: 'boîte' })[unit] ?? unit
-  if (singular === 'pièce' || singular === 'boîte') return amount > 1 ? `${singular}s` : singular
+  if (singular === 'pièce' || singular === 'boîte' || singular === 'poignée' || singular === 'pincée') return amount > 1 ? `${singular}s` : singular
   return unit === 'tbsp' ? 'c. à soupe' : singular
 }
 
@@ -193,13 +317,26 @@ function groceryListTitle(list: GroceryList): string {
 function readLists(): GroceryList[] {
   try {
     const stored = localStorage.getItem(storageKey)
-    return stored ? JSON.parse(stored) as GroceryList[] : []
+    return stored ? normalizeGroceryLists(JSON.parse(stored) as GroceryList[]) : []
   } catch {
     return []
   }
 }
 
-function readPlan(catalog = baseRecipes): PlanItem[] {
+function normalizeGroceryLists(lists: GroceryList[]): GroceryList[] {
+  return lists.map((list) => ({
+    ...list,
+    name: repairFrenchText(list.name),
+    items: list.items.map((item) => ({
+      ...item,
+      name: repairFrenchText(item.name),
+      unit: repairFrenchText(item.unit),
+      store: normalizeStoreName(item.store),
+    })),
+  }))
+}
+
+function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = []): PlanItem[] {
   try {
     const stored = localStorage.getItem(planStorageKey)
     if (!stored) return [makePlanItem()]
@@ -212,12 +349,11 @@ function readPlan(catalog = baseRecipes): PlanItem[] {
       const stores: Record<string, string> = {}
       recipe.ingredients.forEach((ingredient) => {
         const oldName = Object.entries(legacyTextTranslations).find(([, translated]) => translated === ingredient.name)?.[0] ?? ingredient.name
-        needs[ingredient.name] = item.needs?.[ingredient.name] ?? item.needs?.[oldName] ?? true
-        const oldStore = item.stores?.[ingredient.name] ?? item.stores?.[oldName]
-        const translatedStore = oldStore ? displayFrench(oldStore) : ''
-        stores[ingredient.name] = ingredient.stores.some((store) => store.name === translatedStore)
-          ? translatedStore
-          : [...ingredient.stores].sort((a, b) => a.preference - b.preference)[0].name
+        const oldStateName = Object.keys({ ...item.needs, ...item.stores }).find((name) => repairFrenchText(name) === ingredient.name)
+        needs[ingredient.name] = item.needs?.[ingredient.name] ?? item.needs?.[oldName] ?? (oldStateName ? item.needs?.[oldStateName] : undefined) ?? true
+        const oldStore = item.stores?.[ingredient.name] ?? item.stores?.[oldName] ?? (oldStateName ? item.stores?.[oldStateName] : undefined)
+        const translatedStore = oldStore ? normalizeStoreName(displayFrench(repairFrenchText(oldStore))) : ''
+        stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, translatedStore)
       })
       return [{ ...item, needs, stores }]
     })
@@ -243,6 +379,10 @@ function formatQuantity(amount: number): string {
   return amount.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
 }
 
+function sourceLabel(source: RecipeSource): string {
+  return `${source.book}${source.page ? ` · page ${source.page}` : ''}`
+}
+
 function readFamilyConfig(): FamilyConfig | null {
   const saved = readStored<FamilyConfig | null>(familyConfigStorageKey, null)
   return saved?.accessCode ? { ...saved, projectUrl: supabaseProjectUrl, anonKey: supabasePublishableKey } : null
@@ -255,9 +395,11 @@ function normalizeSharedState(value: unknown): SharedAppState | null {
   return {
     recipes: normalizeRecipes(candidate.recipes),
     plan: candidate.plan,
-    lists: candidate.lists,
+    lists: normalizeGroceryLists(candidate.lists),
     savedPlans: candidate.savedPlans,
     recipeMetadata: { ...getDefaultRecipeMetadata(), ...(candidate.recipeMetadata ?? {}) },
+    ingredientCatalog: Array.isArray(candidate.ingredientCatalog) ? candidate.ingredientCatalog : [],
+    seededRecipeIds: Array.isArray(candidate.seededRecipeIds) ? candidate.seededRecipeIds : [],
   }
 }
 
@@ -278,21 +420,25 @@ async function requestFamilyState(config: FamilyConfig, method: 'GET' | 'POST', 
   return { state: normalizeSharedState(result.state), updatedAt: result.updatedAt ?? null }
 }
 
-function makePlanItem(recipeId = baseRecipes[0].id, catalog = baseRecipes): PlanItem {
+function makePlanItem(recipeId = baseRecipes[0].id, catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = []): PlanItem {
   const recipe = catalog.find((item) => item.id === recipeId) ?? catalog[0]
   const stores: Record<string, string> = {}
   const needs: Record<string, boolean> = {}
   recipe.ingredients.forEach((ingredient) => {
-    stores[ingredient.name] = [...ingredient.stores].sort((a, b) => a.preference - b.preference)[0].name
+    stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog)
     needs[ingredient.name] = true
   })
   return { id: crypto.randomUUID(), recipeId, servings: recipe.servings, date: '', needs, stores }
 }
 
 function App() {
-  const [page, setPage] = useState<'plan' | 'review' | 'lists' | 'detail' | 'recipes'>('plan')
-  const [recipes, setRecipes] = useState<Recipe[]>(readRecipes)
-  const [plan, setPlan] = useState<PlanItem[]>(() => readPlan(readRecipes()))
+  const [page, setPage] = useState<'plan' | 'review' | 'lists' | 'detail' | 'recipes' | 'ingredients'>('plan')
+  const [initialData] = useState(readInitialRecipeData)
+  const [recipes, setRecipes] = useState<Recipe[]>(initialData.recipes)
+  const [storedCatalog, setStoredCatalog] = useState<IngredientInfo[]>(initialData.catalog)
+  const ingredientCatalog = useMemo(() => completeCatalog(storedCatalog, recipes), [storedCatalog, recipes])
+  const [seededRecipeIds, setSeededRecipeIds] = useState<string[]>(initialData.seededIds)
+  const [plan, setPlan] = useState<PlanItem[]>(() => readPlan(initialData.recipes, initialData.catalog))
   const [lists, setLists] = useState<GroceryList[]>(readLists)
   const [savedPlans, setSavedPlans] = useState<SavedWeeklyPlan[]>(() => readStored(savedPlansStorageKey, []))
   const [recipeMetadata, setRecipeMetadata] = useState<RecipeMetadata>(() => ({ ...getDefaultRecipeMetadata(), ...readStored(recipeMetadataStorageKey, {}) }))
@@ -314,13 +460,35 @@ function App() {
   const [recipeEditorOpen, setRecipeEditorOpen] = useState(false)
   const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null)
   const [recipeDraft, setRecipeDraft] = useState<RecipeDraft>(() => ({ ...recipes[0], ingredients: recipes[0].ingredients.map((ingredient) => ({ ...ingredient, stores: [...ingredient.stores] })), instructions: [...recipes[0].instructions] }))
-  const localSnapshotRef = useRef<SharedAppState>({ recipes, plan, lists, savedPlans, recipeMetadata })
+  const localSnapshotRef = useRef<SharedAppState>({ recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds })
   const lastUpdatedAtRef = useRef<string | null>(null)
   const skipNextPushRef = useRef(false)
+  const [ingredientSearch, setIngredientSearch] = useState('')
+
+  function applyRemoteState(remoteState: SharedAppState) {
+    const seeded = applySeed(remoteState.recipes, remoteState.seededRecipeIds)
+    const catalog = completeCatalog(remoteState.ingredientCatalog, seeded.recipes)
+    skipNextPushRef.current = !seeded.changed && catalog === remoteState.ingredientCatalog
+    setRecipes(seeded.recipes)
+    setSeededRecipeIds(seeded.seededIds)
+    setStoredCatalog(catalog)
+    setPlan(remoteState.plan)
+    setLists(remoteState.lists)
+    setSavedPlans(remoteState.savedPlans)
+    setRecipeMetadata(remoteState.recipeMetadata)
+  }
 
   useEffect(() => {
     localStorage.setItem(recipeStorageKey, JSON.stringify(recipes))
   }, [recipes])
+
+  useEffect(() => {
+    localStorage.setItem(catalogStorageKey, JSON.stringify(ingredientCatalog))
+  }, [ingredientCatalog])
+
+  useEffect(() => {
+    localStorage.setItem(seededStorageKey, JSON.stringify(seededRecipeIds))
+  }, [seededRecipeIds])
 
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify(lists))
@@ -339,8 +507,8 @@ function App() {
   }, [recipeMetadata])
 
   useEffect(() => {
-    localSnapshotRef.current = { recipes, plan, lists, savedPlans, recipeMetadata }
-  }, [recipes, plan, lists, savedPlans, recipeMetadata])
+    localSnapshotRef.current = { recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds }
+  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds])
 
   useEffect(() => {
     const config = familyConfig
@@ -354,12 +522,7 @@ function App() {
         const remote = await requestFamilyState(activeConfig, 'GET')
         if (!active) return
         if (remote.state) {
-          skipNextPushRef.current = true
-          setRecipes(remote.state.recipes)
-          setPlan(remote.state.plan)
-          setLists(remote.state.lists)
-          setSavedPlans(remote.state.savedPlans)
-          setRecipeMetadata(remote.state.recipeMetadata)
+          applyRemoteState(remote.state)
         } else {
           const initialized = await requestFamilyState(activeConfig, 'POST', localSnapshotRef.current)
           if (!active) return
@@ -374,12 +537,7 @@ function App() {
             const latest = await requestFamilyState(activeConfig, 'GET')
             if (!active || !latest.state || !latest.updatedAt || latest.updatedAt <= (lastUpdatedAtRef.current ?? '')) return
             lastUpdatedAtRef.current = latest.updatedAt
-            skipNextPushRef.current = true
-            setRecipes(latest.state.recipes)
-            setPlan(latest.state.plan)
-            setLists(latest.state.lists)
-            setSavedPlans(latest.state.savedPlans)
-            setRecipeMetadata(latest.state.recipeMetadata)
+            applyRemoteState(latest.state)
             setSyncStatus('connected')
           } catch (error) {
             if (active) {
@@ -424,7 +582,7 @@ function App() {
       }
     }, 700)
     return () => window.clearTimeout(timeoutId)
-  }, [recipes, plan, lists, savedPlans, recipeMetadata, familyConfig, remoteReady])
+  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, familyConfig, remoteReady])
 
   function saveFamilyConnection(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -476,7 +634,7 @@ function App() {
       if (!recipe) return
       recipe.ingredients.forEach((ingredient) => {
         if (!planItem.needs[ingredient.name]) return
-        const store = planItem.stores[ingredient.name]
+        const store = preferredStore(ingredient, ingredientCatalog, planItem.stores[ingredient.name])
         const key = `${ingredient.name.toLowerCase()}|${ingredient.unit}|${store}`
         const amount = ingredient.amount * planItem.servings / recipe.servings
         const existing = grouped.get(key)
@@ -485,19 +643,19 @@ function App() {
       })
     })
     return [...grouped.values()].sort((a, b) => a.store.localeCompare(b.store) || a.name.localeCompare(b.name))
-  }, [plan, recipes])
+  }, [plan, recipes, ingredientCatalog])
 
   function updatePlan(id: string, update: Partial<PlanItem>) {
     setPlan((items) => items.map((item) => item.id === id ? { ...item, ...update } : item))
   }
 
   function addRecipe(recipeId: string) {
-    setPlan((items) => [...items, makePlanItem(recipeId, recipes)])
+    setPlan((items) => [...items, makePlanItem(recipeId, recipes, ingredientCatalog)])
     setRecipeChoiceId(recipeId)
   }
 
   function openRecipeEditor(recipe?: Recipe) {
-    const source = recipe ?? { id: '', name: '', category: 'NOUVELLE RECETTE', types: ['Végétarien'], time: 30, servings: 2, ingredients: [{ name: '', amount: 1, unit: 'g', stores: storeNames.map((name, index) => ({ name, preference: index + 1 })) }], instructions: [''] }
+    const source = recipe ?? { id: '', name: '', category: 'NOUVELLE RECETTE', types: ['Végétarien'], time: 30, servings: 2, ingredients: [{ name: '', amount: 1, unit: 'g', stores: [] }], instructions: [''] }
     setEditingRecipeId(recipe?.id ?? null)
     setRecipeDraft({ ...source, ingredients: source.ingredients.map((ingredient) => ({ ...ingredient, stores: [...ingredient.stores] })), instructions: [...source.instructions] })
     setRecipeEditorOpen(true)
@@ -513,8 +671,9 @@ function App() {
       types: recipeDraft.types.filter(Boolean),
       time: Math.max(1, Number(recipeDraft.time) || 1),
       servings: Math.max(1, Number(recipeDraft.servings) || 1),
-      ingredients: recipeDraft.ingredients.filter((ingredient) => ingredient.name.trim()).map((ingredient) => ({ ...ingredient, name: ingredient.name.trim(), amount: Number(ingredient.amount) || 0, stores: ingredient.stores.length ? ingredient.stores : storeNames.map((name, index) => ({ name, preference: index + 1 })) })),
+      ingredients: recipeDraft.ingredients.filter((ingredient) => ingredient.name.trim()).map((ingredient) => ({ ...ingredient, name: ingredient.name.trim(), amount: Number(ingredient.amount) || 0, stores: ingredient.stores })),
       instructions: recipeDraft.instructions.map((instruction) => instruction.trim()).filter(Boolean),
+      ...(recipeDraft.source?.book?.trim() || recipeDraft.source?.page ? { source: { ...recipeDraft.source, book: recipeDraft.source.book.trim(), page: recipeDraft.source.page ? Number(recipeDraft.source.page) : null } } : {}),
     }
     setRecipes((current) => editingRecipeId ? current.map((recipe) => recipe.id === editingRecipeId ? cleaned : recipe) : [...current, cleaned])
     if (previous && editingRecipeId) {
@@ -528,9 +687,7 @@ function App() {
           const previousName = oldIngredient?.name ?? ingredient.name
           nextNeeds[ingredient.name] = item.needs[ingredient.name] ?? item.needs[previousName] ?? true
           const selectedStore = item.stores[ingredient.name] ?? item.stores[previousName]
-          nextStores[ingredient.name] = ingredient.stores.some((store) => store.name === selectedStore)
-            ? selectedStore
-            : [...ingredient.stores].sort((a, b) => a.preference - b.preference)[0].name
+          nextStores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, selectedStore)
         })
         return { ...item, needs: nextNeeds, stores: nextStores }
       }))
@@ -591,10 +748,29 @@ function App() {
     }))
   }
 
+  const ingredientUsage = useMemo(() => {
+    const usage = new Map<string, number>()
+    recipes.forEach((recipe) => recipe.ingredients.forEach((ingredient) => {
+      const key = ingredient.name.toLowerCase()
+      usage.set(key, (usage.get(key) ?? 0) + 1)
+    }))
+    return usage
+  }, [recipes])
+  const visibleCatalog = ingredientCatalog.filter((entry) => !ingredientSearch.trim() || entry.name.toLowerCase().includes(ingredientSearch.trim().toLowerCase()))
+
+  function updateCatalogEntry(name: string, update: Partial<IngredientInfo>) {
+    setStoredCatalog(ingredientCatalog.map((entry) => entry.name === name ? { ...entry, ...update } : entry))
+  }
+
+  function toggleCatalogStore(entry: IngredientInfo, store: string, checked: boolean) {
+    updateCatalogEntry(entry.name, { stores: availableStoreNames.filter((name) => name === store ? checked : entry.stores.includes(name)) })
+  }
+
   const nav = [
     { id: 'plan', label: 'Menus de la semaine', count: savedPlans.length },
     { id: 'lists', label: 'Listes de courses', count: lists.length },
     { id: 'recipes', label: 'Recettes', count: recipes.length },
+    { id: 'ingredients', label: 'Ingrédients', count: ingredientCatalog.length },
   ] as const
 
   return (
@@ -608,7 +784,7 @@ function App() {
         <nav className="main-nav" aria-label="Navigation principale">
           {nav.map((item) => (
             <button key={item.id} className={`nav-item ${page === item.id || (item.id === 'plan' && page === 'review') || (item.id === 'lists' && page === 'detail') ? 'active' : ''}`} onClick={() => setPage(item.id)}>
-              <span className={`nav-mark mark-${item.id}`} aria-hidden="true">{item.id === 'plan' ? '◷' : item.id === 'lists' ? '☷' : '▤'}</span>
+              <span className={`nav-mark mark-${item.id}`} aria-hidden="true">{item.id === 'plan' ? '◷' : item.id === 'lists' ? '☷' : item.id === 'ingredients' ? '✶' : '▤'}</span>
               <span>{item.label}</span>
               <span className="nav-count">{item.count}</span>
             </button>
@@ -623,7 +799,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : 'RECETTES'}</div>
+          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : page === 'ingredients' ? 'INGRÉDIENTS' : 'RECETTES'}</div>
           <div className="topbar-right"><button className={`family-status status-${syncStatus}`} onClick={() => { setFamilyForm(familyConfig ?? familyForm); setFamilySettingsOpen(true) }}><i />{syncStatus === 'local' ? 'DONNÉES LOCALES' : syncStatus === 'connecting' ? 'CONNEXION…' : syncStatus === 'syncing' ? 'SYNCHRONISATION…' : syncStatus === 'error' ? 'ERREUR DE SYNCHRO' : 'FAMILLE SYNCHRONISÉE'}</button><span className="top-date">{todayLabel}</span></div>
         </header>
 
@@ -656,11 +832,12 @@ function App() {
                 </div>
                 {isExpanded && <>
                 <div className="plan-card-controls"><label className="date-field"><span className="eyebrow">À CUISINER LE <em>· FACULTATIF</em></span><input aria-label="Date de cuisson facultative" type="date" value={item.date} onChange={(event) => updatePlan(item.id, { date: event.target.value })} /></label><div className="serving-row"><span className="serving-label">PORTIONS</span><div className="stepper"><button aria-label="Diminuer le nombre de portions" onClick={() => updatePlan(item.id, { servings: Math.max(1, item.servings - 1) })}>−</button><span>{item.servings}</span><button aria-label="Augmenter le nombre de portions" onClick={() => updatePlan(item.id, { servings: item.servings + 1 })}>+</button></div><span className="serving-hint">Les quantités s’adaptent automatiquement</span></div></div>
+                {recipe.source && <p className="source-line">Source : {sourceLabel(recipe.source)}</p>}
                 <div className="ingredients-table-wrap"><table className="ingredients-table"><thead><tr><th className="need-col">À ACHETER</th><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th><th className="store-col">MAGASIN PRÉFÉRÉ</th></tr></thead><tbody>
                   {recipe.ingredients.map((ingredient) => {
                     const amount = ingredient.amount * item.servings / recipe.servings
-                    const options = [...ingredient.stores].sort((a, b) => a.preference - b.preference)
-                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={item.stores[ingredient.name]} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
+                    const options = [...effectiveStores(ingredient, ingredientCatalog)].sort((a, b) => a.preference - b.preference)
+                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name])} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
                   })}
                 </tbody></table></div></>}
               </article>
@@ -690,6 +867,25 @@ function App() {
 
         {page === 'detail' && !activeList && <section className="workspace"><div className="empty-state"><h2>Liste introuvable</h2><button className="primary-button" onClick={() => setPage('lists')}>Voir toutes les listes <span>→</span></button></div></section>}
 
+        {page === 'ingredients' && (
+          <section className="workspace">
+            <div className="page-heading">
+              <div>
+                <p className="eyebrow">BASE DES INGRÉDIENTS</p>
+                <h1>Tous vos <span>ingrédients.</span></h1>
+                <p className="heading-sub">Unité de base et magasins par défaut de chaque ingrédient.</p>
+              </div>
+              <div className="recipe-book-actions"><span className="recipe-total">{ingredientCatalog.length} INGRÉDIENTS</span></div>
+            </div>
+            <div className="catalog-help"><b>Comment ça marche ?</b><ul><li>Chaque ingrédient des recettes est listé ici avec son unité de base et ses magasins par défaut (Colruyt, Delhaize et Carrefour au départ).</li><li>Si une recette ne précise aucun magasin pour un ingrédient, ces magasins par défaut sont utilisés.</li><li>Si vous cochez ou décochez des magasins dans la recette elle-même, ce choix est prioritaire et c’est lui qui apparaît dans la liste de courses.</li></ul></div>
+            <label className="recipe-search"><span aria-hidden="true">⌕</span><input aria-label="Rechercher un ingrédient" placeholder="Rechercher un ingrédient…" value={ingredientSearch} onChange={(event) => setIngredientSearch(event.target.value)} /></label>
+            <div className="ingredients-table-wrap"><table className="ingredients-table catalog-table"><thead><tr><th>INGRÉDIENT</th><th className="amount-col">RECETTES</th><th className="unit-col">UNITÉ DE BASE</th><th>MAGASINS PAR DÉFAUT</th></tr></thead><tbody>
+              {visibleCatalog.map((entry) => <tr key={entry.name}><td className="ingredient-name">{entry.name}</td><td className="quantity">{ingredientUsage.get(entry.name.toLowerCase()) ?? 0}</td><td><input className="catalog-unit" aria-label={`Unité de base de ${entry.name}`} value={entry.baseUnit} onChange={(event) => updateCatalogEntry(entry.name, { baseUnit: event.target.value })} /></td><td><div className="store-checks">{availableStoreNames.map((store) => <label key={store}><input type="checkbox" checked={entry.stores.includes(store)} onChange={(event) => toggleCatalogStore(entry, store, event.target.checked)} />{store}</label>)}</div></td></tr>)}
+            </tbody></table></div>
+            {!visibleCatalog.length && <p className="no-recipes-found">Aucun ingrédient ne correspond à cette recherche.</p>}
+          </section>
+        )}
+
         {page === 'recipes' && (
           <section className="workspace">
             <div className="page-heading">
@@ -707,7 +903,7 @@ function App() {
                   <article className="library-recipe" key={recipe.id}>
                     <div className="library-recipe-top">
                       <button className="library-recipe-heading" aria-expanded={openRecipeId === recipe.id} onClick={() => setOpenRecipeId(openRecipeId === recipe.id ? null : recipe.id)}>
-                        <span className="library-number">0{index + 1}</span>
+                        <span className="library-number">{String(index + 1).padStart(2, '0')}</span>
                         <span className="library-name"><small>{recipe.category} · {recipe.types.join(' / ')}</small><b>{recipe.name}</b></span>
                         <span className="library-time">◷ &nbsp;{recipe.time} min</span>
                         <span className="chevron">{openRecipeId === recipe.id ? '⌃' : '⌄'}</span>
@@ -722,8 +918,9 @@ function App() {
                     </div>
                     {openRecipeId === recipe.id && (
                       <div className="recipe-details">
-                        <div><h3>Ingrédients · {recipe.servings} portions</h3>{recipe.ingredients.map((ingredient) => <p key={ingredient.name}>{ingredient.name} <span>{formatQuantity(ingredient.amount)} {displayFrenchUnit(ingredient.unit, ingredient.amount)}</span></p>)}</div>
+                        <div><h3>Ingrédients · {recipe.servings} portions</h3>{recipe.ingredients.map((ingredient) => <p key={ingredient.name}>{ingredient.name}{ingredient.note ? <small className="ingredient-note"> {ingredient.note}</small> : null} <span>{formatQuantity(ingredient.amount)} {displayFrenchUnit(ingredient.unit, ingredient.amount)}</span></p>)}</div>
                         <div><h3>Préparation</h3><ol>{recipe.instructions.map((instruction) => <li key={instruction}>{instruction}</li>)}</ol><button className="text-button" onClick={() => { addRecipe(recipe.id); setPage('plan') }}>+ Ajouter au menu de la semaine</button></div>
+                        {recipe.source && <div className="recipe-source"><h3>Source</h3><p><b>{recipe.source.book}</b>{recipe.source.page ? ` · page ${recipe.source.page}` : ''}</p>{recipe.source.image && <p className="source-meta">Photo : {recipe.source.image}</p>}{recipe.source.confidence !== undefined && recipe.source.confidence < 0.9 && <p className="source-warning">À vérifier dans le livre (lecture incertaine).</p>}{recipe.source.notes && <p className="source-meta">{recipe.source.notes}</p>}</div>}
                       </div>
                     )}
                   </article>
@@ -738,7 +935,7 @@ function App() {
         <form className="family-form" onSubmit={saveFamilyConnection}><p className="family-project-label">Projet partagé : <b>recettes-famille</b></p><label>Code familial partagé<input type="password" required minLength={16} autoComplete="new-password" placeholder="Au moins 16 caractères" value={familyForm.accessCode} onChange={(event) => setFamilyForm({ ...familyForm, accessCode: event.target.value })} /></label><p className="family-code-note">Le code doit aussi être défini comme secret <code>FAMILY_ACCESS_CODE</code> dans Supabase. Il est mémorisé uniquement dans ce navigateur. Choisissez un code long et difficile à deviner.</p><div className="family-modal-actions"><button type="button" className="secondary-button" onClick={() => setFamilySettingsOpen(false)}>Fermer</button><button type="submit" className="primary-button">Connecter cet appareil <span>→</span></button></div></form>
         <p className="family-sync-footnote">{syncStatus === 'connected' ? 'Les changements se synchronisent entre appareils environ toutes les 15 secondes.' : 'En mode local, vos données restent enregistrées uniquement dans ce navigateur.'}</p>
       </section></div>}
-      {recipeEditorOpen && <div className="family-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setRecipeEditorOpen(false) }}><section className="family-modal recipe-editor-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-editor-title"><button className="family-modal-close" aria-label="Fermer" onClick={() => setRecipeEditorOpen(false)}>×</button><p className="eyebrow">CARNET DE RECETTES</p><h2 id="recipe-editor-title">{editingRecipeId ? 'Modifier la recette' : 'Ajouter une recette'}</h2><form className="recipe-form" onSubmit={saveRecipe}><div className="recipe-form-grid"><label>Nom de la recette<input required value={recipeDraft.name} onChange={(event) => setRecipeDraft({ ...recipeDraft, name: event.target.value })} /></label><label>Catégorie<input placeholder="Ex. RAPIDE, FAMILLE…" value={recipeDraft.category} onChange={(event) => setRecipeDraft({ ...recipeDraft, category: event.target.value })} /></label><label>Temps de cuisson (minutes)<input required type="number" min="1" value={recipeDraft.time} onChange={(event) => setRecipeDraft({ ...recipeDraft, time: Number(event.target.value) })} /></label><label>Portions de base<input required type="number" min="1" value={recipeDraft.servings} onChange={(event) => setRecipeDraft({ ...recipeDraft, servings: Number(event.target.value) })} /></label><label className="recipe-form-wide">Types / cuisines<input placeholder="Ex. Végétarien, Italien, Rapide" value={recipeDraft.types.join(', ')} onChange={(event) => setRecipeDraft({ ...recipeDraft, types: event.target.value.split(',').map((item) => item.trim()).filter(Boolean) })} /></label></div><div className="recipe-form-section"><div className="recipe-form-section-head"><h3>Ingrédients</h3><button type="button" className="text-button" onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: [...recipeDraft.ingredients, { name: '', amount: 1, unit: 'g', stores: storeNames.map((name, index) => ({ name, preference: index + 1 })) }] })}>+ Ajouter un ingrédient</button></div>{recipeDraft.ingredients.map((ingredient, index) => <div className="draft-ingredient" key={`${index}-${ingredient.name}`}><div className="draft-ingredient-main"><input aria-label={`Nom de l’ingrédient ${index + 1}`} placeholder="Ingrédient" value={ingredient.name} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, name: event.target.value } : item) })} /><input aria-label={`Quantité de l’ingrédient ${index + 1}`} type="number" min="0" step="any" placeholder="Quantité" value={ingredient.amount} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, amount: Number(event.target.value) } : item) })} /><input aria-label={`Unité de l’ingrédient ${index + 1}`} placeholder="g, ml, pièce…" value={ingredient.unit} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, unit: event.target.value } : item) })} /><button type="button" className="delete-button" aria-label={`Supprimer l’ingrédient ${index + 1}`} onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.filter((_, itemIndex) => itemIndex !== index) })}>×</button></div><div className="store-checks"><span>Magasins autorisés :</span>{availableStoreNames.map((store) => <label key={store}><input type="checkbox" checked={ingredient.stores.some((choice) => choice.name === store)} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => { if (itemIndex !== index) return item; const stores = event.target.checked ? [...item.stores, { name: store, preference: item.stores.length + 1 }] : item.stores.filter((choice) => choice.name !== store); return { ...item, stores } }) })} />{store}</label>)}<button type="button" className="mini-action" onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, stores: availableStoreNames.map((name, storeIndex) => ({ name, preference: storeIndex + 1 })) } : item) })}>Tous</button></div></div>)}</div><div className="recipe-form-section"><div className="recipe-form-section-head"><h3>Instructions</h3><button type="button" className="text-button" onClick={() => setRecipeDraft({ ...recipeDraft, instructions: [...recipeDraft.instructions, ''] })}>+ Ajouter une étape</button></div>{recipeDraft.instructions.map((instruction, index) => <div className="draft-instruction" key={index}><span>{index + 1}</span><textarea aria-label={`Étape ${index + 1}`} rows={2} placeholder="Décrivez cette étape…" value={instruction} onChange={(event) => setRecipeDraft({ ...recipeDraft, instructions: recipeDraft.instructions.map((item, itemIndex) => itemIndex === index ? event.target.value : item) })} /><button type="button" className="delete-button" aria-label={`Supprimer l’étape ${index + 1}`} onClick={() => setRecipeDraft({ ...recipeDraft, instructions: recipeDraft.instructions.filter((_, itemIndex) => itemIndex !== index) })}>×</button></div>)}</div><div className="family-modal-actions"><button type="button" className="secondary-button" onClick={() => setRecipeEditorOpen(false)}>Annuler</button><button type="submit" className="primary-button">Enregistrer la recette <span>→</span></button></div></form></section></div>}
+      {recipeEditorOpen && <div className="family-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setRecipeEditorOpen(false) }}><section className="family-modal recipe-editor-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-editor-title"><button className="family-modal-close" aria-label="Fermer" onClick={() => setRecipeEditorOpen(false)}>×</button><p className="eyebrow">CARNET DE RECETTES</p><h2 id="recipe-editor-title">{editingRecipeId ? 'Modifier la recette' : 'Ajouter une recette'}</h2><form className="recipe-form" onSubmit={saveRecipe}><div className="recipe-form-grid"><label>Nom de la recette<input required value={recipeDraft.name} onChange={(event) => setRecipeDraft({ ...recipeDraft, name: event.target.value })} /></label><label>Catégorie<input placeholder="Ex. RAPIDE, FAMILLE…" value={recipeDraft.category} onChange={(event) => setRecipeDraft({ ...recipeDraft, category: event.target.value })} /></label><label>Temps de cuisson (minutes)<input required type="number" min="1" value={recipeDraft.time} onChange={(event) => setRecipeDraft({ ...recipeDraft, time: Number(event.target.value) })} /></label><label>Portions de base<input required type="number" min="1" value={recipeDraft.servings} onChange={(event) => setRecipeDraft({ ...recipeDraft, servings: Number(event.target.value) })} /></label><label className="recipe-form-wide">Types / cuisines<input placeholder="Ex. Végétarien, Italien, Rapide" value={recipeDraft.types.join(', ')} onChange={(event) => setRecipeDraft({ ...recipeDraft, types: event.target.value.split(',').map((item) => item.trim()).filter(Boolean) })} /></label><label>Livre ou source<input placeholder="Ex. Zéro sucre & IG bas" value={recipeDraft.source?.book ?? ''} onChange={(event) => setRecipeDraft({ ...recipeDraft, source: { ...recipeDraft.source, book: event.target.value, page: recipeDraft.source?.page ?? null } })} /></label><label>Page<input type="number" min="1" value={recipeDraft.source?.page ?? ''} onChange={(event) => setRecipeDraft({ ...recipeDraft, source: { ...recipeDraft.source, book: recipeDraft.source?.book ?? '', page: event.target.value ? Number(event.target.value) : null } })} /></label></div><div className="recipe-form-section"><div className="recipe-form-section-head"><h3>Ingrédients</h3><button type="button" className="text-button" onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: [...recipeDraft.ingredients, { name: '', amount: 1, unit: 'g', stores: [] }] })}>+ Ajouter un ingrédient</button></div>{recipeDraft.ingredients.map((ingredient, index) => <div className="draft-ingredient" key={`${index}-${ingredient.name}`}><div className="draft-ingredient-main"><input aria-label={`Nom de l’ingrédient ${index + 1}`} placeholder="Ingrédient" value={ingredient.name} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, name: event.target.value } : item) })} /><input aria-label={`Quantité de l’ingrédient ${index + 1}`} type="number" min="0" step="any" placeholder="Quantité" value={ingredient.amount} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, amount: Number(event.target.value) } : item) })} /><input aria-label={`Unité de l’ingrédient ${index + 1}`} placeholder="g, ml, pièce…" value={ingredient.unit} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, unit: event.target.value } : item) })} /><button type="button" className="delete-button" aria-label={`Supprimer l’ingrédient ${index + 1}`} onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.filter((_, itemIndex) => itemIndex !== index) })}>×</button></div><div className="store-checks"><span>Magasins autorisés :</span>{availableStoreNames.map((store) => <label key={store}><input type="checkbox" checked={effectiveStores(ingredient, ingredientCatalog).some((choice) => choice.name === store)} onChange={(event) => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => { if (itemIndex !== index) return item; const base = effectiveStores(item, ingredientCatalog); const stores = event.target.checked ? [...base, { name: store, preference: base.length + 1 }] : base.filter((choice) => choice.name !== store); return { ...item, stores: stores.map((choice, order) => ({ ...choice, preference: order + 1 })) } }) })} />{store}</label>)}<button type="button" className="mini-action" onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, stores: availableStoreNames.map((name, storeIndex) => ({ name, preference: storeIndex + 1 })) } : item) })}>Tous</button>{ingredient.stores.length ? <button type="button" className="mini-action" onClick={() => setRecipeDraft({ ...recipeDraft, ingredients: recipeDraft.ingredients.map((item, itemIndex) => itemIndex === index ? { ...item, stores: [] } : item) })}>Par défaut</button> : <em className="store-default-hint">magasins par défaut (page Ingrédients)</em>}</div></div>)}</div><div className="recipe-form-section"><div className="recipe-form-section-head"><h3>Instructions</h3><button type="button" className="text-button" onClick={() => setRecipeDraft({ ...recipeDraft, instructions: [...recipeDraft.instructions, ''] })}>+ Ajouter une étape</button></div>{recipeDraft.instructions.map((instruction, index) => <div className="draft-instruction" key={index}><span>{index + 1}</span><textarea aria-label={`Étape ${index + 1}`} rows={2} placeholder="Décrivez cette étape…" value={instruction} onChange={(event) => setRecipeDraft({ ...recipeDraft, instructions: recipeDraft.instructions.map((item, itemIndex) => itemIndex === index ? event.target.value : item) })} /><button type="button" className="delete-button" aria-label={`Supprimer l’étape ${index + 1}`} onClick={() => setRecipeDraft({ ...recipeDraft, instructions: recipeDraft.instructions.filter((_, itemIndex) => itemIndex !== index) })}>×</button></div>)}</div><div className="family-modal-actions"><button type="button" className="secondary-button" onClick={() => setRecipeEditorOpen(false)}>Annuler</button><button type="submit" className="primary-button">Enregistrer la recette <span>→</span></button></div></form></section></div>}
     </div>
   )
 }
