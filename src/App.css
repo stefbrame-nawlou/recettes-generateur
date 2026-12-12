@@ -89,6 +89,11 @@ h1 > span, .page-heading h1 span { color: #bd4d38; }
 .ingredient-name { color: #39443d; font-weight: 500; }
 .quantity { color: #536057; font-variant-numeric: tabular-nums; }
 .quantity span { color: #9ca69e; }
+.plan-ingredients .ingredients-table { min-width: 0; }
+.plan-quantity { display: flex; align-items: center; gap: 7px; }
+.plan-quantity input { width: 76px; min-width: 0; padding: 6px; border: 1px solid #dce3db; border-radius: 3px; color: #39483d; font: inherit; }
+.quantity-reset { border: 0; background: transparent; color: #68756c; font-size: 17px; cursor: pointer; }
+.quantity-reset:hover { color: #bd4d38; }
 .store-select { max-width: 100%; width: 170px; padding: 6px 8px; border: 1px solid #e8ebe7; border-radius: 4px; background: #fff; color: #68746b; font: 10px 'DM Sans', sans-serif; }
 .not-needed .ingredient-name, .not-needed .quantity { color: #afb7b0; text-decoration: line-through; }
 .finish-row { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; color: #8a958c; font-size: 11px; }

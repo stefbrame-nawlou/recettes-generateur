@@ -42,6 +42,7 @@ type PlanItem = {
   date: string
   needs: Record<string, boolean>
   stores: Record<string, string>
+  ingredientAmounts?: Record<string, number>
 }
 type GroceryItem = {
   id: string
@@ -390,6 +391,10 @@ function sourceLabel(source: RecipeSource): string {
   return `${source.book}${source.page ? ` · page ${source.page}` : ''}`
 }
 
+function planIngredientAmount(item: PlanItem, recipe: Recipe, ingredient: Ingredient): number {
+  return (item.ingredientAmounts?.[ingredient.name] ?? ingredient.amount) * item.servings / recipe.servings
+}
+
 function recipeImageUrl(recipe: Recipe): string | undefined {
   const source = recipe.source
   if (!source) return undefined
@@ -663,7 +668,7 @@ function App() {
         if (!planItem.needs[ingredient.name]) return
         const store = preferredStore(ingredient, ingredientCatalog, planItem.stores[ingredient.name])
         const key = `${ingredient.name.toLowerCase()}|${ingredient.unit}|${store}`
-        const amount = ingredient.amount * planItem.servings / recipe.servings
+        const amount = planIngredientAmount(planItem, recipe, ingredient)
         const existing = grouped.get(key)
         if (existing) existing.amount += amount
         else grouped.set(key, { id: key, name: ingredient.name, amount, unit: ingredient.unit, store, checked: false })
@@ -881,6 +886,12 @@ function App() {
                 </div>
                 {isExpanded && <>
                 <div className="plan-card-controls"><label className="date-field"><span className="eyebrow">À CUISINER LE <em>· FACULTATIF</em></span><input aria-label="Date de cuisson facultative" type="date" value={item.date} onChange={(event) => updatePlan(item.id, { date: event.target.value })} /></label><div className="serving-row"><span className="serving-label">PORTIONS</span><div className="stepper"><button aria-label="Diminuer le nombre de portions" onClick={() => updatePlan(item.id, { servings: Math.max(1, item.servings - 1) })}>−</button><span>{item.servings}</span><button aria-label="Augmenter le nombre de portions" onClick={() => updatePlan(item.id, { servings: item.servings + 1 })}>+</button></div><span className="serving-hint">Les quantités s’adaptent automatiquement</span></div></div>
+                <div className="ingredients-table-wrap plan-ingredients"><table className="ingredients-table"><thead><tr><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th></tr></thead><tbody>{recipe.ingredients.map((ingredient) => {
+                  const amount = planIngredientAmount(item, recipe, ingredient)
+                  const displayAmount = Number(amount.toFixed(4))
+                  const adjusted = item.ingredientAmounts?.[ingredient.name] !== undefined
+                  return <tr key={ingredient.name}><td className="ingredient-name">{ingredient.name}</td><td className="quantity"><div className="plan-quantity"><input key={`${item.id}-${ingredient.name}-${displayAmount}`} type="number" min="0" step="any" defaultValue={displayAmount} aria-label={`Quantité de ${ingredient.name} pour ${recipe.name}`} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (Number.isFinite(value) && value >= 0) updatePlan(item.id, { ingredientAmounts: { ...item.ingredientAmounts, [ingredient.name]: value * recipe.servings / item.servings } }); else event.currentTarget.value = String(displayAmount) }} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur() }} /><span>{displayFrenchUnit(ingredient.unit, amount)}</span>{adjusted && <button className="quantity-reset" type="button" title="Rétablir la quantité d’origine" aria-label={`Rétablir la quantité de ${ingredient.name}`} onClick={() => { const amounts = { ...item.ingredientAmounts }; delete amounts[ingredient.name]; updatePlan(item.id, { ingredientAmounts: amounts }) }}>↺</button>}</div></td></tr>
+                })}</tbody></table></div>
                 {recipe.source && <p className="source-line">Source : {sourceLabel(recipe.source)}</p>}
                 </>}
               </article>
@@ -904,7 +915,7 @@ function App() {
                 <div className="plan-card-heading"><div className="plan-card-toggle"><span className="plan-recipe-name"><small>{recipe.category} · {recipe.types.join(' / ')}</small><b>{recipe.name}</b><span>{item.servings} portions{recipe.source ? ` · ${sourceLabel(recipe.source)}` : ''}</span></span></div></div>
                 <div className="ingredients-table-wrap"><table className="ingredients-table"><thead><tr><th className="need-col">À ACHETER</th><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th><th className="store-col">MAGASIN PRÉFÉRÉ</th></tr></thead><tbody>
                   {recipe.ingredients.map((ingredient) => {
-                    const amount = ingredient.amount * item.servings / recipe.servings
+                    const amount = planIngredientAmount(item, recipe, ingredient)
                     const options = [...effectiveStores(ingredient, ingredientCatalog)].sort((a, b) => a.preference - b.preference)
                     return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name])} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
                   })}
