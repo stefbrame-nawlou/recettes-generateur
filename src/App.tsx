@@ -2,6 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import { importedRecipes } from './importedRecipes'
 
+const recipeImages = import.meta.glob<string>('../images recipes/**/*.jpeg', { eager: true, query: '?url', import: 'default' })
+const recipeImageFolders: Record<string, string> = {
+  'Je réussis ma détox sucre 1': 'Je réussis ma détox sucre 1',
+  'Je réussis ma détox sucre 2': 'Je réussis ma détox surce 2',
+  'Zéro sucre & ig bas le déclic santé': 'Zéro sucre & ig bas le déclic santé',
+}
+
 type StoreChoice = { name: string; preference: number }
 type UnitConversion = { unit: string; factorToBaseUnit: number }
 type Ingredient = {
@@ -311,7 +318,7 @@ function formatFrenchDate(date: string | Date, options: Intl.DateTimeFormatOptio
 }
 
 function groceryListTitle(list: GroceryList): string {
-  return `Liste de courses · ${formatFrenchDate(list.createdAt, { day: 'numeric', month: 'short' })}`
+  return list.name || `Liste de courses · ${formatFrenchDate(list.createdAt, { day: 'numeric', month: 'short' })}`
 }
 
 function readLists(): GroceryList[] {
@@ -383,6 +390,14 @@ function sourceLabel(source: RecipeSource): string {
   return `${source.book}${source.page ? ` · page ${source.page}` : ''}`
 }
 
+function recipeImageUrl(recipe: Recipe): string | undefined {
+  const source = recipe.source
+  if (!source) return undefined
+  const folder = recipeImageFolders[source.book]
+  if (!folder || !source.image) return undefined
+  return recipeImages[`../images recipes/${folder}/${source.image}`]
+}
+
 function confidenceInfo(confidence?: number): { className: string; text: string } | null {
   if (confidence === undefined) return null
   const percent = Math.round(confidence * 100)
@@ -449,6 +464,7 @@ function App() {
   const [plan, setPlan] = useState<PlanItem[]>(() => readPlan(initialData.recipes, initialData.catalog))
   const [lists, setLists] = useState<GroceryList[]>(readLists)
   const [savedPlans, setSavedPlans] = useState<SavedWeeklyPlan[]>(() => readStored(savedPlansStorageKey, []))
+  const [renameDraft, setRenameDraft] = useState<{ kind: 'plan' | 'list'; id: string; name: string } | null>(null)
   const [recipeMetadata, setRecipeMetadata] = useState<RecipeMetadata>(() => ({ ...getDefaultRecipeMetadata(), ...readStored(recipeMetadataStorageKey, {}) }))
   const [familyConfig, setFamilyConfig] = useState<FamilyConfig | null>(readFamilyConfig)
   const [familyForm, setFamilyForm] = useState<FamilyConfig>(() => readFamilyConfig() ?? { projectUrl: supabaseProjectUrl, anonKey: supabasePublishableKey, accessCode: '' })
@@ -724,6 +740,18 @@ function App() {
     } : list))
   }
 
+  function renameSavedItem(kind: 'plan' | 'list', id: string, currentName: string) {
+    setRenameDraft({ kind, id, name: currentName })
+  }
+
+  function saveSavedItemName() {
+    const name = renameDraft?.name.trim()
+    if (!renameDraft || !name) return
+    if (renameDraft.kind === 'plan') setSavedPlans((current) => current.map((entry) => entry.id === renameDraft.id ? { ...entry, name } : entry))
+    else setLists((current) => current.map((entry) => entry.id === renameDraft.id ? { ...entry, name } : entry))
+    setRenameDraft(null)
+  }
+
   function saveGroceryList() {
     const now = new Date()
     const timestamp = now.toISOString()
@@ -861,7 +889,7 @@ function App() {
           <div className="finish-row"><span>{plan.length ? <><b>{plan.length} {plan.length === 1 ? 'recette' : 'recettes'}</b> au menu</> : 'Ajoutez au moins une recette pour continuer'}</span><button className="primary-button" disabled={!plan.length} onClick={() => setPage('menuIngredients')}>Choisir les ingrédients <span>→</span></button></div>
 
           <div className="saved-weekly-plans"><div className="section-heading"><div><p className="eyebrow">VOTRE HISTORIQUE</p><h2>Menus précédents</h2></div><span className="collapse-hint">Enregistrés à la confirmation de la liste de courses</span></div>
-            {savedPlans.length ? <div className="weekly-plan-archive">{savedPlans.map((savedPlan) => <article className="weekly-plan-entry" key={savedPlan.id}><div className="weekly-plan-entry-head"><button className="weekly-plan-toggle" aria-expanded={expandedSavedPlanId === savedPlan.id} onClick={() => setExpandedSavedPlanId(expandedSavedPlanId === savedPlan.id ? null : savedPlan.id)}><span className="list-icon">◷</span><span><b>Menu de la semaine · {formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })}</b><small>{formatFrenchDate(savedPlan.createdAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {savedPlan.items.length} recettes</small></span><span className="chevron">{expandedSavedPlanId === savedPlan.id ? '⌃' : '⌄'}</span></button><button className="delete-button" aria-label={`Supprimer le menu du ${formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long' })}`} title="Supprimer ce menu" onClick={() => setSavedPlans((current) => current.filter((entry) => entry.id !== savedPlan.id))}>×</button></div>{expandedSavedPlanId === savedPlan.id && <div className="weekly-plan-recipes">{savedPlan.items.map((savedItem) => {const savedRecipe = recipes.find((entry) => entry.id === savedItem.recipeId); if (!savedRecipe) return null; return <div className="weekly-plan-recipe" key={savedItem.id}><span>{savedItem.date ? formatFrenchDate(`${savedItem.date}T12:00:00`, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Date à définir'}</span><b>{savedRecipe.name}</b><small>{savedItem.servings} portions</small><button className="text-button" onClick={() => { setOpenRecipeId(savedRecipe.id); setPage('recipes') }}>Voir la recette</button></div>})}</div>}</article>)}</div> : <div className="archive-empty">Vos menus confirmés apparaîtront ici pour vous rappeler les plats prévus.</div>}
+            {savedPlans.length ? <div className="weekly-plan-archive">{savedPlans.map((savedPlan) => <article className="weekly-plan-entry" key={savedPlan.id}><div className="weekly-plan-entry-head"><button className="weekly-plan-toggle" aria-expanded={expandedSavedPlanId === savedPlan.id} onClick={() => setExpandedSavedPlanId(expandedSavedPlanId === savedPlan.id ? null : savedPlan.id)}><span className="list-icon">◷</span><span><b>{savedPlan.name || `Menu de la semaine · ${formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })}`}</b><small>{formatFrenchDate(savedPlan.createdAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · {savedPlan.items.length} recettes</small></span><span className="chevron">{expandedSavedPlanId === savedPlan.id ? '⌃' : '⌄'}</span></button><button className="delete-button" aria-label={`Renommer ${savedPlan.name}`} title="Renommer ce menu" onClick={() => renameSavedItem('plan', savedPlan.id, savedPlan.name)}>✎</button><button className="delete-button" aria-label={`Supprimer le menu du ${formatFrenchDate(savedPlan.createdAt, { day: 'numeric', month: 'long' })}`} title="Supprimer ce menu" onClick={() => setSavedPlans((current) => current.filter((entry) => entry.id !== savedPlan.id))}>×</button></div>{expandedSavedPlanId === savedPlan.id && <div className="weekly-plan-recipes">{savedPlan.items.map((savedItem) => {const savedRecipe = recipes.find((entry) => entry.id === savedItem.recipeId); if (!savedRecipe) return null; return <div className="weekly-plan-recipe" key={savedItem.id}><span>{savedItem.date ? formatFrenchDate(`${savedItem.date}T12:00:00`, { weekday: 'short', day: 'numeric', month: 'short' }) : 'Date à définir'}</span><b>{savedRecipe.name}</b><small>{savedItem.servings} portions</small><button className="text-button" onClick={() => { setOpenRecipeId(savedRecipe.id); setPage('recipes') }}>Voir la recette</button></div>})}</div>}</article>)}</div> : <div className="archive-empty">Vos menus confirmés apparaîtront ici pour vous rappeler les plats prévus.</div>}
           </div>
         </section>}
 
@@ -895,10 +923,10 @@ function App() {
         </section>}
 
         {page === 'lists' && <section className="workspace"><div className="page-heading"><div><p className="eyebrow">PRÊTES POUR VOS COURSES</p><h1>Vos listes de <span>courses.</span></h1><p className="heading-sub">Vos listes confirmées sont enregistrées dans ce navigateur.</p></div><button className="secondary-button" onClick={() => setPage('plan')}>+ &nbsp;Préparer un menu</button></div>
-          {lists.length ? <div className="saved-lists">{lists.map((list) => <article className="saved-list-row" key={list.id}><button className="saved-list-open" onClick={() => { setActiveListId(list.id); setPage('detail') }}><span className="list-icon">☷</span><span><b>{groceryListTitle(list)}</b><small>{formatFrenchDate(list.createdAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small></span><span className="saved-list-stats">{list.items.length} articles · {list.items.filter((item) => item.checked).length} cochés</span><span className="chevron">→</span></button><button className="delete-button" aria-label={`Supprimer ${groceryListTitle(list)}`} title="Supprimer la liste" onClick={() => setLists((current) => current.filter((entry) => entry.id !== list.id))}>×</button></article>)}</div> : <div className="empty-state"><span>☷</span><h2>Pas encore de liste</h2><p>Confirmez un menu de la semaine pour créer votre première liste de courses.</p><button className="primary-button" onClick={() => setPage('plan')}>Préparer un menu <span>→</span></button></div>}
+          {lists.length ? <div className="saved-lists">{lists.map((list) => <article className="saved-list-row" key={list.id}><button className="saved-list-open" onClick={() => { setActiveListId(list.id); setPage('detail') }}><span className="list-icon">☷</span><span><b>{groceryListTitle(list)}</b><small>{formatFrenchDate(list.createdAt, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small></span><span className="saved-list-stats">{list.items.length} articles · {list.items.filter((item) => item.checked).length} cochés</span><span className="chevron">→</span></button><button className="delete-button" aria-label={`Renommer ${groceryListTitle(list)}`} title="Renommer la liste" onClick={() => renameSavedItem('list', list.id, groceryListTitle(list))}>✎</button><button className="delete-button" aria-label={`Supprimer ${groceryListTitle(list)}`} title="Supprimer la liste" onClick={() => setLists((current) => current.filter((entry) => entry.id !== list.id))}>×</button></article>)}</div> : <div className="empty-state"><span>☷</span><h2>Pas encore de liste</h2><p>Confirmez un menu de la semaine pour créer votre première liste de courses.</p><button className="primary-button" onClick={() => setPage('plan')}>Préparer un menu <span>→</span></button></div>}
         </section>}
 
-        {page === 'detail' && activeList && <section className="workspace"><button className="back-link" onClick={() => setPage('lists')}>← &nbsp;Toutes les listes</button><div className="page-heading"><div><p className="eyebrow">{formatFrenchDate(activeList.createdAt, { weekday: 'long', day: 'numeric', month: 'long' }).toLocaleUpperCase('fr-FR')}</p><h1>Liste de courses<span>.</span></h1><p className="heading-sub">Cochez les articles au fil de vos achats. Ils passeront en bas de la liste.</p></div><div className="review-count"><b>{activeList.items.filter((item) => !item.checked).length}</b><span>articles restants</span></div></div>
+        {page === 'detail' && activeList && <section className="workspace"><button className="back-link" onClick={() => setPage('lists')}>← &nbsp;Toutes les listes</button><div className="page-heading"><div><p className="eyebrow">{formatFrenchDate(activeList.createdAt, { weekday: 'long', day: 'numeric', month: 'long' }).toLocaleUpperCase('fr-FR')}</p><h1>{groceryListTitle(activeList)}</h1><p className="heading-sub">Cochez les articles au fil de vos achats. Ils passeront en bas de la liste.</p></div><div className="review-count"><b>{activeList.items.filter((item) => !item.checked).length}</b><span>articles restants</span></div></div>
           <div className="shopping-list">{[...new Set(activeList.items.map((item) => item.store))].map((store) => {const storeItems = activeList.items.filter((item) => item.store === store).sort((a, b) => Number(a.checked) - Number(b.checked) || a.name.localeCompare(b.name)); return <section className="shop-store-group" key={store}><div className="store-group-heading"><span className="store-pin">⌖</span><h2>{displayFrench(store)}</h2><span>{storeItems.filter((item) => !item.checked).length} À ACHETER</span></div>{storeItems.map((item) => <label className={`shopping-item ${item.checked ? 'is-checked' : ''}`} key={item.id}><input type="checkbox" checked={item.checked} onChange={() => toggleGroceryItem(activeList.id, item.id)} aria-label={`${displayFrench(item.name)} : ${item.checked ? 'acheté' : 'à acheter'}`} /><span className="shopping-name">{displayFrench(item.name)}</span><span className="shopping-amount">{formatQuantity(item.amount)} {displayFrenchUnit(item.unit, item.amount)}</span></label>)}</section>})}</div>
         </section>}
 
@@ -961,6 +989,7 @@ function App() {
                     </div>
                     {openRecipeId === recipe.id && (
                       <div className="recipe-details">
+                        {recipeImageUrl(recipe) && <figure className="recipe-photo"><img src={recipeImageUrl(recipe)} alt={`Page du livre pour ${recipe.name}`} loading="lazy" /><figcaption>Photo de la recette dans le livre</figcaption></figure>}
                         <div><h3>Ingrédients · {recipe.servings} portions</h3>{recipe.ingredients.map((ingredient) => <p key={ingredient.name}>{ingredient.name}{ingredient.note ? <small className="ingredient-note"> {ingredient.note}</small> : null} <span>{formatQuantity(ingredient.amount)} {displayFrenchUnit(ingredient.unit, ingredient.amount)}</span></p>)}</div>
                         <div><h3>Préparation</h3><ol>{recipe.instructions.map((instruction) => <li key={instruction}>{instruction}</li>)}</ol><button className="text-button" onClick={() => { addRecipe(recipe.id); setPage('plan') }}>+ Ajouter au menu de la semaine</button></div>
                         {recipe.source && <div className="recipe-source"><h3>Source</h3><p><b>{recipe.source.book}</b>{recipe.source.page ? ` · page ${recipe.source.page}` : ''}</p>{(() => { const info = confidenceInfo(recipe.source.confidence); return info ? <p><em className={`confidence-chip ${info.className}`}>{info.text}</em></p> : null })()}{recipe.source.image && <p className="source-meta">Photo : {recipe.source.image}</p>}{recipe.source.notes && <p className="source-meta">{recipe.source.notes}</p>}</div>}
@@ -973,6 +1002,7 @@ function App() {
           </section>
         )}
       </main>
+      {renameDraft && <div className="family-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setRenameDraft(null) }}><section className="family-modal" role="dialog" aria-modal="true" aria-labelledby="rename-title" onKeyDown={(event) => { if (event.key === 'Escape') setRenameDraft(null) }}><button className="family-modal-close" aria-label="Fermer" onClick={() => setRenameDraft(null)}>×</button><h2 id="rename-title">{renameDraft.kind === 'plan' ? 'Renommer le menu' : 'Renommer la liste'}</h2><form className="family-form" onSubmit={(event) => { event.preventDefault(); saveSavedItemName() }}><label>Nom<input autoFocus required value={renameDraft.name} onChange={(event) => setRenameDraft({ ...renameDraft, name: event.target.value })} /></label><div className="family-modal-actions"><button type="button" className="secondary-button" onClick={() => setRenameDraft(null)}>Annuler</button><button type="submit" className="primary-button" disabled={!renameDraft.name.trim()}>Enregistrer</button></div></form></section></div>}
       {familySettingsOpen && <div className="family-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFamilySettingsOpen(false) }}><section className="family-modal" role="dialog" aria-modal="true" aria-labelledby="family-modal-title"><button className="family-modal-close" aria-label="Fermer" onClick={() => setFamilySettingsOpen(false)}>×</button><p className="eyebrow">PARTAGE FAMILIAL</p><h2 id="family-modal-title">Synchroniser vos appareils</h2><p className="family-modal-copy">Configurez la connexion une fois sur chaque téléphone. Le même code familial donne accès aux mêmes menus et listes, sans compte utilisateur.</p>
         {syncError && <p className="family-error" role="alert">{syncError}</p>}
         <form className="family-form" onSubmit={saveFamilyConnection}><p className="family-project-label">Projet partagé : <b>recettes-famille</b></p><label>Code familial partagé<input type="password" required minLength={16} autoComplete="new-password" placeholder="Au moins 16 caractères" value={familyForm.accessCode} onChange={(event) => setFamilyForm({ ...familyForm, accessCode: event.target.value })} /></label><p className="family-code-note">Le code doit aussi être défini comme secret <code>FAMILY_ACCESS_CODE</code> dans Supabase. Il est mémorisé uniquement dans ce navigateur. Choisissez un code long et difficile à deviner.</p><div className="family-modal-actions"><button type="button" className="secondary-button" onClick={() => setFamilySettingsOpen(false)}>Fermer</button><button type="submit" className="primary-button">Connecter cet appareil <span>→</span></button></div></form>
