@@ -35,4 +35,4 @@ jobs:
         run: supabase secrets set FAMILY_ACCESS_CODE="$FAMILY_ACCESS_CODE" --project-ref kdcgareakwfnjisntlyj --yes
       - name: Deploy family-state function
         if: env.SUPABASE_ACCESS_TOKEN != '' && env.FAMILY_ACCESS_CODE != ''
-        run: supabase functions deploy family-state --project-ref kdcgareakwfnjisntlyj --no-verify-jwt
+        run: supabase functions deploy family-state --project-ref kdcgareakwfnjisntlyj --no-verify-jwt --yes
