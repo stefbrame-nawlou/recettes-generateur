@@ -66,7 +66,7 @@ type SavedWeeklyPlan = {
 }
 type RecipeMetadata = Record<string, { rating: number; lastCookedAt: string | null }>
 type Shop = { name: string; address: string }
-type HouseholdItem = { id: string; name: string; amount: number; unit: string; frequency: number; frequencyUnit: 'days' | 'weeks' | 'months'; lastBought: string; store: string }
+type HouseholdItem = { id: string; name: string; amount: number; unit: string; frequency: number; frequencyUnit: 'days' | 'weeks' | 'months'; lastBought: string; store: string; stores?: string[] }
 type FamilyConfig = { projectUrl: string; anonKey: string; accessCode: string }
 type SharedAppState = {
   recipes: Recipe[]
@@ -422,6 +422,16 @@ function householdDue(item: HouseholdItem, now = new Date()): boolean {
   return date.toDateString() === now.toDateString() || date < now
 }
 
+function householdStores(item: HouseholdItem, available: string[]): string[] {
+  const allowed = (item.stores ?? [item.store]).filter((name) => available.includes(name))
+  return allowed.length ? allowed : available.slice(0, 1)
+}
+
+function householdStore(item: HouseholdItem, available: string[], chosen?: string): string {
+  const allowed = householdStores(item, available)
+  return chosen && allowed.includes(chosen) ? chosen : allowed.includes(item.store) ? item.store : allowed[0] ?? ''
+}
+
 function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
@@ -505,6 +515,7 @@ function App() {
   const [shops, setShops] = useState<Shop[]>(() => readStored(shopsStorageKey, defaultShops))
   const [householdItems, setHouseholdItems] = useState<HouseholdItem[]>(() => readStored(householdStorageKey, householdDefaults))
   const [selectedHousehold, setSelectedHousehold] = useState<Record<string, boolean>>({})
+  const [selectedHouseholdStores, setSelectedHouseholdStores] = useState<Record<string, string>>({})
   const [newShop, setNewShop] = useState({ name: '', address: '' })
   const [newHouseholdName, setNewHouseholdName] = useState('')
   const availableStoreNames = useMemo(() => shops.map((shop) => shop.name), [shops])
@@ -810,7 +821,7 @@ function App() {
       id: crypto.randomUUID(),
       name: `Liste de courses · ${formatFrenchDate(now, { day: 'numeric', month: 'short' })}`,
       createdAt: timestamp,
-      items: [...groupedIngredients.map((item) => ({ ...item, id: crypto.randomUUID() })), ...householdItems.filter((item) => selectedHousehold[item.id]).map((item) => ({ id: crypto.randomUUID(), name: item.name, amount: item.amount, unit: item.unit, store: availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0], checked: false }))],
+      items: [...groupedIngredients.map((item) => ({ ...item, id: crypto.randomUUID() })), ...householdItems.filter((item) => selectedHousehold[item.id]).map((item) => ({ id: crypto.randomUUID(), name: item.name, amount: item.amount, unit: item.unit, store: householdStore(item, availableStoreNames, selectedHouseholdStores[item.id]), checked: false }))],
     }
     const nextSavedPlan: SavedWeeklyPlan = {
       id: crypto.randomUUID(),
@@ -982,7 +993,7 @@ function App() {
           <button className="back-link" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button>
           <div className="page-heading"><div><p className="eyebrow">DERNIÈRE VÉRIFICATION</p><h1>Vos courses, <span>bien organisées.</span></h1><p className="heading-sub">Les ingrédients identiques sont regroupés par magasin.</p></div><div className="review-count"><b>{groupedIngredients.length}</b><span>articles à acheter</span></div></div>
           <div className="review-list">{[...new Set(groupedIngredients.map((item) => item.store))].map((store) => <section className="store-group" key={store}><div className="store-group-heading"><span className="store-pin">⌖</span><h2>{displayFrench(store)}</h2><span>{groupedIngredients.filter((item) => item.store === store).length} ARTICLES</span></div>{groupedIngredients.filter((item) => item.store === store).map((item) => <div className="review-item" key={item.id}><span>{displayFrench(item.name)}</span><b>{formatQuantity(item.amount)} <small>{displayFrenchUnit(item.unit, item.amount)}</small></b></div>)}</section>)}</div>
-          <section className="recurring-review"><div className="section-heading"><h2>Achats réguliers</h2><div className="recurring-actions"><button className="text-button" onClick={() => setSelectedHousehold(Object.fromEntries(householdItems.map((item) => [item.id, !householdItems.every((entry) => selectedHousehold[entry.id])]))) }>{householdItems.every((item) => selectedHousehold[item.id]) ? 'Tout désélectionner' : 'Tout sélectionner'}</button><button className="text-button" onClick={() => setSelectedHousehold({})}>Tout décocher</button><button className="text-button" onClick={() => setPage('household')}>Gérer les articles</button></div></div>{householdItems.map((item) => <label className="recurring-row" key={item.id}><input type="checkbox" checked={!!selectedHousehold[item.id]} onChange={(event) => setSelectedHousehold((current) => ({ ...current, [item.id]: event.target.checked }))} /><span>{item.name}</span><small>{formatQuantity(item.amount)} {item.unit} · {availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0]}</small></label>)}</section>
+          <section className="recurring-review"><div className="section-heading"><h2>Achats réguliers</h2><div className="recurring-actions"><button className="text-button" onClick={() => setSelectedHousehold(Object.fromEntries(householdItems.map((item) => [item.id, !householdItems.every((entry) => selectedHousehold[entry.id])]))) }>{householdItems.every((item) => selectedHousehold[item.id]) ? 'Tout désélectionner' : 'Tout sélectionner'}</button><button className="text-button" onClick={() => setSelectedHousehold({})}>Tout décocher</button><button className="text-button" onClick={() => setPage('household')}>Gérer les articles</button></div></div>{householdItems.map((item) => <div className="recurring-row" key={item.id}><label><input type="checkbox" checked={!!selectedHousehold[item.id]} onChange={(event) => setSelectedHousehold((current) => ({ ...current, [item.id]: event.target.checked }))} /> <span>{item.name}</span></label><small>{formatQuantity(item.amount)} {item.unit}</small><select className="store-select" aria-label={`Magasin pour ${item.name}`} value={householdStore(item, availableStoreNames, selectedHouseholdStores[item.id])} onChange={(event) => setSelectedHouseholdStores((current) => ({ ...current, [item.id]: event.target.value }))}>{householdStores(item, availableStoreNames).map((store) => <option key={store} value={store}>{store}{store === item.store ? ' · préféré' : ''}</option>)}</select></div>)}</section>
           <div className="review-actions"><button className="secondary-button" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button><button className="primary-button" onClick={saveGroceryList}>{groupedIngredients.length || householdItems.some((item) => selectedHousehold[item.id]) ? 'Confirmer et créer la liste' : 'Enregistrer le menu'} <span>→</span></button></div>
         </section>}
 
@@ -1012,7 +1023,8 @@ function App() {
             <label>Tous les<input type="number" min="1" step="1" defaultValue={item.frequency} onBlur={(event) => { const value = event.target.valueAsNumber; if (Number.isInteger(value) && value > 0) setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, frequency: value } : entry)); else event.target.value = String(item.frequency) }} /></label>
             <label>Fréquence<select value={item.frequencyUnit} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, frequencyUnit: event.target.value as HouseholdItem['frequencyUnit'] } : entry))}><option value="days">jours</option><option value="weeks">semaines</option><option value="months">mois</option></select></label>
             <label>Dernier achat<input type="date" value={item.lastBought} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, lastBought: event.target.value } : entry))} /></label>
-            <label>Magasin préféré<select value={availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0]} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, store: event.target.value } : entry))}>{availableStoreNames.map((name) => <option key={name}>{name}</option>)}</select></label>
+            <fieldset className="household-stores"><legend>Magasins disponibles</legend>{availableStoreNames.map((name) => { const allowed = householdStores(item, availableStoreNames); return <label key={name}><input type="checkbox" checked={allowed.includes(name)} disabled={allowed.length === 1 && allowed.includes(name)} onChange={(event) => setHouseholdItems((current) => current.map((entry) => { if (entry.id !== item.id) return entry; const selected = householdStores(entry, availableStoreNames); const stores = event.target.checked ? [...selected, name] : selected.filter((store) => store !== name); return { ...entry, stores, store: stores.includes(entry.store) ? entry.store : stores[0] } }))} />{name}</label> })}</fieldset>
+            <label>Magasin préféré<select value={householdStore(item, availableStoreNames)} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, store: event.target.value } : entry))}>{householdStores(item, availableStoreNames).map((name) => <option key={name}>{name}</option>)}</select></label>
             <button type="button" className="delete-button" title="Supprimer cet article" aria-label={`Supprimer ${item.name}`} onClick={() => { if (window.confirm(`Supprimer ${item.name} ?`)) setHouseholdItems((current) => current.filter((entry) => entry.id !== item.id)) }}>×</button>
           </div>)}</div>
         </section>}
