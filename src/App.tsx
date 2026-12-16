@@ -65,6 +65,8 @@ type SavedWeeklyPlan = {
   items: PlanItem[]
 }
 type RecipeMetadata = Record<string, { rating: number; lastCookedAt: string | null }>
+type Shop = { name: string; address: string }
+type HouseholdItem = { id: string; name: string; amount: number; unit: string; frequency: number; frequencyUnit: 'days' | 'weeks' | 'months'; lastBought: string; store: string }
 type FamilyConfig = { projectUrl: string; anonKey: string; accessCode: string }
 type SharedAppState = {
   recipes: Recipe[]
@@ -74,13 +76,20 @@ type SharedAppState = {
   recipeMetadata: RecipeMetadata
   ingredientCatalog: IngredientInfo[]
   seededRecipeIds: string[]
+  shops: Shop[]
+  householdItems: HouseholdItem[]
 }
 type RemoteFamilyState = { state: SharedAppState | null; updatedAt: string | null }
 type SyncStatus = 'local' | 'connecting' | 'connected' | 'syncing' | 'error'
 
 const storeNames = ['Colruyt ch. Wavre', 'Delhaize Hankar', 'Delhaize Boileau', 'Carrefour Thieffry', 'Farm Hankar']
-const availableStoreNames = storeNames
 const defaultStoreNames = storeNames.filter((name) => /^(Colruyt|Delhaize|Carrefour)/.test(name))
+const defaultShops: Shop[] = storeNames.map((name) => ({ name, address: '' }))
+const householdDefaults: HouseholdItem[] = [
+  ['Liquide vaisselle', 1, 'pièce', 1, 'months'], ['Sel', 1, 'pièce', 2, 'months'], ['Sucre', 1, 'pièce', 2, 'months'], ['Poivre', 1, 'pièce', 2, 'months'], ['Eau déminéralisée', 1, 'pièce', 2, 'months'], ['Eau plate', 1, 'pack', 1, 'weeks'], ['Eau pétillante', 1, 'pack', 1, 'weeks'], ['Papier toilette', 1, 'pack', 2, 'weeks'], ['Shampooing', 1, 'pièce', 2, 'months'],
+].map(([name, amount, unit, frequency, frequencyUnit]) => ({ id: String(name), name: String(name), amount: Number(amount), unit: String(unit), frequency: Number(frequency), frequencyUnit: frequencyUnit as HouseholdItem['frequencyUnit'], lastBought: '', store: storeNames[0] }))
+const shopsStorageKey = 'table-and-thyme-shops'
+const householdStorageKey = 'table-and-thyme-household-items'
 const catalogStorageKey = 'table-and-thyme-ingredient-catalog'
 const seededStorageKey = 'table-and-thyme-seeded-recipe-ids'
 const legacyStoreAliases: Record<string, string> = {
@@ -222,7 +231,7 @@ function repairFrenchText(value: string): string {
 function normalizeStoreName(value: string): string {
   const repaired = repairFrenchText(value)
   const normalized = legacyStoreAliases[repaired] ?? repaired
-  return storeNames.includes(normalized) ? normalized : storeNames[0]
+  return normalized
 }
 
 function readRecipes(): Recipe[] {
@@ -266,17 +275,21 @@ function readInitialRecipeData() {
   return { ...seeded, catalog }
 }
 
-function effectiveStores(ingredient: Ingredient, catalog: IngredientInfo[]): StoreChoice[] {
-  if (ingredient.stores.length) return ingredient.stores
+function effectiveStores(ingredient: Ingredient, catalog: IngredientInfo[], available = storeNames): StoreChoice[] {
+  if (ingredient.stores.length) {
+    const allowed = ingredient.stores.filter((store) => available.includes(store.name))
+    if (allowed.length) return allowed
+  }
   const entry = catalog.find((item) => item.name.toLowerCase() === ingredient.name.toLowerCase())
-  const names = entry?.stores.length ? entry.stores : defaultStoreNames
+  const allowed = entry?.stores.filter((name) => available.includes(name)) ?? []
+  const names = allowed.length ? allowed : available
   return names.map((name, index) => ({ name, preference: index + 1 }))
 }
 
-function preferredStore(ingredient: Ingredient, catalog: IngredientInfo[], chosen?: string): string {
-  const options = effectiveStores(ingredient, catalog)
+function preferredStore(ingredient: Ingredient, catalog: IngredientInfo[], chosen?: string, available = storeNames): string {
+  const options = effectiveStores(ingredient, catalog, available)
   if (chosen && options.some((store) => store.name === chosen)) return chosen
-  return [...options].sort((a, b) => a.preference - b.preference)[0].name
+  return [...options].sort((a, b) => a.preference - b.preference)[0]?.name ?? ''
 }
 
 function normalizeRecipes(source: Recipe[]): Recipe[] {
@@ -344,7 +357,7 @@ function normalizeGroceryLists(lists: GroceryList[]): GroceryList[] {
   }))
 }
 
-function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = []): PlanItem[] {
+function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = [], available = storeNames): PlanItem[] {
   try {
     const stored = localStorage.getItem(planStorageKey)
     if (!stored) return []
@@ -361,7 +374,7 @@ function readPlan(catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = [
         needs[ingredient.name] = item.needs?.[ingredient.name] ?? item.needs?.[oldName] ?? (oldStateName ? item.needs?.[oldStateName] : undefined) ?? true
         const oldStore = item.stores?.[ingredient.name] ?? item.stores?.[oldName] ?? (oldStateName ? item.stores?.[oldStateName] : undefined)
         const translatedStore = oldStore ? normalizeStoreName(displayFrench(repairFrenchText(oldStore))) : ''
-        stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, translatedStore)
+        stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, translatedStore, available)
       })
       return [{ ...item, needs, stores }]
     })
@@ -393,6 +406,24 @@ function sourceLabel(source: RecipeSource): string {
 
 function planIngredientAmount(item: PlanItem, recipe: Recipe, ingredient: Ingredient): number {
   return (item.ingredientAmounts?.[ingredient.name] ?? ingredient.amount) * item.servings / recipe.servings
+}
+
+function householdDue(item: HouseholdItem, now = new Date()): boolean {
+  if (!item.lastBought) return true
+  const date = new Date(`${item.lastBought}T12:00:00`)
+  if (Number.isNaN(date.getTime())) return true
+  if (item.frequencyUnit === 'months') {
+    const day = date.getDate()
+    date.setDate(1)
+    date.setMonth(date.getMonth() + item.frequency)
+    const end = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
+    date.setDate(Math.min(day, end))
+  } else date.setDate(date.getDate() + item.frequency * (item.frequencyUnit === 'weeks' ? 7 : 1))
+  return date.toDateString() === now.toDateString() || date < now
+}
+
+function localDate(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
 function recipeImageUrl(recipe: Recipe): string | undefined {
@@ -428,6 +459,8 @@ function normalizeSharedState(value: unknown): SharedAppState | null {
     recipeMetadata: { ...getDefaultRecipeMetadata(), ...(candidate.recipeMetadata ?? {}) },
     ingredientCatalog: Array.isArray(candidate.ingredientCatalog) ? candidate.ingredientCatalog : [],
     seededRecipeIds: Array.isArray(candidate.seededRecipeIds) ? candidate.seededRecipeIds : [],
+    shops: Array.isArray(candidate.shops) && candidate.shops.length ? candidate.shops : defaultShops,
+    householdItems: Array.isArray(candidate.householdItems) ? candidate.householdItems : householdDefaults,
   }
 }
 
@@ -448,27 +481,33 @@ async function requestFamilyState(config: FamilyConfig, method: 'GET' | 'POST', 
   return { state: normalizeSharedState(result.state), updatedAt: result.updatedAt ?? null }
 }
 
-function makePlanItem(recipeId = baseRecipes[0].id, catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = []): PlanItem {
+function makePlanItem(recipeId = baseRecipes[0].id, catalog = baseRecipes, ingredientCatalog: IngredientInfo[] = [], available = storeNames): PlanItem {
   const recipe = catalog.find((item) => item.id === recipeId) ?? catalog[0]
   const stores: Record<string, string> = {}
   const needs: Record<string, boolean> = {}
   recipe.ingredients.forEach((ingredient) => {
-    stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog)
+    stores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, undefined, available)
     needs[ingredient.name] = true
   })
   return { id: crypto.randomUUID(), recipeId, servings: recipe.servings, date: '', needs, stores }
 }
 
 function App() {
-  const [page, setPage] = useState<'plan' | 'menuIngredients' | 'review' | 'lists' | 'detail' | 'recipes' | 'ingredients'>('plan')
+  const [page, setPage] = useState<'plan' | 'menuIngredients' | 'review' | 'lists' | 'detail' | 'recipes' | 'ingredients' | 'household' | 'shops'>('plan')
   const [initialData] = useState(readInitialRecipeData)
   const [recipes, setRecipes] = useState<Recipe[]>(initialData.recipes)
   const [storedCatalog, setStoredCatalog] = useState<IngredientInfo[]>(initialData.catalog)
   const ingredientCatalog = useMemo(() => completeCatalog(storedCatalog, recipes), [storedCatalog, recipes])
   const [seededRecipeIds, setSeededRecipeIds] = useState<string[]>(initialData.seededIds)
-  const [plan, setPlan] = useState<PlanItem[]>(() => readPlan(initialData.recipes, initialData.catalog))
+  const [plan, setPlan] = useState<PlanItem[]>(() => readPlan(initialData.recipes, initialData.catalog, readStored<Shop[]>(shopsStorageKey, defaultShops).map((shop) => shop.name)))
   const [lists, setLists] = useState<GroceryList[]>(readLists)
   const [savedPlans, setSavedPlans] = useState<SavedWeeklyPlan[]>(() => readStored(savedPlansStorageKey, []))
+  const [shops, setShops] = useState<Shop[]>(() => readStored(shopsStorageKey, defaultShops))
+  const [householdItems, setHouseholdItems] = useState<HouseholdItem[]>(() => readStored(householdStorageKey, householdDefaults))
+  const [selectedHousehold, setSelectedHousehold] = useState<Record<string, boolean>>({})
+  const [newShop, setNewShop] = useState({ name: '', address: '' })
+  const [newHouseholdName, setNewHouseholdName] = useState('')
+  const availableStoreNames = useMemo(() => shops.map((shop) => shop.name), [shops])
   const [renameDraft, setRenameDraft] = useState<{ kind: 'plan' | 'list'; id: string; name: string } | null>(null)
   const [recipeMetadata, setRecipeMetadata] = useState<RecipeMetadata>(() => ({ ...getDefaultRecipeMetadata(), ...readStored(recipeMetadataStorageKey, {}) }))
   const [familyConfig, setFamilyConfig] = useState<FamilyConfig | null>(readFamilyConfig)
@@ -489,7 +528,7 @@ function App() {
   const [recipeEditorOpen, setRecipeEditorOpen] = useState(false)
   const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null)
   const [recipeDraft, setRecipeDraft] = useState<RecipeDraft>(() => ({ ...recipes[0], ingredients: recipes[0].ingredients.map((ingredient) => ({ ...ingredient, stores: [...ingredient.stores] })), instructions: [...recipes[0].instructions] }))
-  const localSnapshotRef = useRef<SharedAppState>({ recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds })
+  const localSnapshotRef = useRef<SharedAppState>({ recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, shops, householdItems })
   const lastUpdatedAtRef = useRef<string | null>(null)
   const skipNextPushRef = useRef(false)
   const [ingredientSearch, setIngredientSearch] = useState('')
@@ -508,6 +547,8 @@ function App() {
     setLists(remoteState.lists)
     setSavedPlans(remoteState.savedPlans)
     setRecipeMetadata(remoteState.recipeMetadata)
+    setShops(remoteState.shops)
+    setHouseholdItems(remoteState.householdItems)
   }
 
   useEffect(() => {
@@ -539,8 +580,13 @@ function App() {
   }, [recipeMetadata])
 
   useEffect(() => {
-    localSnapshotRef.current = { recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds }
-  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds])
+    localStorage.setItem(shopsStorageKey, JSON.stringify(shops))
+    localStorage.setItem(householdStorageKey, JSON.stringify(householdItems))
+  }, [shops, householdItems])
+
+  useEffect(() => {
+    localSnapshotRef.current = { recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, shops, householdItems }
+  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, shops, householdItems])
 
   useEffect(() => {
     const config = familyConfig
@@ -614,7 +660,7 @@ function App() {
       }
     }, 700)
     return () => window.clearTimeout(timeoutId)
-  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, familyConfig, remoteReady])
+  }, [recipes, plan, lists, savedPlans, recipeMetadata, ingredientCatalog, seededRecipeIds, shops, householdItems, familyConfig, remoteReady])
 
   function saveFamilyConnection(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -666,7 +712,7 @@ function App() {
       if (!recipe) return
       recipe.ingredients.forEach((ingredient) => {
         if (!planItem.needs[ingredient.name]) return
-        const store = preferredStore(ingredient, ingredientCatalog, planItem.stores[ingredient.name])
+        const store = preferredStore(ingredient, ingredientCatalog, planItem.stores[ingredient.name], availableStoreNames)
         const key = `${ingredient.name.toLowerCase()}|${ingredient.unit}|${store}`
         const amount = planIngredientAmount(planItem, recipe, ingredient)
         const existing = grouped.get(key)
@@ -675,14 +721,14 @@ function App() {
       })
     })
     return [...grouped.values()].sort((a, b) => a.store.localeCompare(b.store) || a.name.localeCompare(b.name))
-  }, [plan, recipes, ingredientCatalog])
+  }, [plan, recipes, ingredientCatalog, availableStoreNames])
 
   function updatePlan(id: string, update: Partial<PlanItem>) {
     setPlan((items) => items.map((item) => item.id === id ? { ...item, ...update } : item))
   }
 
   function addRecipe(recipeId: string) {
-    setPlan((items) => [...items, makePlanItem(recipeId, recipes, ingredientCatalog)])
+    setPlan((items) => [...items, makePlanItem(recipeId, recipes, ingredientCatalog, availableStoreNames)])
     setRecipeChoiceId(recipeId)
   }
 
@@ -719,7 +765,7 @@ function App() {
           const previousName = oldIngredient?.name ?? ingredient.name
           nextNeeds[ingredient.name] = item.needs[ingredient.name] ?? item.needs[previousName] ?? true
           const selectedStore = item.stores[ingredient.name] ?? item.stores[previousName]
-          nextStores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, selectedStore)
+          nextStores[ingredient.name] = preferredStore(ingredient, ingredientCatalog, selectedStore, availableStoreNames)
         })
         return { ...item, needs: nextNeeds, stores: nextStores }
       }))
@@ -764,7 +810,7 @@ function App() {
       id: crypto.randomUUID(),
       name: `Liste de courses · ${formatFrenchDate(now, { day: 'numeric', month: 'short' })}`,
       createdAt: timestamp,
-      items: groupedIngredients.map((item) => ({ ...item, id: crypto.randomUUID() })),
+      items: [...groupedIngredients.map((item) => ({ ...item, id: crypto.randomUUID() })), ...householdItems.filter((item) => selectedHousehold[item.id]).map((item) => ({ id: crypto.randomUUID(), name: item.name, amount: item.amount, unit: item.unit, store: availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0], checked: false }))],
     }
     const nextSavedPlan: SavedWeeklyPlan = {
       id: crypto.randomUUID(),
@@ -772,7 +818,8 @@ function App() {
       createdAt: timestamp,
       items: JSON.parse(JSON.stringify(plan)) as PlanItem[],
     }
-    setLists((current) => [nextList, ...current])
+    if (nextList.items.length) setLists((current) => [nextList, ...current])
+    setHouseholdItems((current) => current.map((item) => selectedHousehold[item.id] ? { ...item, lastBought: localDate(now) } : item))
     setSavedPlans((current) => [nextSavedPlan, ...current])
     setRecipeMetadata((current) => {
       const updated = { ...current }
@@ -781,8 +828,10 @@ function App() {
       })
       return updated
     })
-    setActiveListId(nextList.id)
-    setPage('detail')
+    if (nextList.items.length) {
+      setActiveListId(nextList.id)
+      setPage('detail')
+    } else setPage('plan')
   }
 
   function setRecipeRating(recipeId: string, rating: number) {
@@ -824,6 +873,8 @@ function App() {
     { id: 'lists', label: 'Listes de courses', count: lists.length },
     { id: 'recipes', label: 'Recettes', count: recipes.length },
     { id: 'ingredients', label: 'Ingrédients', count: ingredientCatalog.length },
+    { id: 'household', label: 'Achats réguliers', count: householdItems.length },
+    { id: 'shops', label: 'Magasins', count: shops.length },
   ] as const
 
   return (
@@ -852,7 +903,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'menuIngredients' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : page === 'ingredients' ? 'INGRÉDIENTS' : 'RECETTES'}</div>
+          <div className="breadcrumbs">MA CUISINE <span>/</span> {page === 'plan' || page === 'menuIngredients' || page === 'review' ? 'MENUS DE LA SEMAINE' : page === 'lists' || page === 'detail' ? 'LISTES DE COURSES' : page === 'ingredients' ? 'INGRÉDIENTS' : page === 'household' ? 'ACHATS RÉGULIERS' : page === 'shops' ? 'MAGASINS' : 'RECETTES'}</div>
           <div className="topbar-right"><button className={`family-status status-${syncStatus}`} onClick={() => { setFamilyForm(familyConfig ?? familyForm); setFamilySettingsOpen(true) }}><i />{syncStatus === 'local' ? 'DONNÉES LOCALES' : syncStatus === 'connecting' ? 'CONNEXION…' : syncStatus === 'syncing' ? 'SYNCHRONISATION…' : syncStatus === 'error' ? 'ERREUR DE SYNCHRO' : 'FAMILLE SYNCHRONISÉE'}</button><span className="top-date">{todayLabel}</span></div>
         </header>
 
@@ -907,6 +958,7 @@ function App() {
         {page === 'menuIngredients' && <section className="workspace">
           <button className="back-link" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button>
           <div className="page-heading"><div><p className="eyebrow">ÉTAPE 2 · INGRÉDIENTS</p><h1>Les ingrédients <span>de votre menu.</span></h1><p className="heading-sub">Décochez ce que vous avez déjà et choisissez le magasin de chaque ingrédient.</p></div><div className="review-count"><b>{groupedIngredients.length}</b><span>articles à acheter</span></div></div>
+          {plan.length > 0 && <div className="review-actions"><button className="secondary-button" onClick={() => { const select = !plan.every((item) => { const recipe = recipes.find((entry) => entry.id === item.recipeId); return recipe && recipe.ingredients.every((ingredient) => item.needs[ingredient.name]) }); setPlan((current) => current.map((item) => { const recipe = recipes.find((entry) => entry.id === item.recipeId); return recipe ? { ...item, needs: Object.fromEntries(recipe.ingredients.map((ingredient) => [ingredient.name, select])) } : item })) }}>{plan.every((item) => { const recipe = recipes.find((entry) => entry.id === item.recipeId); return recipe && recipe.ingredients.every((ingredient) => item.needs[ingredient.name]) }) ? 'Tout désélectionner' : 'Tout sélectionner'}</button></div>}
           {plan.length ? <div className="recipe-plan-list">
             {plan.map((item) => {
               const recipe = recipes.find((entry) => entry.id === item.recipeId)
@@ -916,21 +968,22 @@ function App() {
                 <div className="ingredients-table-wrap"><table className="ingredients-table"><thead><tr><th className="need-col">À ACHETER</th><th>INGRÉDIENT</th><th className="amount-col">QUANTITÉ</th><th className="store-col">MAGASIN PRÉFÉRÉ</th></tr></thead><tbody>
                   {recipe.ingredients.map((ingredient) => {
                     const amount = planIngredientAmount(item, recipe, ingredient)
-                    const options = [...effectiveStores(ingredient, ingredientCatalog)].sort((a, b) => a.preference - b.preference)
-                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name])} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
+                    const options = [...effectiveStores(ingredient, ingredientCatalog, availableStoreNames)].sort((a, b) => a.preference - b.preference)
+                    return <tr key={ingredient.name} className={item.needs[ingredient.name] ? '' : 'not-needed'}><td><input aria-label={`Ajouter ${ingredient.name} à la liste de courses`} type="checkbox" checked={!!item.needs[ingredient.name]} onChange={(event) => updatePlan(item.id, { needs: { ...item.needs, [ingredient.name]: event.target.checked } })} /></td><td className="ingredient-name">{ingredient.name}</td><td className="quantity">{formatQuantity(amount)} <span>{displayFrenchUnit(ingredient.unit, amount)}</span></td><td><select className="store-select" aria-label={`Magasin pour ${ingredient.name}`} value={preferredStore(ingredient, ingredientCatalog, item.stores[ingredient.name], availableStoreNames)} onChange={(event) => updatePlan(item.id, { stores: { ...item.stores, [ingredient.name]: event.target.value } })}>{options.map((store) => <option key={store.name} value={store.name}>{store.name}{store.preference === 1 ? ' · préféré' : ''}</option>)}</select></td></tr>
                   })}
                 </tbody></table></div>
               </article>
             })}
           </div> : <div className="empty-state"><h2>Votre menu est vide</h2><p>Ajoutez au moins une recette pour choisir les ingrédients.</p><button className="primary-button" onClick={() => setPage('plan')}>Choisir des recettes <span>→</span></button></div>}
-          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button><button className="primary-button" disabled={!groupedIngredients.length} onClick={() => setPage('review')}>Vérifier les courses <span>→</span></button></div>
+          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('plan')}>← &nbsp;Retour au menu</button><button className="primary-button" disabled={!plan.length} onClick={() => { setSelectedHousehold(Object.fromEntries(householdItems.map((item) => [item.id, householdDue(item)]))); setPage('review') }}>Vérifier les courses <span>→</span></button></div>
         </section>}
 
         {page === 'review' && <section className="workspace review-workspace">
           <button className="back-link" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button>
           <div className="page-heading"><div><p className="eyebrow">DERNIÈRE VÉRIFICATION</p><h1>Vos courses, <span>bien organisées.</span></h1><p className="heading-sub">Les ingrédients identiques sont regroupés par magasin.</p></div><div className="review-count"><b>{groupedIngredients.length}</b><span>articles à acheter</span></div></div>
           <div className="review-list">{[...new Set(groupedIngredients.map((item) => item.store))].map((store) => <section className="store-group" key={store}><div className="store-group-heading"><span className="store-pin">⌖</span><h2>{displayFrench(store)}</h2><span>{groupedIngredients.filter((item) => item.store === store).length} ARTICLES</span></div>{groupedIngredients.filter((item) => item.store === store).map((item) => <div className="review-item" key={item.id}><span>{displayFrench(item.name)}</span><b>{formatQuantity(item.amount)} <small>{displayFrenchUnit(item.unit, item.amount)}</small></b></div>)}</section>)}</div>
-          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button><button className="primary-button" disabled={!groupedIngredients.length} onClick={saveGroceryList}>Confirmer et créer la liste <span>→</span></button></div>
+          <section className="recurring-review"><div className="section-heading"><h2>Achats réguliers</h2><div className="recurring-actions"><button className="text-button" onClick={() => setSelectedHousehold(Object.fromEntries(householdItems.map((item) => [item.id, !householdItems.every((entry) => selectedHousehold[entry.id])]))) }>{householdItems.every((item) => selectedHousehold[item.id]) ? 'Tout désélectionner' : 'Tout sélectionner'}</button><button className="text-button" onClick={() => setSelectedHousehold({})}>Tout décocher</button><button className="text-button" onClick={() => setPage('household')}>Gérer les articles</button></div></div>{householdItems.map((item) => <label className="recurring-row" key={item.id}><input type="checkbox" checked={!!selectedHousehold[item.id]} onChange={(event) => setSelectedHousehold((current) => ({ ...current, [item.id]: event.target.checked }))} /><span>{item.name}</span><small>{formatQuantity(item.amount)} {item.unit} · {availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0]}</small></label>)}</section>
+          <div className="review-actions"><button className="secondary-button" onClick={() => setPage('menuIngredients')}>← &nbsp;Retour aux ingrédients</button><button className="primary-button" onClick={saveGroceryList}>{groupedIngredients.length || householdItems.some((item) => selectedHousehold[item.id]) ? 'Confirmer et créer la liste' : 'Enregistrer le menu'} <span>→</span></button></div>
         </section>}
 
         {page === 'lists' && <section className="workspace"><div className="page-heading"><div><p className="eyebrow">PRÊTES POUR VOS COURSES</p><h1>Vos listes de <span>courses.</span></h1><p className="heading-sub">Vos listes confirmées sont enregistrées dans ce navigateur.</p></div><button className="secondary-button" onClick={() => setPage('plan')}>+ &nbsp;Préparer un menu</button></div>
@@ -942,6 +995,27 @@ function App() {
         </section>}
 
         {page === 'detail' && !activeList && <section className="workspace"><div className="empty-state"><h2>Liste introuvable</h2><button className="primary-button" onClick={() => setPage('lists')}>Voir toutes les listes <span>→</span></button></div></section>}
+
+        {page === 'shops' && <section className="workspace">
+          <div className="page-heading"><div><p className="eyebrow">PRÉFÉRENCES</p><h1>Vos <span>magasins.</span></h1></div></div>
+          <form className="settings-add" onSubmit={(event) => { event.preventDefault(); const name = newShop.name.trim(); if (!name || shops.some((shop) => shop.name.toLocaleLowerCase('fr-FR') === name.toLocaleLowerCase('fr-FR'))) return; setShops((current) => [...current, { name, address: newShop.address.trim() }]); setNewShop({ name: '', address: '' }) }}><label>Nom du magasin<input required value={newShop.name} onChange={(event) => setNewShop({ ...newShop, name: event.target.value })} /></label><label>Adresse (facultative)<input value={newShop.address} onChange={(event) => setNewShop({ ...newShop, address: event.target.value })} /></label><button className="primary-button" disabled={!newShop.name.trim() || shops.some((shop) => shop.name.toLocaleLowerCase('fr-FR') === newShop.name.trim().toLocaleLowerCase('fr-FR'))}>Ajouter</button></form>
+          <div className="settings-list">{shops.map((shop) => <div className="settings-row" key={shop.name}><b>{shop.name}</b><label>Adresse<input value={shop.address} onChange={(event) => setShops((current) => current.map((entry) => entry.name === shop.name ? { ...entry, address: event.target.value } : entry))} /></label><button type="button" className="delete-button" title="Supprimer ce magasin" aria-label={`Supprimer ${shop.name}`} disabled={shops.length <= 1} onClick={() => { if (window.confirm(`Supprimer ${shop.name} ? Les prochains achats utiliseront un autre magasin.`)) setShops((current) => current.filter((entry) => entry.name !== shop.name)) }}>×</button></div>)}</div>
+        </section>}
+
+        {page === 'household' && <section className="workspace">
+          <div className="page-heading"><div><p className="eyebrow">PRÉFÉRENCES</p><h1>Achats <span>réguliers.</span></h1></div>{plan.length > 0 && <button className="secondary-button" onClick={() => setPage('review')}>Retour aux courses</button>}</div>
+          <form className="settings-add" onSubmit={(event) => { event.preventDefault(); const name = newHouseholdName.trim(); if (!name || householdItems.some((item) => item.name.toLocaleLowerCase('fr-FR') === name.toLocaleLowerCase('fr-FR'))) return; setHouseholdItems((current) => [...current, { id: crypto.randomUUID(), name, amount: 1, unit: 'pièce', frequency: 1, frequencyUnit: 'months', lastBought: '', store: availableStoreNames[0] }]); setNewHouseholdName('') }}><label>Nouvel article<input required value={newHouseholdName} onChange={(event) => setNewHouseholdName(event.target.value)} /></label><button className="primary-button" disabled={!newHouseholdName.trim() || householdItems.some((item) => item.name.toLocaleLowerCase('fr-FR') === newHouseholdName.trim().toLocaleLowerCase('fr-FR'))}>Ajouter</button></form>
+          <div className="settings-list">{householdItems.map((item) => <div className="household-settings-row" key={item.id}>
+            <label>Article<input aria-label={`Nom de ${item.name}`} defaultValue={item.name} onBlur={(event) => { const name = event.target.value.trim(); if (!name || householdItems.some((other) => other.id !== item.id && other.name.toLocaleLowerCase('fr-FR') === name.toLocaleLowerCase('fr-FR'))) { event.target.value = item.name; return } setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, name } : entry)) }} /></label>
+            <label>Quantité<input type="number" min="0.01" step="any" defaultValue={item.amount} onBlur={(event) => { const value = event.target.valueAsNumber; if (Number.isFinite(value) && value > 0) setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, amount: value } : entry)); else event.target.value = String(item.amount) }} /></label>
+            <label>Unité<input defaultValue={item.unit} onBlur={(event) => { const value = event.target.value.trim(); if (value) setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, unit: value } : entry)); else event.target.value = item.unit }} /></label>
+            <label>Tous les<input type="number" min="1" step="1" defaultValue={item.frequency} onBlur={(event) => { const value = event.target.valueAsNumber; if (Number.isInteger(value) && value > 0) setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, frequency: value } : entry)); else event.target.value = String(item.frequency) }} /></label>
+            <label>Fréquence<select value={item.frequencyUnit} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, frequencyUnit: event.target.value as HouseholdItem['frequencyUnit'] } : entry))}><option value="days">jours</option><option value="weeks">semaines</option><option value="months">mois</option></select></label>
+            <label>Dernier achat<input type="date" value={item.lastBought} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, lastBought: event.target.value } : entry))} /></label>
+            <label>Magasin préféré<select value={availableStoreNames.includes(item.store) ? item.store : availableStoreNames[0]} onChange={(event) => setHouseholdItems((current) => current.map((entry) => entry.id === item.id ? { ...entry, store: event.target.value } : entry))}>{availableStoreNames.map((name) => <option key={name}>{name}</option>)}</select></label>
+            <button type="button" className="delete-button" title="Supprimer cet article" aria-label={`Supprimer ${item.name}`} onClick={() => { if (window.confirm(`Supprimer ${item.name} ?`)) setHouseholdItems((current) => current.filter((entry) => entry.id !== item.id)) }}>×</button>
+          </div>)}</div>
+        </section>}
 
         {page === 'ingredients' && (
           <section className="workspace">
